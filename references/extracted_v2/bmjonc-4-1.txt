@@ -1,0 +1,199 @@
+1
+McCoy M. BMJ Oncology 2025;4:e000893. doi:10.1136/bmjonc-2025-000893
+Open access
+Digital twins in oncology: where we are 
+and where we hope to go
+Matthew McCoy  ‍ ‍ 1,2
+To cite: McCoy M. Digital 
+twins in oncology: where 
+we are and where we 
+hope to go. BMJ Oncology 
+2025;4:e000893. doi:10.1136/
+bmjonc-2025-000893
+Accepted 28 October 2025
+1Innovation Center for 
+Biomedical Informatics, 
+Georgetown University Medical 
+Center, Washington, District of 
+Columbia, USA
+2Lombardi Comprehensive 
+Cancer Center, Georgetown 
+University Medical Center, 
+Washington, District of 
+Columbia, USA
+Correspondence to
+Dr Matthew McCoy;  
+​Matthew.​McCoy@​georgetown.​
+edu
+Editorial
+© Author(s) (or their 
+employer(s)) 2025. Re-­use 
+permitted under CC BY-­NC. No 
+commercial re-­use. See rights 
+and permissions. Published by 
+BMJ Group.
+The rapidly advancing frontiers of high-­
+throughput data collection and computational 
+simulation are enabling the development of 
+digital twins (DT) to support clinical decision-­
+making in oncology.1 The exact definition of 
+a DT depends on the context of its applica-
+tion, but in general, encompasses a virtual 
+simulation that is customised using real-­world 
+data, as well as the methodology to provide 
+specific, actionable insight into how a patient 
+will respond to alternative therapeutic inter-
+ventions. However, their use for cancer treat-
+ment faces technical and ethical challenges 
+that do not apply to other industries that have 
+successfully applied a DT to optimise complex 
+systems (aerospace, automotive, manufac-
+turing). Current DT use cases in oncology 
+include using models to inform clinical proto-
+cols, conduct virtual clinical trials, conduct 
+training, and predict responses based on 
+biomarkers.2 However, the application to 
+clinical decision support is typically limited to 
+a single iteration of a DT cycle rather than 
+dynamically informing longitudinal decision 
+making in response to tumour evolution. 
+The data needed to model tumour growth 
+and predict an optimal intervention are noisy 
+and/or incomplete, and their collection must 
+minimise the negative impact on the patient’s 
+quality of life. The computational simulations 
+must be trustworthy and quantify the uncer-
+tainty of the predicted response in ways that 
+inspire confidence from the clinical decision 
+makers. These, along with numerous other 
+constraints, must be overcome before the DT 
+can be used to optimise and fully personalise 
+the treatment of cancer.
+The specific models used to represent a 
+patient’s disease depend on the cancer type, 
+but in general they fall into two categories: 
+mechanistic models, which simulate the 
+relevant physiological processes, and statis-
+tical models, which are trained on prior 
+data. In the case of the former, the mathe-
+matical formulations that underpin a mech-
+anistic model must expose variables that 
+can be defined through diagnostic assays. 
+And even when the technology exists to 
+measure those parameters, noise and error 
+in the data will introduce uncertainty to the 
+prediction outcome. A compounding chal-
+lenge in cancer comes from the diversity of 
+environments and evolutionary pressures 
+present within a single tumour. Models must 
+account for this subclonal heterogeneity 
+when predicting the response to various 
+treatment strategies. Rather than creating an 
+exact mapping between a patent’s data and 
+the corresponding model inputs, the data will 
+need to be deconvoluted into distributions of 
+the values that influence subclonal tumour 
+properties. The number of parallel simula-
+tions needed to quantify the uncertainty in 
+predicted outcomes increases exponentially 
+with the number of patient inputs; therefore, 
+models should capture all the relevant mech-
+anisms as simply as possible in an attempt to 
+minimise the patient-­definable parameters.3 
+Statistical models have their own unique 
+sources of uncertainty that must be quan-
+tified and contextualised in different ways. 
+The ‘black-­box’ nature of their predictions 
+and sensitivity to biases in their training data 
+requires additional assurances that subse-
+quent therapeutic recommendations apply to 
+the specific patient’s disease.4 Future efforts 
+to understand and interpret the ‘rationale’ 
+of these artificial intelligence models will 
+increase confidence in their predictions, 
+leading to their increasing use as DT models.
+The DT connects the real-­world system to 
+its virtual representation in an iterative cycle, 
+where patient data are collected, simulations 
+are run, a clinical intervention is made, more 
+patient data is collected, simulations are run 
+and so on. In practice, the DT is implemented 
+as a set of nested loops that provide a rigorous 
+analysis of the simulation output and enrich 
+the predicted outcomes of various interven-
+tion strategies, providing clinicians with the 
+information needed to make informed deci-
+sions.5 An inner loop is where the simulation 
+
+2
+McCoy M. BMJ Oncology 2025;4:e000893. doi:10.1136/bmjonc-2025-000893
+Editorial
+Open access
+of the patient’s tumour generates outcomes for various 
+treatment strategies. This inner loop runs many times, as 
+dictated by an outer loop of validation, verification and 
+uncertainty quantification.6 The outer loop is used to 
+assess how noise and uncertainty in patient data impact 
+the simulated outcomes. For example, a population of 
+patient DTs that represent the range and uncertainty in 
+the input data can be enrolled in virtual clinical trials to 
+predict the benefits of every therapeutic option. Finally, 
+validation metrics and other comparative analyses across 
+combinations of possible parameter values are presented 
+to clinical decision-­makers in the outer-­outer loop. As 
+treatment is applied, new data are collected from the 
+patient to initiate another cycle of DT simulations.
+In addition to the constraints on constructing, parame-
+terising and interpreting a personalised model of cancer, 
+implementing a DT in a clinical decision-­making workflow 
+faces some other general challenges. The nature of the DT 
+may require multiple rounds of data collection, involving 
+procedures that can diminish the patient’s quality of life. 
+Minimising that impact will require the development of less 
+invasive methods for collecting high-­quality patient data 
+at regular intervals, as well as optimising the computing 
+infrastructure to provide the clinical recommendation with 
+minimal turn-­around time. But with the rapid progress in 
+understanding and modelling cancer progression and the 
+ever-­increasing pace of technology development, the use 
+of DTs will become increasingly personalised. They will 
+expand beyond biomarker-­based interventions into models 
+that incorporate longitudinal data collection and dynami-
+cally treat an evolving tumour.
+Contributors  MMcC was solely responsible for all aspects of this work.
+Funding  The authors have not declared a specific grant for this research from any 
+funding agency in the public, commercial or not-­for-­profit sectors.
+Competing interests  None declared.
+Patient and public involvement  Patients and/or the public were not involved in 
+the design, or conduct, or reporting, or dissemination plans of this research.
+Patient consent for publication  Not applicable.
+Ethics approval  Not applicable.
+Provenance and peer review  Commissioned; externally peer reviewed.
+Data availability statement  Data sharing is not applicable as no datasets were 
+generated and/or analysed for this study.
+Open access  This is an open access article distributed in accordance with the 
+Creative Commons Attribution Non Commercial (CC BY-­NC 4.0) license, which 
+permits others to distribute, remix, adapt, build upon this work non-­commercially, 
+and license their derivative works on different terms, provided the original work is 
+properly cited, appropriate credit is given, any changes made indicated, and the use 
+is non-­commercial. See: https://creativecommons.org/licenses/by-nc/4.0/.
+ORCID iD
+Matthew McCoy https://orcid.org/0000-0001-7601-6963
+REFERENCES
+	1	 Stahlberg EA, Abdel-­Rahman M, Aguilar B, et al. Exploring 
+approaches for predictive cancer patient digital twins: Opportunities 
+for collaboration and innovation. Front Digit Health 2022;4:1007784. 
+	2	 Sager S. Digital twins in oncology. J Cancer Res Clin Oncol 
+2023;149:5475–7. 
+	3	 Beckman RA, Kareva I, Adler FR. How Should Cancer Models Be 
+Constructed? Cancer Control 2020;27:1073274820962008. 
+	4	 Chang H-­C, Gitau AM, Kothapalli S, et al. Understanding the need for 
+digital twins’ data in patient advocacy and forecasting oncology. Front 
+Artif Intell 2023;6:1260361. 
+	5	 Asch M. A Toolbox for digital twins: from model-­based to data-­
+driven. Philadelphia: Society for Industrial and Applied Mathematics, 
+2022.:xxiv.
+	6	 Sel K, Hawkins-­Daarud A, Chaudhuri A, et al. Survey and perspective 
+on verification, validation, and uncertainty quantification of digital 
+twins for precision medicine. NPJ Digit Med 2025;8:40. 
+

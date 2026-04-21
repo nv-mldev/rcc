@@ -1,0 +1,842 @@
+TYPE Opinion
+PUBLISHED 25 July 2025
+DOI 10.3389/frai.2025.1624877
+OPEN ACCESS
+EDITED BY
+Huanmei Wu,
+Temple University, United States
+REVIEWED BY
+Jiannan Liu,
+Takeda Development Centers Americas,
+United States
+*CORRESPONDENCE
+Irem Karaman
+irem.karaman@miami.edu
+†PRESENT ADDRESS
+Burhan Sebin,
+eMerge Americas, Miami, FL, United States
+‡These authors have contributed equally to
+this work
+RECEIVED 08 May 2025
+ACCEPTED 30 June 2025
+PUBLISHED 25 July 2025
+CITATION
+Karaman I and Sebin B (2025) From
+data-driven cities to data-driven tumors:
+dynamic digital twins for adaptive oncology.
+Front. Artif. Intell. 8:1624877.
+doi: 10.3389/frai.2025.1624877
+COPYRIGHT
+© 2025 Karaman and Sebin. This is an
+open-access article distributed under the
+terms of the Creative Commons Attribution
+License (CC BY). The use, distribution or
+reproduction in other forums is permitted,
+provided the original author(s) and the
+copyright owner(s) are credited and that the
+original publication in this journal is cited, in
+accordance with accepted academic practice.
+No use, distribution or reproduction is
+permitted which does not comply with these
+terms.
+From data-driven cities to
+data-driven tumors: dynamic
+digital twins for adaptive
+oncology
+Irem Karaman1*‡ and Burhan Sebin2†‡
+1Sylvester Comprehensive Cancer Center, University of Miami Miller School of Medicine, Miami, FL,
+United States, 2Atlas Space, Miami, FL, United States
+KEYWORDS
+digital twin, precision oncology, smart cities, multimodal data integration, cancer care
+Introduction
+Oncology is undergoing a transformation due to the advent of digital twin technology,
+which enables precision therapy by creating synchronized virtual copies of physical
+systems. Unlike static models, dynamic digital twins continually integrate multimodal
+patient data such as clinical, imaging, and molecular data, to simulate therapy scenarios
+and direct real-time therapeutic decisions (Tortora et al., 2025). The success of smart
+city digital twins, which control complicated systems like traﬃc and energy in real time,
+provides a model for oncology (Peldon et al., 2024). Like cities, tumors are dynamic,
+multiscale systems shaped by therapy, immunological responses, and genetic alterations.
+There must be less trial-and-error in cancer care if we can use dynamic, learning-based
+twins to practice therapy instead of static ones that rely on pre-treatment snapshots, which
+miss this progression.
+The limits of static oncology twins
+Static oncology twins are often created from a single pre-treatment dataset, which
+includes imaging and genetic proﬁles, and used to predict ﬁrst medication responses.
+However, when tumors adapt into their environment and therapy, these one-time models
+lose accuracy, failing to predict emergent resistance mutations and microenvironmental
+modiﬁcations (Wang et al., 2024). Static twins are unable to detect early signals of relapse
+or toxicity because they exclude longitudinal indicators such as ctDNA kinetics, biomarker
+signatures, and routine labs, as well as real-time physiological data from wearables
+(Aghamiri and Amin, 2025). Moreover, while assays like Oncotype DX and spatial cell-type
+mapping inform initial risk stratiﬁcation, they remain disconnected from iterative clinical
+decision loops (Chiru and Vetter, 2023). Integrative-cluster trials categorize patients based
+on a combination of molecular and histopathologic characteristics; however, they still do
+not incorporate closed-loop adaptation. On the other hand, a dynamic twin would actively
+adapt therapy by recalibrating its AI and mechanical models with each new data stream.
+Nonetheless, prospective validation via observational cohorts and randomized studies is
+necessary to establish the clinical utility of these adaptive systems.
+Frontiers in Artiﬁcial Intelligence
+01
+frontiersin.org
+
+Karaman and Sebin
+10.3389/frai.2025.1624877
+Smart cities as operational templates
+Digital twins in smart cities serve as central command centers
+for urban ecosystems, consistently integrating data from traﬃc
+cameras, smart streetlights, water distribution monitors, public
+transit GPS, and air quality sensors (Alvi et al., 2025). They
+function as a comprehensive citywide system, executing real-
+time simulations to evaluate the impacts of diverse scenarios,
+including the closure of a highway during peak hours, the
+reconﬁguration of traﬃc signals to mitigate congestion, or the
+redirection of emergency response vehicles in unusual weather
+conditions. The results are then utilized to provide optimized
+control signals to the physical infrastructure (Huang et al., 2025).
+For example, Virtual Singapore uses real-time environmental and
+transportation data from over 30 agencies to simulate urban
+planning, emergency response, and energy eﬃciency, making it a
+global benchmark for centralized scenario rehearsal (Ferro-Escobar
+et al., 2022). The open digital twin of Helsinki facilitates public
+participation and climate planning via accessible 3D simulations,
+aiding in the visualization of solar potential and guiding zoning
+choices (Hämäläinen, 2021). Simultaneously, Shanghai’s urban
+management twin enhances everyday operations and emergency
+response by combining IoT, AI, and real-time monitoring across
+districts, resulting in up to 30% gains in municipal eﬃciency
+(Wang et al., 2024a). Upon the activation of a ﬂood alert, the
+twin can promptly simulate reservoir releases, road closures, and
+diversion routes, analogous to how an ICU dashboard predicts
+patient stability across various ventilator settings (Figure 1).
+An oncology twin reﬂects this dynamic, feedback-oriented
+urban model. The system assimilates ongoing clinical notes and
+imaging data, analogous to how a city twin processes CCTV feeds
+(Wolf et al., 2022; Shen et al., 2025). It incorporates pathology
+reports, genomic sequencing, and biomarker trends, similar to the
+way environmental sensors monitor particulate levels. Heart rate,
+blood pressure, sleep patterns, stress levels, changes in glucose
+levels, and even gait analysis are all wearable streams that can
+be used like mobile noise or air quality tools to let the twin
+know about changes in the body (Nadeem et al., 2025). In order
+to allow predictive algorithms to make real-time adjustments to
+dosing regimens or therapy switches, the city’s infrastructure is
+routinely audited using serial liquid biopsies and tissue samples.
+By considering the tumor and its host as an interdependent and
+dynamic system, similar to simulating rush-hour traﬃc and power-
+grid load, the twin may predict spikes in tumor growth, mutations
+that confer resistance, and areas of toxicity that are particularly
+harmful. This provides doctors with a real-time practice ground for
+therapy and individualized treatment plans.
+Case studies: dynamic twins in action
+Recent eﬀorts demonstrate the feasibility of dynamic oncology
+twins, with new use cases expanding their scope, summarized in
+Table 1.
+These case studies highlight dynamic twins’ core functionalities:
+real-time data assimilation, multiscale modeling, and therapy
+rehearsal, extending to education and trial design.
+Digital twins in oncology must integrate patient data from
+diverse sources alongside the expertise of oncologists, clinical
+guidelines, and pertinent decision-making criteria. This ensures
+that the twin can demonstrate decision-making processes in
+a more intricate manner, particularly when it must evaluate
+individual critical criteria rather than solely relying on raw
+data streams. Incorporating domain-speciﬁc knowledge, such
+as the relative importance of prognostic signs or patient
+comorbidities, into digital twin recommendations ensures that
+they are consistent with established therapeutic rationale. Instead
+of adopting a one-size-ﬁts-all approach, oncology digital twins
+should be created for each type of cancer since tumors evolve
+and treatments vary. For example, a glioblastoma twin must
+consider the tumor’s dissemination and its responsiveness to
+radiation therapy, whereas a breast cancer twin would emphasize
+the functionality of hormone receptors and the malignancy’s
+sensitivity to chemotherapy (Chaudhuri et al., 2023). Conversely,
+lung cancer twins consider mutational proﬁles such as EGFR or
+ALK status when determining targeted therapy options (Stahlberg
+et al., 2022). Numerous patient data exist within EHR/EMR
+systems; nevertheless, the generation of real-time digital twins
+is challenging due to data silos, inconsistent formatting, absent
+longitudinal records, and delays in data acquisition. Confronting
+these diﬃculties requires the synchronization of data streams,
+the establishment of interoperability standards, and the assurance
+of real-time data that is readily available. Contemporary clinical
+monitoring systems also have challenges in accurately modeling
+tumor development, medication resistance, and treatment-related
+toxicity at the individual level. Challenges involve the limited
+resolution of conventional imaging techniques, insuﬃcient liquid
+biopsy collection, and inadequate real-time biomarker surveillance,
+including circulating tumor DNA or PD-L1 ﬂuctuations (Susilo
+et al., 2023). More precise and dynamic depictions of disease
+progression and treatment eﬀect are made possible by new
+technology that are rapidly improving, such as high-frequency
+wearable biosensors, serial liquid biopsy platforms, and advanced
+imaging methods.
+Dynamic digital twins in cancer care, which evolve in response
+to evolving patient data, are distinct from static ones that only
+run once. FarrSight
+R⃝-Twin perpetually integrates novel genetic
+variants, does repeated whole-slide scans, and incorporates time-
+stamped clinical events, thereby recalibrating its predictive model
+with each update to predict the responses of breast cancer patients
+to treatment and immunotherapy (Griﬃths et al., 2024). The
+Stanford–NCI-DOE lung cancer twin integrates follow-up CT
+images, interval pathology samples, and novel genetic and clinical
+data through a systematic process. Each update recalibrates the
+tumor growth and treatment response trajectories, transforming
+the model from a static representation into a dynamic virtual
+patient (Stahlberg et al., 2022). During each MRI session—T1-
+contrast, T2-FLAIR, and diﬀusion—the Bayesian engine assimilates
+the new voxel-level contours and ADC measurements, updates
+the coeﬃcients for each patient’s proliferation, invasion, and
+radio sensitivity, and subsequently recalculates iso-dose maps and
+fractionation. This loop transforms the UT Austin glioblastoma
+twin into a dynamic therapeutic guide, capable of adjusting
+treatment intensity in response to emerging inﬁltrative areas
+Frontiers in Artiﬁcial Intelligence
+02
+frontiersin.org
+
+Karaman and Sebin
+10.3389/frai.2025.1624877
+FIGURE 1
+The goal of an urban digital twin is to simulate optimal city operations by ingesting real-time sensor data; a cancer digital twin, on the other hand,
+would combine genetic, imaging, and biomarker streams to practice treatments and provide risk-minimizing, individualized cancer care. Figure
+created with BioRender.
+TABLE 1 Representative dynamic twin case studies in oncology and smart city examples highlighting continuous data ingestion, scenario simulation,
+and adaptive feedback.
+Digital-twin application
+Domain/
+setting
+Lead
+institution(s)
+Core data and
+model
+Reported
+outcome/insight
+References
+Glioblastoma radiotherapy twin
+Neuro-oncology
+Oden Institute, UT
+Austin
+Bayesian tumor-growth
+model updated with
+serial MRI during
+radiotherapy
+Adaptive dosing delayed
+median progression by
+≈6 days with lower total
+dose
+Chaudhuri et al.,
+2023
+LUNG-CANCER 3-D TWIN
+Thoracic oncology
+Stanford + NCI–DOE
+Deep CNNs on CT,
+digital pathology,
+genomics; ctDNA
+updates
+Reconstructs 3-D tumor,
+infers EGFR status,
+forecasts resistance,
+suggests therapy switches
+Stahlberg et al.,
+2022
+FarrSight virtual-trial twins
+Multicancer trial
+optimization
+Concr (VISION trial)
+Patient-speciﬁc
+simulation of alternative
+regimens
+Higher response when
+real therapy matched
+twin recommendation
+Griﬃths et al., 2024
+Melanoma immunotherapy twin
+Immuno-oncology
+Indiana University
+Multiscale agent-based
+immune–tumor model
+Predicts immune escape;
+tests checkpoint
+sequencing
+Shmulevich and
+Aguilar, 2022
+Pain-management twin
+Supportive
+care/PK-PD
+Multi-center
+Population PK/PD
+model of fentanyl
+Optimizes dosing,
+reduces adverse events
+Cukic et al., 2024
+Personalized AML chemo scheduler
+Hematology
+Academic consortium
+Longitudinal counts +
+mechanistic kinetics
+Avoided leukopenia in
+10/13 AML cases
+Jost et al., 2020
+Breath-gas early-detection twin
+Non-invasive
+screening
+Industry–academic
+group
+Volatile metabolite ML
+signatures
+Detects pre-clinical
+tumor shifts via breath
+Chung et al., 2022
+Clinical-trial design twin
+Trial optimization
+Multi-center
+Virtual cohorts
+predicting toxicity vs
+eﬃcacy
+Reduced adverse events
+in trial simulations
+Susilo et al., 2023
+Smart-city traﬃc twin
+Urban operations
+City of
+Singapore—“Virtual
+Singapore”
+Live traﬃc, IoT, weather
+feeds + agent-based
+model
+Real-time rerouting cut
+congestion by ∼15 %
+Ferro-Escobar et al.,
+2022
+Shanghai municipal digital twin
+Urban operations
+Shanghai Municipal
+Government; Smart City
+Program
+City-wide IoT sensor
+network, AI analytics,
+real-time cross-district
+monitoring
+Up to 30 % gain in
+municipal eﬃciency and
+faster emergency
+response
+Wang et al., 2024a
+Frontiers in Artiﬁcial Intelligence
+03
+frontiersin.org
+
+Karaman and Sebin
+10.3389/frai.2025.1624877
+or reducing dosage upon conﬁrmation of tumor shrinkage
+(Chaudhuri et al., 2023). This enables physicians to formulate
+therapy protocols that are more eﬃcacious in decelerating the
+disease and mitigating its damage.
+Technical foundations of dynamic
+oncology twins
+The foundation of every interactive digital twin is a solid
+data ﬂow. For oncology, this entails combining several patient
+data sets into a single repository, such as EHRs, lab ﬁndings,
+radiographs (CT, MRI, PET), histopathology reports, liquid
+biopsies (circulating tumor DNA), and multi-omics datasets
+(genomics,
+transcriptomics,
+proteomics).
+Complying
+with
+established standards is essential for achieving interoperability.
+These standards include the OMOP Common Data Model for
+observational health data and the HL7 Fast Healthcare Interchange
+(FHIR) for clinical and imaging metadata (Vorisek et al., 2021).
+Additionally, automated extraction workﬂows and streaming APIs
+guarantee that new patient measurements are transferred into the
+counterpart with minimal latency, thereby maintaining real-time
+ﬁdelity to the changing disease state (Ianculescu et al., 2025).
+Upon establishment of these streams, Apache Kafka facilitates
+the real-time transfer of clinical notes, imaging ﬁles, and multi-
+omics results, encapsulated in FHIR, OMOP, DICOMweb, or
+Phenopackets formats (Iancu et al., 2024). The incoming messages
+are stored in an RDF database that associates each data point with
+terms from SNOMED CT, LOINC, OncoKB, and NCIt, followed
+by the application of a variational auto-encoder to address any gaps
+(Touré et al., 2023). Subsequently, modality-speciﬁc AI models
+operate with high eﬃciency: 3D UNet++ and DenseNet-121
+for CT/MRI, a Swin-Transformer for whole-slide images, LoRA-
+tuned DNABERT-2 for genomic variants, a Temporal Fusion
+Transformer for irregular lab series, Hetero-GraphSAGE for
+knowledge graphs, physics-informed networks for tumor growth
+equations, and a PPO agent that weighs projected survival beneﬁts
+against toxicity (Yang et al., 2025). Hybrid models that integrate
+physics-informed and data-driven approaches utilize multimodal
+embeddings, including cross-attention early fusion, Bayesian late
+fusion, and tensor-gated hybrid fusion. They disseminate calibrated
+uncertainty, enabling ∼1,000 therapy-rehearsal simulations to
+conclude in under 1 s, accompanied by median projections and
+95% prediction intervals (Kemkar et al., 2024).
+A
+ﬂexible
+modeling
+system
+that
+integrates
+data-driven
+AI
+with
+mechanistic
+simulations
+is
+equally
+essential.
+Convolutional neural networks and transformer models can
+derive predictive characteristics from imaging and genomic
+sequences,
+respectively,
+whereas
+systems
+of
+ordinary
+and
+partial
+diﬀerential
+equations
+represent
+tumor
+development
+dynamics and drug–tumor interactions (Wang et al., 2024b).
+Agent-based models mimic microenvironment dynamics and
+immune-cell
+inﬁltration;
+physics-informed
+neural
+networks
+apply biological limits on acquired representations (Raissi et al.,
+2019). Generative methods, like variational autoencoders and
+generative adversarial networks, let you do “what-if” studies
+by putting together virtual groups of people who would be
+treated diﬀerently.
+The scenario simulation engines that are built on top of
+these models serve as platforms for the rehearsal of virtual
+therapy. The twin predicts important results including tumor
+shrinkage, resistance emergence, and toxicity proﬁles by listing
+potential treatment plans, which may include diﬀerent medication
+combinations, dosage regimes, or sequence orders (Griﬃths et al.,
+2024). Utilizing reinforcement-learning algorithms allows for
+the optimization of therapeutic methods in pursuit of multi-
+objective goals, such as maximizing progression-free survival
+while minimizing side eﬀects. New patient data is constantly
+being used by these algorithms to update policy judgments.
+Lastly, simulation at the point of care must be scalable and
+have minimal latency, and this can only be achieved with a
+solid computing foundation. Cloud-native architectures facilitate
+ﬂexible resource allocation, whereas high-performance computing
+clusters or GPU-accelerated environments enhance the training
+of large-scale mechanistic and AI models. Edge-AI deployments,
+when integrated within imaging devices or wearable monitors,
+have the capability to preprocess data locally, enabling rapid
+interpretation and subsequently transmitting distilled features
+back to the central twin (Xu et al., 2025). The integration of these
+technical foundations establishes a robust and adaptable platform
+for the dynamic rehearsal of therapy digital twins within the ﬁeld
+of precision oncology.
+Clinical validation and implementation
+These projects possess signiﬁcant potential; yet, they also
+present speciﬁc challenges that hinder their application in clinical
+environments. For instance, there is a lack of comprehensive real-
+time data integration, insuﬃcient validation in prospective clinical
+trials, and a lack of clarity regarding the functionality of the
+models. To achieve FDA-approved digital twins, it is essential
+to ensure that clinical decision-making is safe, eﬀective, and
+reliable through comprehensive multi-center validations, precise
+uncertainty quantiﬁcation, transparent reporting, and integration
+into regulatory frameworks. Successful clinical use of digital twins
+requires their seamless integration of continuous multimodal
+data, quick and transparent prediction, assurance of privacy
+compliance, thorough validation, and support of clinical decision-
+making.
+To put dynamic oncology twins into practice, a phased
+validation strategy is needed. This strategy entails retrospective
+in silico trials, which involve replaying historical treatment
+data to measure predictability, and prospective observational
+studies,
+which
+compare
+real-time
+twin
+predictions
+with
+actual
+patient
+outcomes,
+such
+as
+progression-free
+survival
+and response rate. Eventually, randomized trials will be required
+to determine whether twin-guided therapy enhances results
+compared
+to
+standard
+care,
+with
+early
+glioblastoma
+and
+immunotherapy pilots showing both potential and physician
+acceptance
+(Chaudhuri
+et
+al.,
+2023).
+The
+integration
+of
+visual outcome forecasts and explicit uncertainty estimates
+into EHR interfaces or tumor boards improves transparency
+and
+trust
+without
+increasing
+the
+workload.
+Scalable,
+multi-institutional
+implementation
+will
+necessitate
+secure,
+Frontiers in Artiﬁcial Intelligence
+04
+frontiersin.org
+
+Karaman and Sebin
+10.3389/frai.2025.1624877
+privacy-preserving designs like federated learning, common APIs,
+and ethical supervision.
+Governance, ethics, and future
+challenges
+Protecting patients’ private health information and other
+sensitive data from unauthorized parties is of the utmost
+importance. Federated learning techniques enable model training
+across universities without the exchange of raw data. This preserves
+conﬁdentiality while facilitating collaborative learning. End-to-end
+encryption, comprehensive audit trails, and diﬀerential privacy
+protocols are further precautions that mitigate the risk of re-
+identiﬁcation and ensure the model’s accuracy (Khaled et al.,
+2025). Comprehending the process of prediction and allowing
+physicians to evaluate its reliability remains a signiﬁcant challenge.
+To clarify this, it is necessary to incorporate explainability
+tools such as Shapley values or attention visualizations in
+complex hybrid models. A shift away from static decision-
+support aids and toward adaptive, continuously learning systems
+would necessitate new regulatory frameworks. These frameworks
+must delineate the distinction between recommendations and
+deﬁnitive clinical determinations. Formal regulations must ensure
+that developers, physicians, and institutions collectively assume
+responsibility for collaboratively developed guidelines in an
+equitable manner. Training datasets should include diverse patient
+demographics and bias auditing at each phase with clear reporting
+to improve fairness. Operational challenges, including increased
+processing demands and the integration of twin-generated
+insights into clinical workﬂows, can be minimized by employing
+surrogate modeling techniques, optimizing coding practices, and
+providing specialized training for diverse teams to understand
+and apply these insights (Zhang et al., 2025; Hasanzadeh et al.,
+2025).
+Future directions
+By moving beyond individual therapy rehearsal, dynamic
+oncology twins have the potential to revolutionize precision
+medicine, speed up biomarker discovery, and provide insights
+at the population level. Collecting anonymized digital twin
+trajectories
+from
+a
+large
+number
+of
+patients
+may
+help
+researchers ﬁnd new predictive biomarkers and treatment-
+response patterns that are not evident in single-cohort studies.
+Continuously
+adding
+wearable
+sensor
+streams
+that
+record
+physiological
+signals,
+exercise
+measures
+assure
+to
+improve
+twin ﬁdelity, making it possible to watch and intervene in
+outpatient settings in real time. Where conventional healthcare
+infrastructure is lacking, lightweight twin platforms accessible
+through mobile devices and driven by reduced-order models
+have
+the
+potential
+to
+revolutionize
+cancer
+treatment
+in
+underserved
+areas.
+The
+foundation
+for
+large-scale
+clinical
+use
+of
+dynamic
+twins
+will
+be
+established
+by
+large-scale
+partnerships like the NCI-DOE Cancer Patient Digital Twins
+for Predictive Oncology program, which intends to specify
+shared validation standards, interoperable infrastructures, and
+regulatory procedures.
+Conclusion
+Tumor twins, like smart cities, has to move away from
+static, one-time models and toward continually learning twins
+in order to improve urban infrastructure. These adaptive twins
+may leverage cloud-native and edge-AI computing platforms
+to integrate multiscale tumor models with streaming clinical,
+imaging, and genetic data. This facilitates physicians to dynamically
+tailor treatment by simulating therapy regimens in silico. The
+revolutionary potential of oncological twins is demonstrated by
+early case studies in areas such as adaptive immunotherapy
+dose, minimal residual disease monitoring, and chemotherapy
+scheduling. In the meantime, as high-performance infrastructures
+and data standards become widely available, validated therapy-
+rehearsal twins will be able to act as clinical copilots, keeping
+up with the changes in tumors and combining the engineering
+accuracy of smart cities with AI and precision medicine
+improvements. A new age of adaptive, patient-centric cancer
+treatment is emerging, and the intersection of these ﬁelds is the
+clear way forward.
+Author contributions
+IK: Conceptualization, Data curation, Formal analysis, Funding
+acquisition, Investigation, Methodology, Project administration,
+Resources,
+Software,
+Supervision,
+Validation,
+Visualization,
+Writing – original draft, Writing – review & editing. BS:
+Conceptualization, Data curation, Formal analysis, Funding
+acquisition, Investigation, Methodology, Project administration,
+Resources,
+Software,
+Supervision,
+Validation,
+Visualization,
+Writing – original draft, Writing – review & editing.
+Funding
+The author(s) declare that no ﬁnancial support was received for
+the research and/or publication of this article.
+Acknowledgments
+We thank the Digital Twin Consortium, NCI-DOE Cancer
+Twin Pilot Teams, and academic collaborators for insights.
+Conﬂict of interest
+BS is Vice President at Atlas Space, a company that develops
+digital twin solutions. Atlas Space provided no funding for this
+work and had no role in study design, data analysis, manuscript
+preparation, or the decision to submit for publication. BS is
+employed at eMerge Americas.
+The remaining author declares that the research was conducted
+in the absence of any commercial or ﬁnancial relationships that
+could be construed as a potential conﬂict of interest.
+Frontiers in Artiﬁcial Intelligence
+05
+frontiersin.org
+
+Karaman and Sebin
+10.3389/frai.2025.1624877
+Generative AI statement
+The author(s) declare that Gen AI was used in the creation
+of this manuscript. Portions of the initial text draft outline were
+generated with the assistance of ChatGPT (GPT-4, OpenAI). All
+content was subsequently reviewed, edited, and approved by the
+author(s), who accept full responsibility for the accuracy and
+integrity of the ﬁnal manuscript. No conﬁdential or patient-
+identiﬁable data were shared with the AI system.
+Publisher’s note
+All
+claims
+expressed
+in
+this
+article
+are
+solely
+those
+of the authors and do not necessarily represent those of
+their
+aﬃliated
+organizations,
+or
+those
+of
+the
+publisher,
+the editors and the reviewers. Any product that may be
+evaluated in this article, or claim that may be made by
+its
+manufacturer,
+is
+not
+guaranteed
+or
+endorsed
+by
+the
+publisher.
+References
+Aghamiri, S. S., and Amin, R. (2025). The potential use of digital twin
+technology for advancing CAR-T cell therapy. Curr. Issues Mol. Biol. 47:321.
+doi: 10.3390/cimb47050321
+Alvi, M., Dutta, H., Minerva, R., Crespi, N., Raza, S. M., Herath, M.,
+et al. (2025). Global perspectives on digital twin smart cities: innovations,
+challenges, and pathways to a sustainable urban future. Sust. Cities Soc. 126:106356.
+doi: 10.1016/j.scs.2025.106356
+Chaudhuri, A., Pash, G., Hormuth, D. A., Lorenzo, G., Kapteyn, M., Wu, C.,
+et al. (2023). Predictive digital twin for optimizing patient-speciﬁc radiotherapy
+regimens under uncertainty in high-grade gliomas. Front. Artif. Intell. 6:1222612.
+doi: 10.3389/frai.2023.1222612
+Chiru, E.-D., and Vetter, M. (2023). Beneﬁts and applications of oncotype
+DX
+breast
+recurrence
+score
+testing
+among
+breast
+cancer
+patients:
+current
+recommendations and controversies. Healthbook Times Oncol. Hematol. 16, 20–27.
+doi: 10.36000/hbT.OH.2023.16.107
+Chung, J., Akter, S., Han, S. H., Shin, Y., Choi, T. H., Kang, I., et al. (2022).
+Diagnosis by volatile organic compounds in exhaled breath from patients with gastric
+and colorectal cancers. Int. J. Mol. Sci. 24, 129–129. doi: 10.3390/ijms24010129
+Cukic, M., Annaheim, S., Bahrami, F., Defraeye, T., Nys K, D., and Jörger,
+M. (2024). Is personal physiology-based rapid prediction digital twin for minimal
+eﬀective fentanyl dose better than standard practice: a pilot study protocol. BMJ Open
+14:e085296. doi: 10.1136/bmjopen-2024-085296
+Ferro-Escobar, R., Vacca-González, H., and Gómez-Castillo, H. (2022). “Smart and
+sustainable cities in collaboration with IoT: the Singapore success case,” in Machine
+Learning for Smart Environments/Cities, Vol. 121, eds G. Marques, A. González-
+Briones, J. M. Molina López (Cham: Springer). doi: 10.1007/978-3-030-97516-6_12
+Griﬃths, M., Kubeyev, A., Laurie, J., Giorni, A., Zillmann da Silva, L. A.,
+Sivasubramaniam, P., et al. (2024) Transforming cancer care and therapeutic
+development by predicting individual patient responses to treatment. Eur. J. Cancer
+211:114540. doi: 10.1016/j.ejca.2024.114540
+Hämäläinen, M. (2021). Urban development with dynamic digital twins in Helsinki
+city. IET Smart Cities 3, 201–210. doi: 10.1049/smc2.12015
+Hasanzadeh, F., Josephson C, B., Waters, G., Adedinsewo, D., Azizi, Z., and White J,
+A. (2025). Bias recognition and mitigation strategies in artiﬁcial intelligence healthcare
+applications. npj Dig. Med. 8:154. doi: 10.1038/s41746-025-01503-7
+Huang, J., Bibri, S. E., and Keel, P. (2025). Generative spatial artiﬁcial intelligence for
+sustainable smart cities: a pioneering large ﬂow model for urban digital twin. Environ.
+Sci. Ecotechnol. 24:100526. doi: 10.1016/j.ese.2025.100526
+Iancu, A., Bauer, J., May, M. S., Prokosch, H. U., Dörﬂer, A., Uder, M., et al. (2024).
+Large-scale integration of DICOM metadata into HL7-FHIR for medical research.
+Methods Inf. Med. 63, 77–84. doi: 10.1055/a-2521-4250
+Ianculescu, M., Constantin, V., Guatu, A. M., Petrache, M. C., Mihescu, A. G.,
+Bica, O., et al. (2025). Enhancing connected health ecosystems through IoT-enabled
+monitoring technologies: a case study of the Monit4Healthy system. Sensors 25:2292.
+doi: 10.3390/s25072292
+Jost, F., Schalk, E., Weber, D., Dohner, H., Fischer, T., Sager, S., et al. (2020). Model-
+based optimal AML consolidation treatment. IEEE Trans. Biomed. Eng. 67, 3296–306.
+doi: 10.1109/TBME.2020.2982749
+Kemkar, S., Tao, M., Ghosh, A., Stamatakos, G., Graf, N., Poorey, K., et al. (2024).
+Towards veriﬁable cancer digital twins: tissue-level modeling protocol for precision
+medicine. Front. Physiol. 15:1473125. doi: 10.3389/fphys.2024.1473125
+Khaled, A., Sanchez, D., Martinez, S., and Valls, A. (2025). Addressing
+contemporary threats in anonymised healthcare data. npj Digit Med. 8:20.
+doi: 10.1038/s41746-025-01520-6
+Nadeem, M., Kostic, S., Dornhöfer, M., Weber, C., and Fathi, M. (2025). A
+comprehensive review of digital twin in healthcare in the scope of simulative
+health-monitoring. Dig. Health 11:20552076241304078. doi: 10.1177/205520762413
+04078
+Peldon, D., Banihashemi, S., LeNguyen, K., and Derrible, S. (2024). Navigating
+urban complexity: the transformative role of digital twins in smart city development.
+Sust. Cities Soc. 111, 105583–105583. doi: 10.1016/j.scs.2024.105583
+Raissi, M., Perdikaris, P., and Karniadakis, G. E. (2019). Physics-informed neural
+networks: a deep learning framework for solving forward and inverse problems
+involving nonlinear partial diﬀerential equations. J. Comput. Phys. 378, 686–707.
+doi: 10.1016/j.jcp.2018.10.045
+Shen, S., Qi, W., Liu, X., Zeng, J., Li, S., Zhu, X., et al. (2025). From virtual to
+reality: innovative practices of digital twins in tumor therapy. J. Transl. Med. 23:348.
+doi: 10.1186/s12967-025-06371-z
+Shmulevich, I., and Aguilar, B. (2022). Prototyping a Self-Learning Digital Twin
+Platform for Personalized Treatment in Melanoma Patients (Final Report). OSTI OAI
+(US Department of Energy Oﬃce of Scientiﬁc and Technical Information). Available
+online at: https://www.osti.gov/biblio/1846670 (Accessed May 5, 2025).
+Stahlberg, E. A., Abdel-Rahman, M., Aguilar, B., Asadpoure, A., Beckman, R. A.,
+Borkon, L. L., et al. (2022). Exploring approaches for predictive cancer patient digital
+twins: opportunities for collaboration and innovation. Front. Dig. Health 4:1007784.
+doi: 10.3389/fdgth.2022.1007784
+Susilo, M. E., Li, C. C., Gadkar, K., Hernandez, G., Huw, L. Y., Jin, J. Y., et al. (2023).
+Systems-based digital twins to help characterize clinical dose-response and propose
+predictive biomarkers in a Phase I study of bispeciﬁc antibody, mosunetuzumab, in
+NHL. Clin. Transl. Sci. 16, 1134–1148. doi: 10.1111/cts.13501
+Tortora, M., Pacchiano, F., Ferraciolli, S. F., Criscuolo, S., Gagliardo, C., Jaber,
+K., et al. (2025). Medical digital twin: a review on technical principles and clinical
+applications. J. Clin. Med. 14:324. doi: 10.3390/jcm14020324
+Touré, V., Krauss, P., Gnodtke, K., Buchhorn, J., Unni, D., Horki, P., et al. (2023).
+FAIRiﬁcation of health-related data using semantic web technologies in the Swiss
+Personalized Health Network. Sci Data 10:127. doi: 10.1038/s41597-023-02028-y
+Vorisek, C. N., Lehne, M., Klopfenstein, S. A. I., Bartschke, A., Haese, T., Thun, S.,
+et al. (2021). Fast healthcare interoperability resources (FHIR) for interoperability in
+health research: a systematic review. JMIR Med. Inform. 10:e35724. doi: 10.2196/35724
+Wang,
+H.,
+Arulraj,
+T.,
+Ippolito,
+A.,
+and
+Popel,
+A.
+S.
+(2024).
+From
+virtual patients to digital twins in immuno-oncology: lessons learned from
+mechanistic quantitative systems pharmacology modeling. npj Dig. Med. 7:189.
+doi: 10.1038/s41746-024-01188-4
+Wang, Y., Bergman, D. R., Trujillo, E., Fernald, A. A., Li, L., Pearson, A. T.,
+et al. (2024b). Agent-based modeling of virtual tumors reveals the critical inﬂuence
+of microenvironmental complexity on immunotherapy eﬃcacy. Cancers 16:2942.
+doi: 10.3390/cancers16172942
+Wang, Y., Yue, Q., Lu, X., Gu, D., Xu, Z., Tian, Y., et al. (2024a). Digital twin
+approach for enhancing urban resilience: a cycle between virtual space and the real
+world. Resilient Cities Struct. 3, 34–45. doi: 10.1016/j.rcns.2024.06.002
+Wolf, K., Dawson, R. J., Mills, J. P., Blythe, P., and Morley, J. (2022). Towards a
+digital twin for supporting multi-agency incident management in a smart city. Sci. Rep.
+12:16221. doi: 10.1038/s41598-022-20178-8
+Xu, Y., Khan, T. M., Song, Y., and Meijering, E. (2025). Edge deep learning in
+computer vision and medical diagnostics: a comprehensive survey. Artif. Intell. Rev.
+58:93. doi: 10.1007/s10462-024-11033-5
+Yang, H., Yang, M., Chen, J., Yao, G., Zou, Q., Jia, L., et al. (2025). Multimodal deep
+learning approaches for precision oncology: a comprehensive review. Brief Bioinform.
+26:bbae699. doi: 10.1093/bib/bbae699
+Zhang, R., Zhai, D., Bai, G., Jiang, J., Ye, Q., Ji, X., et al. (2025). Towards fairness-
+aware and privacy-preserving enhanced healthcare AI. Nat. Commun. 16:58055.
+doi: 10.1038/s41467-025-58055-3
+Frontiers in Artiﬁcial Intelligence
+06
+frontiersin.org
+

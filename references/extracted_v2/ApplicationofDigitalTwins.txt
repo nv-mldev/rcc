@@ -1,0 +1,255 @@
+nature reviews cancer
+https://doi.org/10.1038/s41568-025-00850-7
+Comment
+Application of digital twins  
+for personalized oncology
+Uzma Saddia Asghar & Caroline Chung
+Digital twins are virtual representations 
+that evolve over time with new data inputs. 
+Cancer applications of digital twins include 
+the integration of molecular information 
+and individual drug responses of patients. 
+They can inform individualized treatment, 
+accelerate drug development through clinical 
+trial simulation and enable the exploration of 
+multiscale relationships in the entire human 
+body to drive new therapeutic discoveries.
+According to the National Academies of Sciences, Engineering, and 
+Medicine, “a digital twin is a set of virtual information constructs that 
+mimics the structure, context, and behavior of a natural, engineered, 
+or social system (or system-of-systems), is dynamically updated with 
+data from its physical twin, has a predictive capability, and informs 
+decisions that realize value. The bidirectional interaction between the 
+virtual and the physical is central to the digital twin”1 (Fig. 1).
+In the cancer world, a digital twin can be a virtual replication of a 
+cancer cell, a tumour or a patient with cancer or can be used to build 
+a population of patients with cancer that evolves continuously with 
+data input2. The concept of a digital twin that benefits patients with 
+cancer and also accelerates cancer drug development is a relatively 
+novel one inspired by the manufacturing world and aeronautical space 
+technology. The value of utilizing digital twins in such business sectors 
+lies in the ability to simulate multiple processes or situations simulta-
+neously and then understand the diverse possible outcomes that may 
+arise through the alteration or tweaking of specific factors3. A digital 
+twin of an aeroplane or a car engine is considerably more cost- and 
+time-effective than building an actual prototype, especially when 
+more than 100 different scenarios are being tested. However, in the 
+oncology world, the idea of integrating digital twins into healthcare to 
+improve cancer care is still relatively new, owing to the numerous gaps 
+in understanding the biological mechanisms that underpin cancer.
+Digital twins for cancer: what are the clinical applications?
+There are numerous potential clinical applications for digital twin tech-
+nology in advancing oncology care and potentially transforming the 
+approach to cancer care to transition from population evidence-based 
+medicine to truly personalized, precision medicine. At present, clini-
+cians continue to offer cancer treatments to patients on the basis of the 
+overall response rates of populations of patients enrolled in clinical tri-
+als, which in most cases are not representative of the response rate of an 
+individual patient. When treatment fails, the negative impact of adverse 
+drug events, both psychological and physical, can be particularly 
+detrimental and intolerable to the patient, which highlights the need to 
+have tools, accessible in the clinic, that can accurately predict outcomes 
+for that patient. Simple decision-aid tools and biomarkers are routinely 
+used for decision-making, such as assessing the benefit of adjuvant 
+chemotherapy (for example, using Oncotype DX in early-stage, oes-
+trogen receptor-positive breast cancer) and matching drugs, such as 
+selecting poly(ADP-ribose) polymerase inhibitors for tumours with 
+BRCA1 or BRCA2 mutations4,5. However, these biomarkers have limited 
+scope, and the current strategy for personalized oncology treatment 
+is to identify ‘one biomarker for one drug’ using a specific diagnostic 
+platform6,7. A digital twin has the potential to move beyond a single 
+biomarker or a collection of biomarkers by modelling and simulating 
+treatment predictions for multiple drugs at the same time to inform the 
+clinical decisions of clinicians and patients, as well as those of research-
+ers and drug developers, while updating and deepening understanding 
+to iteratively improve outcomes moving forward.
+Personalized, individualized treatment predictions. As digital 
+twins are intended to be fit for purpose, a digital twin intended to 
+guide personalized treatment would generate individualized pre-
+dictions informed by individual patient data, moving away from 
+population-based statistics of overall treatment response or survival8. 
+Digital twins can be trained to predict treatment response to multiple 
+different drug combinations before the treatment is administered, 
+even when encountering a difficult-to-treat cancer type, such as pan-
+creatic cancer or triple-negative breast cancer with a relatively poorer 
+outcome, to help select the optimal treatment9.
+Tumour evolution. This computational approach holds strong poten-
+tial to truly capture tumour evolution in real time, integrating the 
+time scale as data are assimilated into the understanding of cancer 
+biology. For example, at the time of relapse, a new biopsy is obtained 
+from either a metastatic lesion or a liquid biopsy, and this new molecu-
+lar information could be used to update the digital twin model for 
+the patient. The interleaved investigations, such as blood tests and 
+imaging data that have been obtained between biopsies, can then be 
+put into context of the biology revealed from this new biopsy. Con-
+sequently, recalibration of the model will generate new treatment 
+predictions because the model is updated to reflect the change in 
+tumour biology over time.
+Simulation of clinical trials. Digital twins of individual patients can 
+be used to construct virtual clinical trial cohorts, from a single-arm 
+study to a multi-arm randomized control trial. Companies can quickly 
+simulate how their novel drug performs as a single agent and in differ-
+ent combinations and understand efficacy relative to the standard 
+of care. As the technology improves and matures, hypothetically, 
+trial cohorts could be built to ensure representation of male patients 
+with breast cancer, or for specific populations such as Black or Asian 
+ Check for updates
+
+nature reviews cancer
+state of healthcare infrastructure, those best placed to offer tumour 
+sequencing are best placed to utilize digital twin technology. A financial 
+strategy is needed to decide who will absorb these additional compu-
+tational costs for predictive analytics and how they will be absorbed. 
+Cost-effectiveness justifications can be made by quantifying against 
+cost savings made through better cancer control and the avoidance of 
+using ineffective chemotherapy and associated hospital encounters. 
+Assigning costs and who will pay is an existing challenge for commer-
+cial entities invested in personalized oncology. Should the patient 
+pay for the test, or should the organisation, the healthcare system or 
+the pharmaceutical industry that benefits from technology recom-
+mendations? In addition, honest discussions are needed about the 
+ethical dilemmas of AI and the need for regulatory approval pathways 
+and legal frameworks without punitive barriers that need to match the 
+rapid pace of technology development. Therefore, the field needs to 
+ensure that an adequate ecosystem exists to manage the upcoming 
+explosion of novel AI technologies.
+Conclusions
+Digital twin technology could be the game-changer in delivering preci-
+sion oncology, yet it will need a convincing body of evidence to drive 
+its widespread adoption in the oncology world. Successful delivery of 
+digital twin technology for cancer will require clinical and scientific 
+experts onboard to recognize its value and have the willingness to test 
+the technology robustly, to shape it and push for further development.
+Uzma Saddia Asghar 
+  1,2,3 
+ & Caroline Chung4,5,6
+1Concr, London, UK. 2Breast Unit, Medical Oncology, The Royal 
+Marsden NHS Foundation Trust, London, UK. 3Medical Oncology, 
+Breast Unit, Guys and St Thomas’s NHS Foundation Trust, London, UK.  
+4Department of Radiation Oncology, The University of Texas MD 
+Anderson Cancer Center, Houston, TX, USA. 5Department of 
+Neuroradiology, The University of Texas MD Anderson Cancer Center, 
+Houston, TX, USA. 6Institute for Data Science in Oncology, The 
+University of Texas MD Anderson Cancer Center, Houston, TX, USA.  
+ e-mail: uzma@concr.co
+Published online: xx xx xxxx
+patients, which currently represent less than 10% of trial participants10. 
+There is also flexibility in setting the desired trial outcome from treat-
+ment response to overall survival. Owing to soaring drug-development 
+costs, overall survival has lost popularity as a primary end point for 
+cancer trials, despite widespread agreement that it is an excellent study 
+endpoint. Digital twin survival predictions can provide additional sup-
+portive evidence for those studies designed only to predict surrogate 
+endpoints for overall survival.
+Current limitations of digital twins
+The clinical validation of digital twin technology in oncology is cur-
+rently in progress (unpublished data), so it is available for research use 
+only, which enables its integration into drug-development pipelines. 
+The promise of this technology is exciting, yet to convince the field of 
+oncology of the benefit of integrating digital twins into healthcare, both 
+validation and ‘trust’ are needed to attain regulatory approval and clini-
+cal integration. We would argue that the level of evidence needed should 
+reflect the current requirements for the approval of genomic biomarker 
+platforms, because digital twin technology constitutes molecular pro-
+files of tumours from genomic analyses plus computational algorithms, 
+a product of scientific and technological progress.
+Current technical concerns about digital twin technology, particu-
+larly if artificial intelligence (AI) is leveraged, include model overfit-
+ting, training on inadequate or sparse or heterogeneous datasets, and 
+quantification of uncertainty1. Reporting accuracy metrics can help 
+establish reliability, but which accuracy metrics and thresholds should 
+be used is yet to be crystallized. Minimizing false negative results — for 
+example, when the model wrongly predicts a patient will not respond 
+to treatment — is also important.
+Challenges of technology implementation
+Implementing precision oncology has been a mammoth global task 
+over recent years. Digital twin technology is probably one of the most 
+powerful emerging tools for enabling precision oncology, transform-
+ing disease biology into meaningful actionable clinical insights about 
+treatment response and future clinical outlook. However, the foresee-
+able challenges of technological implementation reflect those encoun-
+tered both for precision oncology and AI. For example, with the current 
+Real patient
+Digital twin
+The patient and the tumour from which 
+data are gathered using various clinical 
+assessments to inform the digital twin 
+The virtual representation composed of models describing 
+temporal +/– spatial characteristics of the patient and tumour 
+with dynamic updates using data from the real world patient
+Continued 
+assessments
+Treatments
+Modelling
+A range of models 
+may be used and 
+potentially integrated. 
+Newly acquired data 
+are assimilated and the 
+models are calibrated, 
+updated and estimated
+Simulations of 
+potential treatments 
+can generate 
+predictions of 
+outcome and in turn 
+can be optimized to 
+determine the most 
+favorable treatment 
+options
+Human and digital 
+twin interaction
+Data collection
+• Imaging
+• Lab tests
+• Clinical 
+assessments
+• Laboratory tests
+• Biosensors
+• Patient-reported
+outcomes
+VVUQ
+Data integration 
+and assimilation
+Simulations
+Utilizing the simulated predictions and related 
+uncertainties, the clinician and patient can 
+make informed clinical decisions around 
+treatment and also the clinical assessments, 
+which aﬀect the data informing the digital twin
+Fig. 1 | Example of a digital twin of a patient with cancer and the tumour. +/–, and/or; VVUQ, verification, validation and uncertainty quantification. Adapted with 
+permission from ref. 1, National Academies Press.
+
+nature reviews cancer
+References
+1.	
+National Academies of Sciences, Engineering, and Medicine. Foundational research gaps 
+and future directions for digital twins. https://doi.org/10.17226/26894 (National Academies 
+Press, 2024).
+2.	
+Leslie, M. “Digital twins” may improve treatment prediction. Cancer Discov. https://doi.org/ 
+10.1158/2159-8290.CD-NW2024-0091 (2023).
+3.	 Attaran, M. & Celik, B. G. Digital twin: benefits, use cases, challenges, and opportunities. 
+Decision Analytics J. 6, 100165 (2023).
+4.	 Sparano, J. A. et al. Adjuvant chemotherapy guided by a 21-gene expression assay in 
+breast cancer. N. Engl. J. Med. 379, 111–121 (2018).
+5.	
+Tutt, A. N. J. et al. Adjuvant olaparib for patients with BRCA1 - or BRCA2-mutated breast 
+cancer. N. Engl. J. Med. 384, 2394–2405 (2021).
+6.	 Mateo, J. et al. A framework to rank genomic alterations as targets for cancer precision 
+medicine: The ESMO Scale for Clinical Actionability of molecular Targets (ESCAT). Ann. 
+Oncol. 29, 1895–1902 (2018).
+7.	
+Suehnholz, S. P. et al. Quantifying the expanding landscape of clinical actionability for 
+patients with cancer. Cancer Discov. 14, 49–65 (2024).
+8.	 Griffiths, M. et al. Computational prediction of therapeutic response and cancer 
+outcomes. Preprint at medRxiv https://doi.org/10.1101/2024.01.17.24301444 (2024).
+9.	
+Kelsey, M. D. et al. Inclusion and diversity in clinical trials: actionable steps to drive lasting 
+change. Contemp. Clin. Trials 116, 106740 (2022).
+10.	 Yankeelov, T. E. et al. Designing clinical trials for patients who are not average. iScience 
+https://doi.org/10.1016/j.isci.2023.108589 (2024).
+Competing interests
+U.S.A. is the chief scientific officer for Concr and receives a salary. C.C. declares no competing 
+interests.
+

@@ -1,0 +1,1456 @@
+RaY
+Research at the University of York St John
+For more information please contact RaY at
+ray@yorksj.ac.uk
+Olawade, David, Oisakede, Emmanuel O., Bello, Oluwakemi 
+Jumoke, Analikwu, Claret Chinenyenwa, Egbon, Eghosasere and 
+Ojo, Adeyinka (2026) Digital Twins in Oncology: From Predictive 
+Modelling to Personalised Treatment Strategies. Critical Reviews in 
+Oncology/Hematology, 220. p. 105171.  
+Downloaded from: https://ray.yorksj.ac.uk/id/eprint/13911/
+The version presented here may differ from the published version or version of record. If 
+you intend to cite from the work you are advised to consult the publisher's version:
+https://doi.org/10.1016/j.critrevonc.2026.105171
+Research at York St John (RaY) is an institutional repository. It supports the principles of 
+open access by making the research outputs of the University available in digital form. 
+Copyright of the items stored in RaY reside with the authors and/or other copyright 
+owners. Users may access full text items free of charge, and may download a copy for 
+private study or non-commercial research. For further reuse terms, see licence terms 
+governing individual outputs.  Institutional Repositories Policy Statement
+
+Digital twins in oncology: From predictive modelling to personalised 
+treatment strategies
+David B. Olawade a,b,c,*
+, Emmanuel O. Oisakede d,e, Oluwakemi Jumoke Bello f,  
+Claret Chinenyenwa Analikwu g, Eghosasere Egbon h, Adeyinka Ojo i
+a Department of Allied and Public Health, School of Health, Sport and Bioscience, University of East London, London E16 2RD, UK
+b Department of Research and Innovation, Medway NHS Foundation Trust, Gillingham, Kent ME7 5NY, UK
+c Department of Public Health, York St John University, London E14 2BA, UK
+d Department of Clinical Oncology, Leeds Teaching Hospitals Trust, Leeds, UK
+e Department of Health Research, University of Leeds, Leeds, UK
+f The Clinical Research Centre, The London Clinic, 20 Devonshire Place, London W1G 6BW, UK
+g Department of Microbiology, University Hospital Southampton NHS foundation Trust, Hampshire SO16 6YD, UK
+h Department of Tissue Engineering and Regenerative Medicine, Faculty of Life Science Engineering, FH Technikum, Vienna, Austria
+i Department of Artificial Intelligence and Data Factory, Capgemini plc, London EC4V 4HN, UK
+A R T I C L E  I N F O
+Keywords:
+Digital twin
+Oncology
+Precision medicine
+Artificial intelligence
+Predictive modelling
+A B S T R A C T
+The digital twin (DT) concept, originating from engineering disciplines, has emerged as a transformative tech­
+nology in healthcare, particularly in oncology. A digital twin creates a dynamic, virtual replica of a patient's 
+physiological and pathological state, integrating multi-dimensional data to enable personalised cancer care. 
+Despite growing interest, comprehensive reviews examining the breadth of DT applications in oncology remain 
+limited. This narrative review aims to synthesise current evidence on digital twin applications in oncology, 
+evaluate their potential to transform cancer care delivery, and identify challenges hindering clinical translation. 
+A comprehensive literature search was conducted across PubMed, Scopus, Web of Science, and IEEE Xplore 
+databases from inception to September 2025. Studies describing DT development, validation, or application in 
+any cancer type were included. Grey literature, conference proceedings, and expert commentaries were also 
+reviewed to capture emerging trends. Digital twins demonstrate applications across the cancer care continuum, 
+including precision treatment selection, radiotherapy optimisation, drug development, immuno-oncology 
+modelling, surgical planning, and survivorship care. Integration of multi-omics data, imaging biomarkers, and 
+artificial intelligence enables dynamic simulation of tumour behaviour and treatment response. However, 
+challenges persist in data integration, model validation, computational scalability, and ethical governance. 
+Digital twin technology holds substantial promise for advancing precision oncology through predictive, per­
+sonalised, and adaptive care strategies. Addressing current limitations through interdisciplinary collaboration 
+and regulatory framework development is essential for clinical implementation.
+1. Introduction
+The heterogeneous nature of cancer characterised by diverse mo­
+lecular profiles, varying treatment responses, and unpredictable disease 
+trajectories, presents significant challenges in clinical management. 
+Traditional one-size-fits-all treatment approaches have gradually given 
+way to precision oncology, which seeks to tailor interventions based on 
+individual patient characteristics. However, despite advances in mo­
+lecular diagnostics and targeted therapies, predicting treatment 
+outcomes and optimising therapeutic strategies remain formidable 
+challenges in contemporary oncology practice.
+The advent of digital health technologies has revolutionised 
+healthcare delivery, with data-driven approaches increasingly inform­
+ing clinical decisions. The integration of genomics, proteomics, radio­
+mics, and electronic health records has generated unprecedented 
+volumes of patient data. Yet, translating these complex, multi- 
+dimensional datasets into actionable clinical insights remains a bottle­
+neck for clinicians (Matheny et al., 2020). Conventional predictive 
+* Corresponding author at: Department of Allied and Public Health, School of Health, Sport and Bioscience, University of East London, London E16 2RD, UK.
+E-mail address: d.olawade@uel.ac.uk (D.B. Olawade). 
+Contents lists available at ScienceDirect
+Critical Reviews in Oncology / Hematology
+journal homepage: www.elsevier.com/locate/critrevonc
+https://doi.org/10.1016/j.critrevonc.2026.105171
+Received 31 October 2025; Received in revised form 27 January 2026; Accepted 29 January 2026  
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+Available online 30 January 2026 
+1040-8428/© 2026 The Author(s). Published by Elsevier B.V. This is an open access article under the CC BY license ( http://creativecommons.org/licenses/by/4.0/ ). 
+
+models, whilst useful, are often static and fail to capture the dynamic 
+nature of cancer progression and treatment response (Olawade et al., 
+2025). There is an urgent need for innovative computational frame­
+works that can synthesise diverse data streams, simulate disease tra­
+jectories, and enable real-time adaptation of treatment strategies.
+Digital twin (DT) technology, originally developed in aerospace and 
+manufacturing industries, has emerged as a promising solution to these 
+challenges. A digital twin is defined as a dynamic, virtual representation 
+of a physical entity in this case, a cancer patient that evolves in parallel 
+with its real-world counterpart (Jones et al., 2020; Katsoulakis et al., 
+2024). In oncology, DTs aim to integrate multi-omics data, clinical 
+history, imaging findings, and lifestyle factors to create patient-specific 
+models that simulate tumour growth, predict therapeutic responses, and 
+enable scenario testing. Unlike traditional predictive models, oncology 
+DTs have the potential to continuously update based on new patient 
+data, offering a dynamic framework for personalised cancer care (Jones 
+et al., 2020). This paradigm shift from static prediction to dynamic 
+simulation represents a fundamental advancement in precision 
+oncology.
+Recent years have witnessed growing interest in DT applications 
+across medical specialties, with oncology emerging as a particularly 
+promising domain. The complexity and heterogeneity of cancer, com­
+bined with the availability of rich multi-modal datasets, make oncology 
+an ideal testing ground for DT technology. Pilot and proof-of-principle 
+studies (especially in breast cancer) have demonstrated the feasibility 
+of tumour- or patient-specific digital twins in predicting treatment re­
+sponses and optimising treatment schedules (Wu et al., 2025). Artificial 
+intelligence (AI) and machine-learning methods enhance the predictive 
+capabilities of such DTs by enabling integration of imaging, mathe­
+matical modelling, and sometimes early-treatment data. However, evi­
+dence is limited for their use across all common cancer types, especially 
+in terms of toxicity mitigation, and their translation into routine clinical 
+practice remains constrained by technical, ethical, regulatory, and data 
+challenges.
+Current oncology practice lacks comprehensive, dynamic tools that 
+can integrate diverse patient data to predict treatment outcomes and 
+optimise therapeutic strategies in real time. Whilst precision medicine 
+has made significant strides, most predictive models remain static and 
+fail to capture the evolving nature of cancer. Digital twin technology 
+offers a novel solution by creating dynamic, patient-specific models that 
+aim to continuously update based on new data. However, evidence on 
+DT applications in oncology is scattered across multiple disciplines, and 
+a comprehensive synthesis of current applications is lacking. This 
+narrative review addresses this gap by systematically examining DT 
+applications across the cancer care continuum, from diagnosis to sur­
+vivorship. The novelty of this review lies in its comprehensive coverage 
+of diverse DT applications, critical evaluation of technical and ethical 
+challenges, and identification of pathways for clinical translation. The 
+primary aim is to synthesise evidence on digital twin applications in 
+oncology, evaluate their transformative potential, and identify barriers 
+to implementation. Specific objectives include: (1) describing the con­
+ceptual framework of oncology DTs; (2) reviewing current applications 
+across cancer care domains; (3) analysing technical, ethical, and regu­
+latory challenges; and (4) proposing future directions for research and 
+clinical implementation.
+2. Methods
+2.1. Search strategy
+A comprehensive literature search was conducted across four major 
+databases: PubMed/MEDLINE, Scopus, Web of Science, and IEEE 
+Xplore. The search covered all publications from database inception to 
+September 2025. The search strategy employed a combination of Med­
+ical Subject Headings (MeSH) terms and free-text keywords related to 
+digital twins and oncology. The core search string was: ("digital twin*" 
+OR "virtual patient*" OR "in silico model*" OR "computational model*" 
+OR "patient-specific model*") AND ("oncology" OR "cancer" OR 
+"neoplasm*" OR "tumour" OR "tumor" OR "malignancy") AND ("precision 
+medicine" OR "personalised medicine" OR "treatment planning" OR 
+"predictive model*").
+2.2. Inclusion and exclusion criteria
+Studies were included if they: (1) described the development, vali­
+dation, or application of digital twin technology in any cancer type; (2) 
+reported on computational modelling approaches for patient-specific 
+cancer care; (3) discussed integration of multi-omics, imaging, or clin­
+ical data for cancer prediction; or (4) addressed technical, ethical, or 
+regulatory aspects of DT implementation in oncology. Both original 
+research articles and review papers were included. Exclusion criteria 
+comprised: (1) studies focusing solely on population-level models 
+without patient-specific components; (2) articles describing only general 
+computational techniques without oncology applications; and (3) pub­
+lications not available in English.
+2.3. Data extraction and synthesis
+Following duplicate removal, titles and abstracts were screened for 
+relevance. Full-text articles of potentially eligible studies were retrieved 
+and assessed against inclusion criteria. Given the narrative nature of this 
+review, a qualitative synthesis approach was employed. Data extracted 
+included: study design, cancer type, DT components (data sources, 
+computational methods), clinical applications, validation approaches, 
+reported outcomes, and identified challenges. Grey literature, including 
+conference proceedings, technical reports, and expert commentaries, 
+was also reviewed to capture emerging trends and ongoing initiatives. 
+Thematic analysis was used to organise findings into coherent domains 
+of DT application in oncology.
+3. Concept and framework of digital twin in oncology
+3.1. Defining digital twin in cancer care
+The digital twin concept in oncology extends beyond simple pre­
+dictive modelling to create a comprehensive, dynamic virtual repre­
+sentation of an individual patient's cancer journey. An oncology DT aims 
+to integrate multiple data layers, genomic and molecular profiles, 
+tumour histopathology, radiological imaging, clinical history, treatment 
+records, and lifestyle factors, into a unified computational framework. 
+This integration has the potential to enable the simulation of tumour 
+behaviour under various scenarios, including different treatment regi­
+mens, timing of interventions, and disease progression pathways (Jones 
+et al., 2020).
+Central to the DT paradigm is the concept of bidirectional data flow. 
+Unlike conventional models that provide one-time predictions, DTs aim 
+to continuously receive real-world data from the patient and update 
+their internal representations accordingly (Katsoulakis et al., 2024). 
+When a patient undergoes imaging, receives treatment, or experiences 
+disease progression, these data are fed back into the DT, refining its 
+accuracy and enabling more precise predictions over time. This iterative 
+refinement process mirrors the biological evolution of cancer and cre­
+ates a learning system that becomes increasingly personalised to the 
+individual patient. Fig. 1 illustrates the conceptual framework of digital 
+twin technology in oncology, demonstrating how diverse data streams 
+are integrated to create a dynamic virtual patient representation.
+3.2. Technical architecture and data integration
+The technical architecture of an oncology DT typically comprises 
+three core components: the data layer, the computational layer, and the 
+interface layer. The data layer aggregates information from electronic 
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+2 
+
+health records, laboratory information systems, picture archiving and 
+communication systems (PACS), genomic databases, and patient- 
+reported outcomes. Data harmonisation and standardisation are crit­
+ical at this stage, as information originates from heterogeneous sources 
+with varying formats and quality (Mollica et al., 2024).
+The computational layer employs a hybrid approach combining 
+mechanistic modelling and machine learning. Mechanistic models, 
+based on biological principles and differential equations, simulate 
+tumour growth dynamics, drug pharmacokinetics, and radiation dose- 
+response relationships (Laubenbacher et al., 2024; Kolokotroni et al., 
+2024; Coveney et al., 2025). Machine learning algorithms, including 
+deep neural networks and ensemble methods, complement mechanistic 
+models by identifying complex patterns in high-dimensional data and 
+making predictions where biological mechanisms are incompletely un­
+derstood (Mollica et al., 2024; Ștef˘anig˘a et al., 2024). The integration of 
+these approaches aims to create a robust framework capable of both 
+interpretable simulation and accurate prediction.
+A critical consideration in DT architecture is uncertainty quantifi­
+cation and error propagation. Given that digital twins integrate data 
+from diverse sources, each with inherent measurement errors, missing 
+values, and variability, understanding how uncertainties propagate 
+through the computational models is essential for reliable clinical 
+decision-making (Kemkar et al., 2024; Giansanti and Morelli, 2025). 
+Probabilistic methods, Bayesian inference frameworks, and ensemble 
+modelling approaches are increasingly being incorporated to charac­
+terise prediction uncertainty and provide confidence intervals alongside 
+point estimates (Dhiman et al., 2022; Amasiadi et al., 2025). Without 
+explicit uncertainty quantification, clinicians may be unable to assess 
+the reliability of DT predictions, potentially leading to inappropriate 
+clinical decisions. Future DT systems must implement robust uncertainty 
+propagation methods to ensure that confidence in predictions aligns 
+with their actual accuracy.
+The interface layer provides clinicians with intuitive visualisations 
+and decision-support tools. Interactive dashboards display tumour pro­
+gression trajectories, treatment response predictions, and risk stratifi­
+cation results. Scenario-testing modules allow oncologists to explore 
+"what-if" questions, such as the predicted outcome of delaying surgery or 
+switching from chemotherapy to immunotherapy (Wentzel et al., 2024). 
+This layer translates complex computational outputs into actionable 
+clinical insights, facilitating shared decision-making between healthcare 
+providers and patients.
+3.3. Multi-omics integration and systems biology
+Modern oncology DTs increasingly aim to incorporate multi-omics 
+data, reflecting the multi-layered complexity of cancer biology 
+(Kolokotroni et al., 2024; Moztarzadeh et al., 2023). Genomic, tran­
+scriptomic, proteomic, and metabolomic data each contribute distinct 
+biological insights: genomic data identify driver mutations, copy num­
+ber variations, and mutational signatures that influence therapeutic 
+vulnerability, whilst transcriptomic analysis reveals gene expression 
+patterns associated with treatment response and resistance mechanisms 
+(Kolokotroni et al., 2024). Proteomic and metabolomic data provide 
+insights into functional consequences of genetic alterations and meta­
+bolic reprogramming within tumours (Aghamiri and Amin, 2025).
+Integrating these diverse omics layers requires systems biology ap­
+proaches that model molecular interactions, signalling pathways, and 
+regulatory networks. Pathway analysis tools identify dysregulated bio­
+logical processes, whilst network modelling reveals potential thera­
+peutic targets and combination strategies (Aghamiri and Amin, 2025). 
+The incorporation of single-cell sequencing data has added another 
+dimension, enabling DTs to capture intra-tumoural heterogeneity and 
+predict the emergence of resistant subclones under therapeutic pressure 
+(Li et al., 2022a). These advances are exemplified by recent AI-driven 
+Molecular Twin platforms that integrate multi-omic data to predict 
+outcomes and therapeutic responses in cancer (Osipov et al., 2024).
+4. Applications of digital twins in oncology
+The following sections examine how digital twin technology is being 
+applied across different stages of cancer care, from initial treatment 
+selection through long-term survivorship monitoring. Digital twins 
+demonstrate applications across the cancer care continuum (Fig. 2), 
+with the potential to enable precision medicine approaches from initial 
+diagnosis through long-term survivorship.
+Fig. 1. Conceptual framework of digital twin technology in oncology showing bidirectional data flow between the real patient and virtual representation. The system 
+integrates multi-omics data, clinical records, imaging, and lifestyle factors through computational layers to enable predictive modeling and personalized treatment 
+optimization. Not all components are currently implemented in all oncology digital twin platforms; the figure represents an aspirational integrated framework.
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+3 
+
+Fig. 2. Digital twin applications across the cancer care continuum. Six key application domains are illustrated: (A) Precision treatment selection with drug response 
+prediction, (B) Radiotherapy planning and dose optimization, (C) Drug development through in silico trials, (D) Immuno-oncology modeling of tumor microenvi­
+ronment, (E) Surgical planning with 3D visualization, and (F) Survivorship care with long-term monitoring. The figure illustrates potential applications currently at 
+varying stages of development and clinical validation.
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+4 
+
+4.1. Precision oncology and personalised treatment selection
+One of the most promising applications of DT technology lies in 
+precision treatment selection, where virtual simulations aim to guide 
+therapeutic decision-making. By integrating a patient's molecular profile 
+with tumour growth kinetics and treatment response data, DTs have the 
+potential to predict the efficacy and toxicity of various therapeutic op­
+tions. In breast cancer, DTs have been developed to simulate responses 
+to different chemotherapy regimens and targeted agents. For example, 
+an MRI-based digital twin calibrated to individual imaging data pre­
+dicted pathological complete response (pCR) in triple-negative breast 
+cancer and was used to optimise neoadjuvant chemotherapy schedules 
+for each patient (Wu et al., 2025). These models typically incorporate 
+tumour receptor status, genomic alterations, and clinical covariates to 
+rank treatment options by predicted outcome (Mollica et al., 2024).
+In lung cancer, DTs are being explored for modelling response to 
+targeted therapies (e.g., EGFR inhibitors) by integrating mutation pro­
+files, imaging, and resistance mechanisms (Gevaert et al., 2017; Wang 
+et al., 2019). Preliminary systems point toward the ability to anticipate 
+treatment failure or suggest optimal sequencing of lines of therapy. 
+However, large prospective validations comparing DT-guided selection 
+versus standard care remain scarce.
+Beyond regimen selection, DTs also have the potential to enable dose 
+optimisation by simulating relationships between drug exposure, organ 
+function, and therapeutic effect. For patients with renal or hepatic 
+impairment, DT-based pharmacokinetic models aim to personalise 
+dosing schedules to maintain efficacy while minimising toxicity, 
+particularly for narrow-therapeutic-index drugs such as platinum-based 
+agents and combination therapies (Prunella et al., 2025).
+A landmark adaptive clinical trial in metastatic castrate-resistant 
+prostate cancer (mCRPC) illustrated how DT-inspired adaptive therapy 
+principles can improve outcomes. During this trial, abiraterone treat­
+ment was halted once prostate-specific antigen (PSA) levels decreased 
+by 50 % and restarted when PSA levels returned to baseline (Zhang 
+et al., 2022). This cyclical, feedback-controlled approach maintained 
+competition between drug-sensitive and resistant tumour populations, 
+delaying resistance and extending disease control. This finding demon­
+strates how mechanistic evolutionary DT models could capture indi­
+vidual tumour growth dynamics, interactions with therapy, and 
+simulation of retreatment timing.Tables 1–3
+4.2. Radiotherapy planning and optimisation
+Radiation oncology has emerged as a frontrunner in clinical DT 
+implementation, given its quantitative nature and reliance on imaging 
+and computational dose calculation. Modern DTs in radiotherapy 
+integrate anatomical imaging (CT, MRI), functional imaging (PET), 
+tumour delineation, and normal tissue constraints to optimise treatment 
+planning (Chaudhuri et al., 2023). By simulating thousands of potential 
+dose distributions, these systems identify plans that maximise tumour 
+coverage whilst sparing critical organs such as the heart, lungs, and 
+spinal cord.
+Adaptive radiotherapy, a key application of DT technology, enables 
+real-time plan modification based on changes in tumour size, shape, or 
+position during treatment. For patients with head and neck cancer, 
+significant weight loss during radiotherapy can alter the relationship 
+between the tumour and surrounding anatomy (Noble et al., 2019). DTs 
+continuously monitor these changes through repeat imaging and auto­
+matically generate revised treatment plans that maintain optimal dose 
+distribution. This approach has been shown to reduce acute toxicity and 
+improve local control rates.
+DTs also have the potential to facilitate prediction of radiation- 
+induced toxicity by modelling dose-response relationships for normal 
+tissues (Chaudhuri et al., 2023). For breast cancer patients receiving 
+radiotherapy, cardiac dose is a critical concern for long-term cardio­
+vascular health. DTs aim to estimate the lifetime risk of coronary events 
+based on individualised heart dose distributions, patient age, and car­
+diovascular risk factors (Thangaraj et al., 2024). This enables clinicians 
+to balance oncological benefit against potential late toxicity, particu­
+larly in young patients with excellent prognosis.
+4.3. Drug development and in silico clinical trials
+The pharmaceutical industry faces escalating costs and prolonged 
+timelines in oncology drug development, with the average cost of 
+bringing a new cancer drug to market exceeding $2 billion, which may 
+even fail to reach the market (Austin and Hayford, 2021). DT technology 
+offers a paradigm shift by enabling in silico clinical trials, where virtual 
+patient cohorts are used to test drug efficacy and toxicity before pro­
+gressing to human trials. These virtual cohorts are generated by sam­
+pling from distributions of patient characteristics derived from real 
+clinical data, creating diverse populations that reflect the heterogeneity 
+encountered in actual practice (Surendran et al., 2023).
+In silico trials allow rapid exploration of multiple scenarios: different 
+dosing schedules, combination regimens, and patient selection criteria. 
+For example, DTs have been used to optimise the design of immuno­
+therapy trials by identifying biomarkers that predict response to certain 
+chemotherapeutic agents (Giansanti and Morelli, 2025; Moingeon et al., 
+2023). By simulating trial outcomes across various patient stratification 
+strategies, pharmaceutical companies can design more efficient trials 
+with higher success rates and smaller sample sizes. Regulatory agencies, 
+including the FDA and EMA, are increasingly receptive to incorporating 
+Table 1 
+Applications of Digital Twins Across the Oncology Care Continuum.
+Clinical Domain
+Specific Applications
+Key Data Inputs
+Computational Methods
+Clinical Outcomes
+Precision Treatment Selection (
+Bordukova et al., 2023)
+Drug response prediction, regimen 
+ranking, dose optimization
+Genomics, drug levels, tumour 
+kinetics, comorbidities
+Machine learning, 
+pharmacokinetic models, response 
+prediction algorithms
+Improved progression-free 
+survival, reduced toxicity
+Radiotherapy Planning (Sumini 
+et al., 2024)
+Dose distribution optimisation, 
+normal tissue sparing, adaptive 
+planning
+CT/MRI imaging, tumour 
+geometry, tissue density, organ 
+motion
+Monte Carlo simulation, dose- 
+volume modelling, optimisation 
+algorithms
+Reduced radiation toxicity, 
+improved local control
+Drug Development (Jiang et al., 
+2023; Chasseloup et al., 2023; 
+Kleeberger, 2025)
+Virtual clinical trials, biomarker 
+identification, patient stratification
+Multi-omics data, clinical trial 
+databases, drug properties
+Population modelling, Bayesian 
+inference, virtual cohort 
+generation
+Accelerated drug approval, 
+reduced trial costs
+Immuno-oncology (Wang et al., 
+2024)
+Checkpoint inhibitor response 
+prediction, combination therapy 
+design
+Tumour microenvironment 
+profiling, immune markers, 
+imaging
+Agent-based modelling, immune 
+system simulation, network 
+analysis
+Enhanced immunotherapy 
+response rates
+Surgical Planning (Mekki et al., 
+2025; Shu et al., 2023)
+Resection boundary planning, 
+complication prediction, operative 
+guidance
+3D imaging, tumour vasculature, 
+organ anatomy
+Computational fluid dynamics, 
+biomechanical modelling, 
+augmented reality
+Reduced surgical 
+complications, improved 
+precision
+Survivorship Care (Sarp et al., 
+2023)
+Recurrence/progression risk 
+assessment, toxicity monitoring, 
+quality of life prediction
+Follow-up imaging, biomarkers, 
+patient-reported outcomes
+Longitudinal modelling, risk 
+prediction algorithms, symptom 
+tracking
+Early response tracking, 
+improved quality of life
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+5 
+
+in silico evidence into drug approval pathways, particularly for rare 
+cancers where large-scale trials are infeasible (Pappalardo et al., 2019).
+Beyond clinical trial design, DTs have the potential to accelerate 
+biomarker discovery by identifying molecular signatures associated 
+with treatment response (Rodriguez et al., 2021). Machine learning 
+models analyse multi-omics data from virtual patient cohorts to predict 
+which genetic alterations, pathway activations, or immune profiles 
+correlate with drug sensitivity (Liu et al., 2025). These biomarkers can 
+then be validated in smaller, focused clinical studies, streamlining the 
+path to personalised therapy.
+4.4. Immuno-oncology and tumour microenvironment modelling
+The complexity of immune system-tumour interactions presents both 
+opportunities and challenges for DT development. Immunotherapy 
+response depends on multiple factors: tumour mutational burden, neo­
+antigen presentation, immune cell infiltration, checkpoint molecule 
+expression, and immunosuppressive signals within the tumour micro­
+environment. DTs in immuno-oncology aim to integrate these elements 
+to predict which patients will benefit from checkpoint inhibitors, 
+adoptive cell therapies, or cancer vaccines.
+Agent-based modelling, a technique where individual cells (tumour 
+cells, T cells, macrophages) are simulated as discrete entities, has proven 
+valuable for immuno-oncology DTs. These models capture spatial re­
+lationships, cell-cell interactions, and temporal dynamics of the immune 
+response. By simulating the effects of checkpoint inhibitors on the 
+tumour microenvironment, DTs have the potential to predict response 
+likelihood and optimal treatment timing. For example, Mongeon et al. 
+(2024) used a spatial agent-based model (ABM) initialised with 
+patient-derived 
+data, 
+oncolytic 
+virus, 
+and 
+combination 
+ther­
+apies/immune checkpoint inhibitors to model immune responses in 
+glioblastoma. Their simulations identified factors that influenced the 
+success of immune checkpoint inhibitors and suggested how spatial 
+immune cell density could impact treatment efficacy. Other multiscale 
+ABMs have been developed to capture how neoantigen expression, im­
+mune checkpoint signalling (e.g., PD-1/PD-L1), and tumour growth 
+affect response to immunotherapy. These models can also simulate the 
+effects of combination strategies, such as checkpoint inhibitors with 
+chemotherapy or oncolytic viruses (Gong et al., 2017; Norton et al., 
+2019). Such modelling approaches offer a promising direction for 
+rational design of immuno-oncology trials by narrowing down treatment 
+combinations and patient selection strategies prior to human studies.
+Table 2 
+Major Challenges in Digital Twin Implementation and Potential Solutions.
+Challenge Domain
+Specific Issues
+Technical Barriers
+Potential Solutions
+Timeframe
+Data Integration (Mollica et al., 
+2024; HL7 International, 2024)
+EHR fragmentation, format heterogeneity, 
+missing data
+Limited interoperability, 
+inconsistent standards
+FHIR/HL7 standard adoption, federated 
+learning, automated data pipelines
+2–5 years
+Model Validation (Rudin, 2019; 
+Fuse et al., 2025)
+Lack of prospective trials, black-box 
+algorithms, regulatory uncertainty
+Computational cost, limited 
+interpretability
+Explainable AI, adaptive licensing, 
+prospective RCTs
+5–10 years
+Computational Resources (Es-haghi 
+et al., 2024)
+High processing demands, long runtimes, 
+infrastructure costs
+Scalability limitations, cloud 
+security concerns
+High-performance computing, reduced- 
+order models, edge computing
+3–7 years
+Ethical Governance (Huang et al., 
+2022)
+Data privacy, algorithmic bias, informed 
+consent
+Regulatory compliance, 
+representation gaps
+Diverse training data, continuous bias 
+monitoring, dynamic consent frameworks
+Ongoing
+Clinical Acceptance (Zackoff et al., 
+2024; Jawad et al., 2022)
+Healthcare providers and Patient 
+acceptance, workflow integration, training 
+needs
+Change management, 
+workforce capacity
+User-friendly interfaces, clinical champion 
+programmes, education initiatives
+3–5 years
+Equity and Access (Strigari et al., 
+2025)
+Resource-limited settings, digital divide, cost 
+barriers
+Infrastructure gaps, 
+affordability
+Open-source platforms, simplified models, 
+capacity-building programmes
+10 + years
+Table 3 
+Cancer-Specific Digital Twin Applications and Maturity Levels.
+Cancer Type
+Primary DT Applications
+Key Biomarkers 
+Integrated
+Validation Status
+Clinical 
+Implementation
+Maturity 
+Level
+Breast Cancer (Wu et al., 
+2025)
+Treatment-response prediction during 
+neoadjuvant chemotherapy using MRI- 
+based digital twins that model tumour 
+growth dynamics and optimise dosing 
+schedules
+MRI imaging, tumour 
+volume kinetics, regimen 
+type, treatment cycles
+Retrospective / proof-of- 
+concept validation in triple- 
+negative breast cancer; AUC 
+≈0.82
+Pilot programmes in 
+research settings
+Intermediate
+Glioblastoma (High-Grade 
+Glioma) (Chaudhuri 
+et al., 2023)
+Predictive DTs for radiotherapy 
+optimisation under uncertainty, 
+integrating patient-specific growth 
+models and imaging data
+MRI features, tumour 
+heterogeneity, 
+mechanistic growth 
+equations
+In silico cohort validation; 
+demonstrates feasibility and 
+clinical potential
+Research / academic 
+centres
+Early- 
+Intermediate
+Colorectal Cancer (Li et al., 
+2022b)
+Deep-learning prognostic “molecular 
+twin” models predicting survival benefit 
+from adjuvant chemotherapy in stage II/ 
+III CRC
+Histology (H&E), clinical 
+variables, survival 
+outcomes
+Retrospective internal/ 
+external validation on multi- 
+institutional datasets
+Research setting
+Early- 
+Intermediate
+Prostate Cancer (
+Camacho-Gomez et al., 
+2025)
+Physics-informed ML DT reconstructing 
+tumour growth trajectories from PSA 
+kinetics for therapy monitoring
+PSA kinetics, tumour 
+vascularity, patient- 
+specific parameters
+Retrospective validation in 
+clinical PSA datasets
+Early adopter 
+institutions
+Early
+Melanoma (Gschwind and 
+Ossowski, 2025; Abbott 
+et al., 2021)
+Multi-omics and radiomic twin-like 
+models predicting immune-checkpoint 
+inhibitor response
+TMB, PD-L1 expression, 
+neoantigen burden, 
+radiomic features
+Retrospective cohorts; early 
+prospective studies 
+underway
+Academic oncology 
+centres
+Early- 
+Intermediate
+Pancreatic Cancer (Osipov 
+et al., 2024)
+“Molecular twin” platform integrating 
+multi-omic profiles to simulate therapy 
+outcomes and survival prediction
+Genomic and 
+transcriptomic 
+signatures, CA19–9, 
+clinical outcomes
+Proof-of-concept; validated 
+retrospectively on trial 
+datasets
+Research programmes
+Early- 
+Intermediate
+Ovarian, Pancreatic or 
+Breast Cancer (Cavallo, 
+2024; Griffiths et al., 
+2024)
+Simulation of therapeutic responses to 
+chemotherapy using FarrSight®-Twin 
+across historical trial data
+Clinical data, large gene 
+panels, whole-exome and 
+transcriptome sequencing
+Retrospective validation 
+using blinded and unblinded 
+simulations across 8 phase 
+II/III trials
+Research / pilot phase; 
+simulation-based 
+validation only
+Early
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+6 
+
+4.5. Surgical oncology and operative planning
+Surgical oncology has benefited from DT technology through 
+enhanced preoperative planning and intraoperative guidance. Patient- 
+specific 3D models, reconstructed from CT or MRI imaging, allow sur­
+geons to visualise tumour location, size, and relationship to critical 
+structures such as blood vessels and nerves. For hepatobiliary cancers, 
+where tumour proximity to vascular structures determines resectability, 
+DTs enable detailed assessment of surgical anatomy and prediction of 
+postoperative liver complications (Golse et al., 2021).
+Augmented reality (AR) integration with DTs has revolutionised 
+intraoperative navigation. Surgeons wearing AR headsets can visualise 
+the patient's digital twin superimposed on the operative field, providing 
+real-time guidance during tumour resection. This technology has proven 
+particularly valuable in minimally invasive surgery (Doornbos et al., 
+2024), where tactile feedback is limited and spatial orientation chal­
+lenging. Future applications in surgery could explore AR-guided DT 
+navigation with a view to improving resection margins and reducing 
+operative time.
+Predictive modelling of surgical complications represents another 
+application domain. DT frameworks are being proposed that could 
+integrate patient comorbidities, tumour characteristics, and surgical 
+complexity to simulate or predict postoperative physiological outcomes 
+and risks of complications. For example, DT models have been used to 
+forecast post-hepatectomy portal hypertension (Golse et al., 2021). 
+Similarly, deep learning models combining multidimensional patient 
+data accurately predict complication risk across different types of liver 
+pathology including liver malignancy following major liver resection 
+(Xu et al., 2023). This information facilitates shared decision-making, 
+allowing patients to make informed choices about surgical versus 
+non-surgical treatment options based on personalised risk assessments.
+4.6. Survivorship care and long-term monitoring
+The growing population of cancer survivors, especially those living 
+beyond five years after diagnosis, faces ongoing risks of recurrence, 
+secondary malignancies, and treatment-related late effects. DTs and 
+related AI/digital health technologies are being investigated to support 
+survivorship care via integration of imaging biomarkers, clinical and 
+biomarker data, and patient-reported outcomes in order to improve 
+detection of relapse or complications.
+Wearable devices and mobile health applications have demonstrated 
+benefits in survivorship care in areas such as increasing physical activ­
+ity, improving quality of life, and monitoring symptoms, though real- 
+time incorporation into DTs to detect recurrence has not yet been 
+robustly validated. For instance, wearable physical activity trackers in 
+breast cancer survivors improve activity levels and health-related out­
+comes (Pan et al., 2023). More sophisticated models have been devel­
+oped to track the risk of breast cancer recurrence. For example, 
+radiomics models using mammography (and combining imaging fea­
+tures with clinical risk factors) have been developed to predict recur­
+rence risk (Mao et al., 2021), though not yet in a framework clearly 
+labelled as a "digital twin" integrating continuous wearable / 
+patient-reported outcome (PRO) data with imaging and biomarkers.
+Similarly, in colorectal cancer surveillance, AI-aided detection 
+(AIAD) methods during colonoscopy increase adenoma detection rates, 
+which could influence the timing of subsequent surveillance intervals 
+(Ashat et al., 2021). However, evidence of DTs incorporating serial 
+biomarker (carcinoembryonic antigen) (CEA) measurements plus colo­
+noscopy findings explicitly predicting new lesions is not yet clearly 
+established.
+Quality of life (QoL) prediction is being explored: digital health tools 
+are being used to track patient-reported outcomes, treatment side ef­
+fects, fatigue, and physical function in survivorship (Pan et al., 2022), 
+but modelling trajectories for specific toxicities (e.g., neuropathy after 
+chemotherapy 
+or 
+radiotherapy) 
+within 
+DT 
+systems 
+remains 
+underexplored.
+5. Challenges and limitations in digital twin implementation
+The implementation of digital twins in oncology faces multiple 
+interconnected challenges (Fig. 3), requiring coordinated technical, 
+regulatory, and organisational solutions across different timeframes.
+5.1. Data integration, quality, and interoperability
+The promise of oncology DTs hinges on seamless integration of 
+diverse data sources, yet significant barriers impede this goal. Electronic 
+health record (EHR) systems remain fragmented, with limited interop­
+erability across institutions and countries. Data formats vary widely: 
+genomic data may be stored in VCF files, imaging data in DICOM format, 
+and clinical data in proprietary EHR schemas. Harmonising these het­
+erogeneous data streams requires substantial computational infrastruc­
+ture and adherence to data standards such as Fast Healthcare 
+Interoperability Resources (FHIR) and Health Level Seven (HL7).
+Data quality poses an equally significant challenge. Missing data are 
+ubiquitous in clinical datasets, with incomplete follow-up, inconsistent 
+recording practices, and variable data capture across institutions. 
+Oncology DTs are sensitive to data quality issues, as missing or erro­
+neous inputs can propagate through computational models and generate 
+inaccurate predictions (Katsoulakis et al., 2024). Rigorous data curation, 
+validation protocols, and imputation strategies are essential but 
+resource-intensive. Furthermore, historical biases in clinical data, such 
+as underrepresentation of certain ethnic groups or socioeconomic strata, 
+can be perpetuated by DT models, raising concerns about equitable ac­
+cess to precision oncology.
+Real-time data capture presents additional technical hurdles. For DTs 
+to function as truly dynamic systems, they must receive continuous 
+updates from multiple sources: imaging scans, laboratory results, 
+patient-reported symptoms, and wearable device outputs. Establishing 
+automated data pipelines that feed information into DT platforms in real 
+time requires investment in information technology infrastructure and 
+integration with existing clinical workflows. Many healthcare in­
+stitutions, particularly in resource-limited settings, lack the technical 
+capacity to implement such systems.
+5.2. Model validation and clinical acceptance
+A critical barrier to DT adoption in clinical oncology is the lack of 
+robust validation frameworks. Whilst many DT models demonstrate 
+impressive performance on retrospective datasets, their accuracy in 
+prospective, real-world settings remains uncertain. Clinical validation 
+requires demonstrating that DT-guided decisions improve patient out­
+comes compared to standard care, a time-consuming and expensive 
+process. Randomised controlled trials comparing DT-guided treatment 
+selection against conventional approaches are scarce, and those that 
+exist have shown mixed results (Wu et al., 2025; Kovatchev et al., 2025).
+Clinicians remain cautious about adopting DT recommendations 
+without understanding the underlying reasoning. Black-box machine 
+learning models, whilst often accurate, lack transparency and input from 
+experts, making it difficult for oncologists to trust their predictions 
+(Mohamed et al., 2024). Explainable AI (XAI) techniques, which aim to 
+provide interpretable explanations for model outputs, are increasingly 
+being integrated into DTs to enhance clinical acceptance. However, 
+balancing model accuracy with interpretability remains a fundamental 
+trade-off in DT design.
+Regulatory pathways for DT systems are still evolving. In practice, 
+DTs and other AI/machine learning (ML)-driven clinical decision- 
+support tools are generally treated under existing Software as a Medi­
+cal Device (SaMD) framework, which requires risk classification, clinical 
+evaluation, and post-market surveillance. Regulators are increasingly 
+emphasising total-product-lifecycle approaches (including pre-market 
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+7 
+
+evidence plus post-market monitoring and change-control plans) for AI- 
+enabled software rather than a single, one-time approval. For example, 
+the U.S. FDA has issued draft guidance on AI-enabled device software 
+functions that stresses lifecycle management and marketing-submission 
+recommendations, while international bodies and national agencies 
+(EMA, IMDRF, MHRA) have published reports and position papers 
+calling for iterative evaluation, good machine-learning practice, and 
+stronger post-market oversight of continuously updating algorithms 
+(FDA, 2024; European Medicines Agency, 2025; Dubowik, 2024). 
+Nevertheless, no single consensus standard yet exists for validation of 
+continuously learning DTs (e.g., how to demonstrate ongoing safe­
+ty/effectiveness after model updates), and regulators continue to refine 
+expectations for change control, transparency, and real-world perfor­
+mance monitoring.
+5.3. Computational complexity and scalability
+The computational demands of patient-specific oncology DTs are 
+substantial. High-fidelity simulation of tumour growth, treatment 
+response, and immune interactions requires significant processing 
+power, memory, and storage capacity. For institutions serving large 
+patient populations, creating and maintaining individualised DTs for 
+every cancer patient is computationally prohibitive. Cloud computing 
+and high-performance computing clusters offer potential solutions, but 
+concerns about data security and privacy in cloud environments (Sun 
+et al., 2014) have slowed adoption.
+Model complexity also affects runtime, a critical consideration for 
+clinical decision-making. Clinicians require timely predictions ideally 
+within hours or days to inform treatment planning. However, detailed 
+mechanistic models incorporating multi-omics data and spatiotemporal 
+tumour dynamics may take days or weeks to run. Balancing model fi­
+delity with computational efficiency is an ongoing challenge. Reduced- 
+order models and surrogate modelling techniques offer compromise 
+solutions by simplifying complex simulations whilst retaining predictive 
+accuracy (Es-haghi et al., 2024).
+Scalability extends beyond computation to encompass personnel 
+requirements. Developing, maintaining, and interpreting DTs demands 
+expertise in oncology, computational biology, data science, and soft­
+ware engineering (Giansanti and Morelli, 2025). Few institutions 
+possess the multidisciplinary teams needed to support DT initiatives, 
+and training programmes to build this workforce capacity are nascent. 
+Without addressing these human resource challenges, widespread DT 
+implementation will remain limited to a handful of well-resourced ac­
+ademic centres.
+5.4. Ethical, legal, and governance considerations
+The use of DTs in oncology raises complex ethical questions around 
+data privacy, informed consent, and algorithmic bias. Patient data used 
+to construct DTs are highly sensitive, encompassing genomic informa­
+tion, medical history, and lifestyle factors. Ensuring robust data pro­
+tection mechanisms that comply with regulations such as the General 
+Data Protection Regulation (GDPR) in Europe and the Health Insurance 
+Portability and Accountability Act (HIPAA) in the United States is 
+paramount (Shah, 2023). However, the dynamic nature of DTs, where 
+data are continuously updated and shared across platforms complicates 
+traditional consent frameworks, which assume static data collection at a 
+single time point.
+Algorithmic bias represents another ethical concern (Huang et al., 
+2022). If training datasets used to develop DT models disproportionately 
+represent certain demographics, the resulting systems may perform 
+poorly for underrepresented groups. For example, if a DT is trained 
+primarily on data from Caucasian patients, its predictions may be less 
+accurate for patients of African, Asian, or Hispanic descent. This could 
+exacerbate existing health disparities rather than alleviate them. 
+Ensuring diverse and representative training datasets, along with 
+ongoing monitoring for bias, is essential for equitable DT 
+implementation.
+Liability issues arise when autonomous systems like DT-guided de­
+cisions influence patient care (Vellinga, 2023). If a DT recommends a 
+treatment that results in adverse outcomes, determining responsibility is 
+complex. Is the clinician liable for following the DT's recommendation? 
+Is the institution responsible for deploying an insufficiently validated 
+system? Or does liability rest with the DT developers or algorithm 
+Fig. 3. Major challenges in digital twin implementation and potential solution pathways. The framework categorises barriers into six domains: data integration and 
+interoperability, model validation and clinical acceptance, computational complexity, ethical governance, clinical workflow integration, and equity considerations. 
+Each challenge domain is paired with corresponding technical and organisational solutions, with implementation timelines indicated. Current implementation 
+maturity varies significantly across domains.
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+8 
+
+providers? Legal frameworks have not kept pace with these technolog­
+ical advances, creating uncertainty that may discourage DT adoption.
+6. Future directions and emerging trends
+6.1. Integration with advanced artificial intelligence
+The next generation of oncology DTs will leverage cutting-edge AI 
+architectures, including transformer models, graph neural networks, 
+and reinforcement learning. Transformer models, which have revolu­
+tionised natural language processing, are being adapted for analysing 
+sequential clinical data such as longitudinal imaging and treatment 
+histories (Nerella et al., 2024). These models can identify subtle patterns 
+in disease progression that escape traditional statistical methods. Graph 
+neural networks excel at modelling molecular interactions and biolog­
+ical pathways, making them ideal for integrating multi-omics data into 
+DTs (Isah et al., 2024).
+Reinforcement learning, where algorithms learn optimal strategies 
+through trial-and-error simulation, holds particular promise for treat­
+ment optimisation. A reinforcement learning-based DT could simulate 
+thousands of treatment scenarios, learning which sequences of therapies 
+maximise survival whilst minimising toxicity. For example, a study 
+developed a DT model for head-and-neck cancer that utilised sequential 
+deep reinforcement learning to personalise treatment plans, balancing 
+tumour control and toxicity risk (Wentzel et al., 2024). Additionally, 
+another study applied deep Q-network-based reinforcement learning to 
+automate proton therapy replanning for head-and-neck cancer patients, 
+achieving improved plan quality compared to manual methods 
+(Madondo et al., 2025). As these technologies mature, their integration 
+into clinical DTs will enable more sophisticated decision support.
+Federated learning represents another transformative development. 
+This approach allows DT models to be trained across multiple in­
+stitutions without sharing raw patient data, addressing privacy concerns 
+whilst enabling learning from diverse populations (Sheller et al., 2020). 
+Federated oncology DTs could aggregate knowledge from thousands of 
+patients across different hospitals and countries, improving model 
+generalisability and reducing bias.
+6.2. Real-world data and continuous learning systems
+Future DTs will increasingly aim to incorporate real-world data from 
+sources beyond traditional clinical systems. Wearable devices that 
+monitor heart rate, activity levels, and sleep patterns have the potential 
+to provide continuous physiological data that reflect treatment tolerance 
+and recovery. Smartphone applications enable patient-reported 
+outcome capture, documenting symptoms, functional status, and qual­
+ity of life in real time. Social determinants of health, such as housing 
+stability, nutrition access, and environmental exposures, are increas­
+ingly recognised as critical factors influencing cancer outcomes and 
+should be integrated into comprehensive DTs.
+Population cancer registries and observational databases offer 
+valuable real-world evidence for DT training and validation. These 
+datasets capture outcomes from diverse patient populations treated in 
+routine practice, complementing the highly selected cohorts typical of 
+clinical trials. Linkage between DT platforms and national cancer reg­
+istries could enable continuous model refinement as new treatment 
+patterns and outcomes emerge.
+The vision of a continuously learning DT system, one that improves 
+its predictions as it accumulates experience, requires careful gover­
+nance. Mechanisms for version control, model retraining triggers, and 
+re-validation thresholds must be established to ensure that model up­
+dates enhance rather than degrade performance. Regulatory frame­
+works that accommodate continuous learning whilst maintaining 
+patient safety are essential for realising this vision.
+6.3. Standardisation, interoperability, and regulatory pathways
+Achieving wider uptake of DTs depends on establishing shared 
+standards for data representation, device/software attributes, digital 
+endpoints, and model performance metrics. For example, the Clinical 
+Data Interchange Standards Consortium (CDISC) is developing stan­
+dards for digital health technologies in clinical research and has part­
+nered with the Digital Medicine Society (DiMe) to standardise device 
+attributes, endpoints, and related best practices (CDISC, 2024).
+Regulatory agencies face the challenge of evaluating technologies 
+that evolve over time. Traditional regulatory models, based on fixed 
+versions of medical devices or drugs, are ill-suited to adaptive DT sys­
+tems. The FDA's Digital Health Center of Excellence and the EMA's 
+Innovation Task Force are exploring frameworks for continuous over­
+sight, including post-market surveillance mechanisms that monitor DT 
+performance in real-world use (Gilroy et al., 2024). Collaborative ap­
+proaches involving regulators, healthcare providers, and DT developers 
+will be essential for establishing efficient yet rigorous approval 
+pathways.
+Intellectual property considerations also merit attention. As DT 
+technology matures, questions arise about ownership of patient-specific 
+models, algorithm licensing, and data rights. Clear frameworks that 
+balance innovation incentives with patient autonomy and data sover­
+eignty will facilitate sustainable DT ecosystem development.
+6.4. Equity, access, and global health perspectives
+Ensuring equitable access to DT technology is a moral imperative and 
+practical necessity. Currently, DT development is concentrated in high- 
+income countries with advanced research infrastructure. However, the 
+global cancer burden disproportionately affects low- and middle-income 
+countries (LMICs), where resources for cancer care are limited and 
+mortality rates higher. Adapting DT frameworks for resource- 
+constrained settings requires consideration of available infrastructure, 
+data availability, and local capacity.
+Simplified DT models that require less computational power and 
+fewer data inputs may be more appropriate for LMICs. Mobile health 
+platforms can facilitate data collection in settings where EHR systems 
+are absent. Capacity-building initiatives that train local data scientists 
+and clinicians in DT methodology will foster sustainable implementa­
+tion. International partnerships and open-source DT platforms can 
+democratise access, ensuring that precision oncology benefits are not 
+confined to affluent populations.
+Addressing the digital divide within high-income countries is equally 
+important. Vulnerable populations, including rural residents, elderly 
+patients, and socioeconomically disadvantaged groups, may lack access 
+to the technologies that enable DT-based care, such as smartphones, 
+internet connectivity, and digital literacy. Health equity considerations 
+must be embedded in DT design and deployment strategies to prevent 
+technology from exacerbating existing disparities.
+7. Limitations of this review
+This narrative review has several limitations that should be 
+acknowledged. First, the narrative review methodology, whilst appro­
+priate for synthesising broad and heterogeneous literature, lacks the 
+systematic rigour and predefined protocols of systematic reviews. Se­
+lection bias may have influenced which studies were included, and the 
+absence of quantitative synthesis limits the ability to draw definitive 
+conclusions about DT effectiveness. Future systematic reviews with 
+meta-analyses would provide more robust evidence on specific DT 
+applications.
+Second, the rapidly evolving nature of DT technology means that 
+recent developments may not yet be reflected in published literature. 
+Conference proceedings, preprints, and grey literature were included to 
+capture emerging trends, but these sources may lack the peer-review 
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+9 
+
+scrutiny of journal articles. Additionally, proprietary DT systems 
+developed by commercial entities may not be fully described in the 
+public domain, limiting a comprehensive assessment of the field's state.
+Third, the review's scope, covering applications across the entire 
+cancer care continuum, necessitated breadth over depth. Each applica­
+tion domain (radiotherapy, drug development, surgical planning, etc.) 
+could warrant dedicated in-depth reviews. The high-level synthesis 
+provided here may not capture all nuances and technical details relevant 
+to specialists in each subdomain.
+Fourth, most studies reviewed were retrospective or proof-of- 
+concept investigations conducted in research settings. Evidence from 
+prospective clinical trials demonstrating improved patient outcomes 
+with DT-guided care remains limited. The translation gap between 
+research prototypes and clinically validated systems is substantial, and 
+this review cannot fully address whether DT technology will deliver on 
+its promise in routine practice.
+Fifth, the review focused predominantly on literature from high- 
+income countries, reflecting the current geographical distribution of 
+DT research. Perspectives from LMICs and underserved populations are 
+underrepresented, limiting the generalisability of findings. Additionally, 
+language restrictions (English-only publications) may have excluded 
+relevant studies published in other languages.
+Finally, the technical complexity of DT systems means that many 
+implementation details, such as specific algorithms, validation methods, 
+and computational architectures, were not fully accessible from pub­
+lished literature. This limits the ability to critically evaluate model 
+robustness and reproducibility. Greater transparency in DT methodol­
+ogy, including code and data sharing, would enhance future reviews.
+8. Conclusion
+Digital twin technology represents a paradigm shift in oncology, 
+offering a dynamic, personalised framework for cancer care that extends 
+from diagnosis through treatment to long-term survivorship. By inte­
+grating multi-dimensional patient data, genomics, imaging, clinical 
+history, and real-time monitoring with advanced computational 
+modelling, DTs have the potential to enable predictive, adaptive, and 
+participatory medicine. Industrial and research platforms such as 
+SOPHiA DDM™ are already incorporating multimodal biological and 
+clinical data to generate patient-specific digital twin models for simu­
+lating potential therapies and outcomes, illustrating the practical feasi­
+bility of this approach. The applications reviewed span the cancer care 
+continuum: precision treatment selection that aims to optimise thera­
+peutic efficacy whilst minimising toxicity, radiotherapy planning that 
+balances tumour control against normal tissue sparing, accelerated drug 
+development through in silico trials, immuno-oncology modelling that 
+aims to predict immunotherapy response, surgical planning that en­
+hances operative precision, and survivorship care that aims to detect 
+recurrence early whilst monitoring quality of life.
+Despite this transformative potential, substantial challenges must be 
+addressed before DTs become integral to routine oncology practice. Data 
+integration remains hampered by fragmented electronic health systems, 
+inconsistent standards, and quality concerns. Model validation requires 
+prospective clinical trials demonstrating improved outcomes, yet few 
+such studies exist. Computational demands pose scalability barriers, 
+particularly for resource-limited institutions. Ethical considerations 
+around data privacy, informed consent, and algorithmic bias demand 
+robust governance frameworks. Clinical acceptance depends on 
+explainable models that enhance rather than replace clinical judgement, 
+and regulatory pathways must evolve to accommodate continuously 
+learning systems.
+The path forward requires interdisciplinary collaboration among 
+oncologists, data scientists, engineers, ethicists, and policymakers. 
+Standardisation efforts must establish common frameworks for data 
+representation and model validation. Investment in computational 
+infrastructure and workforce training will build capacity for DT 
+implementation. Regulatory innovation that balances rigorous oversight 
+with flexibility for adaptive technologies will facilitate clinical trans­
+lation. Crucially, equity considerations must guide DT development to 
+ensure that precision oncology's benefits reach all patients, regardless of 
+geography or socioeconomic status.
+As artificial intelligence continues to advance and real-world data 
+sources proliferate, oncology DTs will become increasingly sophisticated 
+and clinically valuable. The vision of a truly personalised, predictive, 
+and participatory cancer care system, where each patient's unique 
+biology, treatment response, and lived experience inform therapeutic 
+decisions in real time, is within reach. Realising this vision demands 
+sustained commitment, innovative thinking, and collaborative effort 
+across the global oncology community. The digital twin may well 
+become, in the coming decades, as fundamental to cancer care as mo­
+lecular profiling and precision medicine are today.
+CRediT authorship contribution statement
+David B. Olawade: Writing – review & editing, Writing – original 
+draft, Methodology, Investigation, Formal analysis, Project Adminis­
+tration, Conceptualization. Emmanuel O. Oisakede: Writing – review 
+& editing, Writing – original draft, Methodology, Investigation, Formal 
+analysis. Oluwakemi Jumoke Bello: Writing – review & editing, 
+Writing – original draft, Methodology, Investigation. Claret Chine­
+nyenwa Analikwu: Writing – review & editing, Writing – original draft, 
+Methodology, Investigation, Software. Eghosasere Egbon: Writing – 
+review & editing, Writing – original draft, Methodology, Investigation, 
+Visualization. Adeyinka Ojo: Writing – review & editing, Writing – 
+original draft, Methodology, Investigation, Validation.
+Declaration of Competing Interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+References
+Abbott, C.W., Boyle, S.M., Pyke, R.M., McDaniel, L.D., Levy, E., Navarro, F.C.P., et al., 
+2021. Prediction of immunotherapy response in melanoma through combined 
+modeling of neoantigen burden and immune-related resistance mechanisms. Clin. 
+Cancer Res. 27 (15), 4265–4276. https://doi.org/10.1158/1078-0432.ccr-20-4314.
+Aghamiri, S.S., Amin, R., 2025. Digital twin-based multiscale models for biomarker 
+discovery in kinase and phosphatase tumorigenic processes. Kinases Phosphatases 3 
+(3), 18. https://doi.org/10.3390/kinasesphosphatases3030018.
+Amasiadi, N., Aslani-Gkotzamanidou, M., Theodorakopoulos, L., Theodoropoulou, A., 
+Krimpas, G.A., Merkouris, C., Karras, A., 2025. AI-driven bayesian deep learning for 
+lung cancer prediction: precision decision support in big data health informatics. 
+BioMedInformatics 5 (3), 39. https://doi.org/10.3390/biomedinformatics5030039.
+Ashat, M., Klair, J.S., Singh, D., Murali, A.R., Krishnamoorthi, R., 2021. Impact of real- 
+time use of artificial intelligence in improving adenoma detection during 
+colonoscopy: a systematic review and meta-analysis. Endosc. Int. Open E513–E521. 
+https://doi.org/10.1055/a-1341-0457.
+Austin, D., Hayford, T., 2021. Research and Development in the Pharmaceutical 
+Industry. Congressional Budget Office. Available at: 〈https://www.cbo.gov/p 
+ublication/57126c〉(Accessed: 6 October 2025).
+Bordukova, M., Makarov, N., Rodriguez-Esteban, R., Schmich, F., Menden, M.P., 2023. 
+Generative artificial intelligence empowers digital twins in drug discovery and 
+clinical trials. Expert Opin. Drug Discov. 18, 1–10. https://doi.org/10.1080/ 
+17460441.2023.2273839.
+Camacho-Gomez, D., Borau, C., Garcia-Aznar, J.M., Gomez-Benito, M.J., Girolami, M., 
+Perez, M.A., 2025. Physics-informed machine learning digital twin for reconstructing 
+prostate cancer tumor growth via PSA tests. npj Digit. Med. 8 (1). https://doi.org/ 
+10.1038/s41746-025-01890-x.
+Cavallo, J., 2024. Scientists Develop a "Digital Twin" Model to Predict Cancer Treatment 
+Responses. Ascopost.com. Available at: 〈https://ascopost.com/news/october-2024/s 
+cientists-develop-a-digital-twin-model-to-predict-cancer-treatment-responses/〉
+(Accessed: 8 October 2025).
+CDISC, 2024. Digital Health Technologies. Accessed: 8 October 2025. Accessed: 8 
+October 2025. 
+Chasseloup, E., Hooker, A.C., Karlsson, M.O., 2023. Generation and application of 
+avatars in pharmacometric modelling. J. Pharmacokinet. Pharm. 50 (5), 411–423. 
+https://doi.org/10.1007/s10928-023-09873-9.
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+10 
+
+Chaudhuri, A., Pash, G., Hormuth, D.A., Lorenzo, G., Kapteyn, M., Wu, C., et al., 2023. 
+Predictive digital twin for optimizing patient-specific radiotherapy regimens under 
+uncertainty in high-grade gliomas. Front. Artif. Intell. 6, 1222612. https://doi.org/ 
+10.3389/frai.2023.1222612.
+Coveney, P., Highfield, R., Stahlberg, E., V´azquez, M., 2025. Digital twins and Big AI: the 
+future of truly individualised healthcare. npj Digit. Med. 8 (1). https://doi.org/ 
+10.1038/s41746-025-01874-x.
+Dhiman, P., Ma, J., Andaur Navarro, C.L., Speich, B., Bullock, G., Damen, J.A., Hooft, L., 
+Kirtley, S., Riley, R.D., Van Calster, B., Moons, K.G., 2022. Methodological conduct 
+of prognostic prediction models developed using machine learning in oncology: a 
+systematic review. BMC Med. Res. Methodol. 22 (1), 101. https://doi.org/10.1186/ 
+s12874-022-01577-x.
+Doornbos, M.-C.J., Peek, J.J., Ruurda, J.P., de Backer, P., et al., 2024. Augmented reality 
+implementation in minimally invasive surgery for future application in pulmonary 
+surgery: a systematic review. Surg. Innov. 31 (6), 646–658. https://doi.org/ 
+10.1177/15533506241290412.
+Dubowik, M., 2024. MHRA & IMDRF's Latest Guidance on AI and Medical Device 
+Software. MDR Regulator. 〈https://mdrregulator.com/news/mhra-imdrfs-latest-g 
+uidance-on-ai-and-medical-device-software〉. Accessed: 8 October 2025. 
+Es-haghi, M.S., Anitescu, C., Rabczuk, T., 2024. Methods for enabling real-time analysis 
+in digital twins: a literature review. Comput. Struct. 297, 107342. https://doi.org/ 
+10.1016/j.compstruc.2024.107342.
+European Medicines Agency, 2025. Review of AI/ML Applications in Medicines Lifecycle 
+(2024) Horizon Scanning Short Report. Available at: 〈https://www.ema.europa. 
+eu/en/documents/report/review-artificial-intelligence-machine-learning-applica 
+tions-medicines-lifecycle-2024-horizon-scanning-short-report_en.pdf〉(Accessed: 8 
+October 2025).
+FDA, 2024. AI-Enabled Device Software Functions. U.S. Food and Drug Administration. 
+Available at: 〈https://www.fda.gov/regulatory-information/search-fda-guidance 
+-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-mana 
+gement-and-marketing〉(Accessed: 8 October 2025).
+Fuse, Y., Murphy, S.N., Ikari, H., Takahashi, A., Fuse, K., Kawakami, E., et al., 2025. 
+Artificial intelligence in clinical data analysis: a review of large language models, 
+foundation models, digital twins, and allergy applications. Allergol. Int. 74 (4), 
+499–513. https://doi.org/10.1016/j.alit.2025.06.005.
+Gevaert, O., Echegaray, S., Khuong, A., Hoang, C.D., Shrager, J.B., Jensen, K.C., et al., 
+2017. Predictive radiogenomics modeling of EGFR mutation status in lung cancer. 
+Sci. Rep. 7 (1), 41674. https://doi.org/10.1038/srep41674.
+Giansanti, D., Morelli, S., 2025. Exploring the potential of digital twins in cancer 
+treatment: A narrative review of reviews. J. Clin. Med. 14 (10), 3574. https://doi. 
+org/10.3390/jcm14103574.
+Gilroy, A.S., Bennett, M., Heisey, C.M., Koman, L.E., Kukkonen, C.A., Li, K., et al., 2024. 
+FDA's Digital Health Advisory Committee Discusses Total Product Lifecycle 
+Considerations for GenAI-Enabled Devices. Jones Day. Available at: 〈https://www. 
+jonesday.com/en/insights/2024/12/fda-digital-health-advisory-committee-dis 
+cusses-genaienabled-devices〉(Accessed: 8 October 2025).
+Golse, N., Joly, F., Combari, P., Lewin, M., Nicolas, Q., Audebert, C., et al., 2021. 
+Predicting the risk of post-hepatectomy portal hypertension using a digital twin: A 
+clinical proof of concept. J. Hepatol. 74 (3), 661–669. https://doi.org/10.1016/j. 
+jhep.2020.10.036.
+Gong, C., Milberg, O., Wang, B., Vicini, P., Narwal, R., Roskos, L., et al., 2017. 
+A computational multiscale agent-based model for simulating spatio-temporal 
+tumour immune response to PD1 and PDL1 inhibition. J. R. Soc. Interface 14 (134), 
+20170320. https://doi.org/10.1098/rsif.2017.0320.
+Griffiths, M., Kubeyev, A., Laurie, J., Giorni, A., da Silva, L.A.Z., Sivasubramaniam, P., 
+et al., 2024. 11 Oral: Transforming cancer care and therapeutic development by 
+predicting individual patient responses to treatment. Eur. J. Cancer 211, 114540. 
+https://doi.org/10.1016/j.ejca.2024.114540.
+Gschwind, A., Ossowski, S., 2025. AI model for predicting anti-PD1 response in 
+melanoma using multi-omics biomarkers. Cancers 17 (5), 714. https://doi.org/ 
+10.3390/cancers17050714.
+HL7 International, 2024. Index - FHIR v4.0.1. Available at: https://www.hl7.org/fhir/ 
+(Accessed: 8 October 2025).
+Huang, P., Kim, K., Schermer, M., 2022. Mapping the ethical issues of digital twins for 
+personalised healthcare service. J. Med. Internet Res. 24 (1), e33081. https://doi. 
+org/10.2196/33081.
+Isah, A., Shin, H., Aliyu, I., Sulaiman, R.M., Kim, J., 2024. Graph neural network for 
+digital twin network: a conceptual framework. 2024 International Conference on 
+Artificial Intelligence in Information and Communication (ICAIIC), pp. 1–5. https:// 
+doi.org/10.1109/icaiic60209.2024.10463455.
+Jawad, M.S., Chandran, P., Ramli, A.A.B., Mahdin, H.B., Abdullah, Z.B., Rejab, M.B.M., 
+2022. Adoption of digital twin for sustainable manufacturing and achievements of 
+production strategic-planned goals. MethodsX 9, 101920. https://doi.org/10.1016/j. 
+mex.2022.101920.
+Jiang, L., Thall, P.F., Yan, F., Kopetz, S., Yuan, Y., 2023. BASIC: a bayesian adaptive 
+synthetic-control design for phase II clinical trials. Clin. Trials 20 (5), 486–496. 
+https://doi.org/10.1177/17407745231176445.
+Jones, D., Snider, C., Nassehi, A., Yon, J., Hicks, B., 2020. Characterising the digital twin: 
+A systematic literature review. CIRP J. Manuf. Sci. Technol. 29, 36–52. https://doi. 
+org/10.1016/j.cirpj.2020.02.002.
+Katsoulakis, E., Wang, Q., Wu, H., Shahriyari, L., Fletcher, R., Liu, J., et al., 2024. Digital 
+twins for health: a scoping review. npj Digit. Med. 7 (1), 1–11. https://doi.org/ 
+10.1038/s41746-024-01073-0.
+Kleeberger, J.A., 2025. Virtual patients in clinical trials for drug development: a 
+narrative review. Cureus 17 (6), e85380. https://doi.org/10.7759/cureus.85380.
+Kemkar, S., Tao, M., Ghosh, A., Stamatakos, G., Graf, N., Poorey, K., Balakrishnan, U., 
+Trask, N., Radhakrishnan, R., 2024. Towards verifiable cancer digital twins: tissue 
+level modeling protocol for precision medicine. Front. Physiol. 15, 1473125.
+Kolokotroni, E., Abler, D., Ghosh, A., Tzamali, E., Grogan, J., Georgiadi, E., et al., 2024. 
+A multidisciplinary hyper-modeling scheme in personalized in silico oncology: 
+coupling cell kinetics with metabolism, signaling networks, and biomechanics as 
+plug-in component models of a cancer digital twin. J. Pers. Med. 14 (5), 475. https:// 
+doi.org/10.3390/jpm14050475.
+Kovatchev, B.P., Colmegna, P., Pavan, J., Diaz, J.L., Villa-Tamayo, M.F., Koravi, C.L.K., 
+et al., 2025. Human-machine co-adaptation to automated insulin delivery: a 
+randomised clinical trial using digital twin technology. npj Digit. Med. 8 (1). https:// 
+doi.org/10.1038/s41746-025-01679-y.
+Laubenbacher, R., Adler, F., An, G., Castiglione, F., Eubank, S., Fonseca, L.L., et al., 2024. 
+Toward mechanistic medical digital twins: some use cases in immunology. Front. 
+Digit. Health 6, 1349595. https://doi.org/10.3389/fdgth.2024.1349595.
+Li, X., Lee, E.J., Lilja, S., Loscalzo, J., Sch¨afer, S., Smelik, M., et al., 2022a. A dynamic 
+single cell-based framework for digital twins to prioritize disease genes and drug 
+targets. Genome Med. 14 (1), 48. https://doi.org/10.1186/s13073-022-01048-4.
+Li, X., Jonnagaddala, J., Yang, S., Zhang, H., Xu, S.X., 2022b. A retrospective analysis 
+using deep-learning models for prediction of survival outcome and benefit of 
+adjuvant chemotherapy in stage II/III colorectal cancer. J. Cancer Res. Clin. Oncol. 
+148 (8), 1955–1963. https://doi.org/10.1007/s00432-022-03976-5.
+Liu, Y., Chen, J., Yang, D., Liu, C., Tang, C., Cai, S., et al., 2025. Machine learning 
+combined with multi-omics to identify immune-related LncRNA signature as 
+biomarkers for predicting breast cancer prognosis. Sci. Rep. 15 (1), 1169. https:// 
+doi.org/10.1038/s41598-025-10186-9.
+Madondo, M., Shao, Y., Liu, Y., Zhou, J., Yang, X., Tian, Z., 2025. Patient-specific deep 
+reinforcement learning for automatic replanning in head-and-neck cancer proton 
+therapy. arXiv preprint arXiv:2506.10073v2. doi:10.48550/arXiv.2506.10073..
+Mao, N., Yin, P., Yuan, W., Zhang, K., Song, X., Xing, D., et al., 2021. Mammography- 
+based radiomics for predicting the risk of breast cancer recurrence: a multicenter 
+study. Br. J. Radio. 94 (1127), 20210348. https://doi.org/10.1259/bjr.20210348.
+Matheny, M.E., Whicher, D., Thadaney Israni, S., 2020. Artificial intelligence in health 
+care: a report from the national academy of medicine. JAMA 323 (6), 509–510. 
+https://doi.org/10.1001/jama.2019.21579.
+Mekki, Y.M., Luijten, G., Hagert, E., Belkhair, S., Varghese, C., Qadir, J., et al., 2025. 
+Digital twins for the era of personalized surgery. npj Digit. Med. 8 (1), 13. https:// 
+doi.org/10.1038/s41746-025-01575-5.
+Mohamed, Y.A., Khoo, B.E., Asaari, M.S.M., Aziz, M.E., Ghazali, F.R., 2024. Decoding the 
+black box: Explainable AI (XAI) for cancer diagnosis, prognosis, and treatment 
+planning—a state-of-the-art systematic review. Int. J. Med. Inf. 193, 105689. 
+https://doi.org/10.1016/j.ijmedinf.2024.105689.
+Moingeon, P., Chenel, M., Rousseau, C.F., Voisin, E., Guedj, M., 2023. Virtual patients, 
+digital twins and causal disease models: Paving the ground for in silico clinical trials. 
+Drug Discov. Today 28 (7), 103605. https://doi.org/10.1016/j.drudis.2023.103605.
+Mollica, L., Leli, C., Sottotetti, F., Quaglini, S., Locati, L.D., Marceglia, S., 2024. Digital 
+twins: a new paradigm in oncology in the era of big data. ESMO Real. World Data 
+Digit. Oncol. 5, 100056. https://doi.org/10.1016/j.esmorw.2024.100056.
+Mongeon, B., H´ebert-Doutreloux, J., Surendran, A., Karimi, E., Fiset, B., Quail, D.F., 
+et al., 2024. Spatial computational modelling illuminates the role of the tumour 
+microenvironment for treating glioblastoma with immunotherapies. npj Syst. Biol. 
+Appl. 10 (1), 101. https://doi.org/10.1038/s41540-024-00419-4.
+Moztarzadeh, O., Jamshidi, M.(Behdad), Sargolzaei, S., Jamshidi, A., Baghalipour, N., 
+Malekzadeh Moghani, M., et al., 2023. Metaverse and healthcare: machine learning- 
+enabled digital twins of cancer. Bioengineering 10 (4), 455. https://doi.org/ 
+10.3390/bioengineering10040455.
+Nerella, S., Bandyopadhyay, S., Zhang, J., Contreras, M., Siegel, S., Bumin, A., et al., 
+2024. Transformers and large language models in healthcare: a review. Artif. Intell. 
+Med. 154, 102900. https://doi.org/10.1016/j.artmed.2024.102900.
+Noble, D.J., Yeap, P.-L., Seah, S.Y.K., Harrison, K., Shelley, L.E.A., Romanchikova, M., 
+et al., 2019. Anatomical change during radiotherapy for head and neck cancer, and 
+its effect on delivered dose to the spinal cord. Radiother. Oncol. 130, 32–38. https:// 
+doi.org/10.1016/j.radonc.2018.07.009.
+Norton, K.A., Gong, C., Jamalian, S., Popel, A.S., 2019. Multiscale agent-based and 
+hybrid modeling of the tumor immune microenvironment. Processes 7 (1), 37. 
+https://doi.org/10.3390/pr7010037.
+Olawade, D.B., Clement David-Olawade, A., Adereni, T., Egbon, E., Teke, J., Boussios, S., 
+2025. Integrating AI into cancer immunotherapy—a narrative review of current 
+applications and future directions. Diseases 13 (1), 24.
+Osipov, A., Nikolic, O., Gertych, A., Parker, S., Hendifar, A., Singh, P., et al., 2024. The 
+molecular twin artificial-intelligence platform integrates multi-omic data to predict 
+outcomes for pancreatic adenocarcinoma patients. Nat. Cancer 5 (2), 299–314. 
+https://doi.org/10.1038/s43018-023-00697-7.
+Pan, L.C., Wu, X.R., Lu, Y., Zhang, H.-Q., Zhou, Y.L., Liu, X., et al., 2022. Artificial 
+intelligence empowered digital health technologies in cancer survivorship care: A 
+scoping review. Asia Pac. J. Oncol. Nurs. 9 (12), 100127. https://doi.org/10.1016/j. 
+apjon.2022.100127.
+Pan, M., Wu, K., Zhao, J., Hou, X., Chen, P., Wang, B., 2023. Effects of wearable physical 
+activity tracking for breast cancer survivors: a systematic review and meta-analysis. 
+Int. J. Nurs. Knowl. 35 (2), 117–129. https://doi.org/10.1111/2047-3095.12418.
+Pappalardo, F., Russo, G., Tshinanu, F.M., Viceconti, M., 2019. In silico clinical trials: 
+concepts and early adoptions. Brief. Bioinform 20 (5), 1699–1708. https://doi.org/ 
+10.1093/bib/bby043.
+Prunella, M., Altini, N., D'Alessandro, R., Schirizzi, A., Ricci, A.D., Lotesoriere, C., et al., 
+2025. Pharmacometric and digital twin modeling for adaptive scheduling of 
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+11 
+
+combination therapy in advanced gastric cancer. Comput. Methods Prog. Biomed. 
+270, 108919. https://doi.org/10.1016/j.cmpb.2025.108919.
+Rodriguez, S., Hug, C., Todorov, P., Moret, N., Boswell, S.A., Evans, K., et al., 2021. 
+Machine learning identifies candidates for drug repurposing in Alzheimer's disease. 
+Nat. Commun. 12 (1), 1033. https://doi.org/10.1038/s41467-021-21330-0.
+Rudin, C., 2019. Stop explaining black box machine learning models for high stakes 
+decisions and use interpretable models instead. Nat. Mach. Intell. 1 (5), 206–215. 
+https://doi.org/10.1038/s42256-019-0048-x.
+Sarp, S., Kuzlu, M., Zhao, Y., Gueler, O., 2023. Digital twin in healthcare: a study for 
+chronic wound management. IEEE J. Biomed. Health Inf. 27 (11), 5634–5643. 
+https://doi.org/10.1109/jbhi.2023.3299028.
+Shah, W.F., 2023. Preserving privacy and security: A comparative study of health data 
+regulations - GDPR vs. HIPAA. Int. J. Res. Appl. Sci. Eng. Technol. 11 (8), 
+2189–2199. https://doi.org/10.22214/ijraset.2023.55551.
+Sheller, M.J., Edwards, B., Reina, G.A., Martin, J., Pati, S., Kotrotsou, A., et al., 2020. 
+Federated learning in medicine: facilitating multi-institutional collaborations 
+without sharing patient data. Sci. Rep. 10 (1), 12598. https://doi.org/10.1038/ 
+s41598-020-69250-1.
+Shu, H., Liang, R., Li, Z., Goodridge, A., Zhang, X., Ding, H., et al., 2023. Twin-S: a digital 
+twin for skull base surgery. Int. J. Comput. Assist. Radiol. Surg. 18 (6), 1077–1084. 
+https://doi.org/10.1007/s11548-023-02863-9.
+Ștef˘anig˘a, S.A., Cordoș, A.A., Ivascu, T., Feier, C.V.I., Muntean, C., Stupinean, C.V., et al., 
+2024. Advancing precision oncology with digital and virtual twins: a scoping review. 
+Cancers 16 (22), 3817. https://doi.org/10.3390/cancers16223817.
+Strigari, L., Schwarz, J., Bradshaw, T., Brosch-Lenz, J., Currie, G., El-Fakhri, G., et al., 
+2025. Computational nuclear oncology toward precision radiopharmaceutical 
+therapies: Ethical, regulatory, and socioeconomic dimensions of theranostic digital 
+twins. J. Nucl. Med., jnumed.124.268186 https://doi.org/10.2967/ 
+jnumed.124.268186.
+Sumini, M., Teodori, F., Isolan, L., 2024. Digital twins in dosimetry and radiotherapy, a 
+survey and some applications. Radiat. Phys. Chem. 218, 111649. https://doi.org/ 
+10.1016/j.radphyschem.2024.111649.
+Sun, Y., Zhang, J., Xiong, Y., Zhu, G., 2014. Data security and privacy in cloud 
+computing. Int. J. Distrib. Sens. Netw. 10 (7), 190903. https://doi.org/10.1155/ 
+2014/190903.
+Surendran, A., Sauteur-Robitaille, J.L., Kleimeier, D., Gevertz, J., Wilkie, K., Jenner, A.L., 
+et al., 2023. Approaches to generating virtual patient cohorts with applications in 
+oncology. Springer eBooks, pp. 97–119. 〈10.1007/978-3-031-32614-18〉.
+Thangaraj, P.M., Benson, S.H., Oikonomou, E.K., Asselbergs, F.W., Khera, R., 2024. 
+Cardiovascular care with digital twin technology in the era of generative artificial 
+intelligence. Eur. Heart J. 45 (45), 4808–4821. https://doi.org/10.1093/eurheartj/ 
+ehae619.
+Vellinga, N.E., 2023. Challenges posed by autonomous systems to liability regimes: 
+finding a balance. Edward Elgar Publishing eBooks, pp. 456–475. 〈10.4337/97 
+81800887374.00028〉.
+Wang, H., Arulraj, T., Ippolito, A., Popel, A.S., 2024. From virtual patients to digital 
+twins in immuno-oncology: lessons learned from mechanistic quantitative systems 
+pharmacology modeling. npj Digit. Med. 7 (1), 171. https://doi.org/10.1038/ 
+s41746-024-01188-4.
+Wang, S., Shi, J., Ye, Z., Dong, D., Yu, D., Zhou, M., et al., 2019. Predicting EGFR 
+mutation status in lung adenocarcinoma on computed tomography image using deep 
+learning. Eur. Respir. J. 53 (3), 1800986. https://doi.org/10.1183/ 
+13993003.00986-2018.
+Wentzel, A., Attia, S., Zhang, X., Canahuate, G., Fuller, C.D., Marai, G.E., 2024. DITTO: A 
+visual digital twin for interventions and temporal treatment outcomes in head and 
+neck cancer. IEEE Trans. Vis. Comput. Graph 30, 1–11. https://doi.org/10.1109/ 
+tvcg.2024.3456160.
+Wu, C., Stowers, C.E., Xu, Z., Yam, C., Son, J.B., et al., 2025. MRI-based digital twins to 
+improve treatment response of breast cancer by optimizing neoadjuvant 
+chemotherapy regimens. npj Digit. Med. 8 (1), 4. https://doi.org/10.1038/s41746- 
+025-01579-1.
+Xu, X., Xing, Z., Xu, Z., Tong, Y., Wang, S., Liu, X., et al., 2023. A deep learning model for 
+prediction of post hepatectomy liver failure after hemihepatectomy using 
+preoperative contrast-enhanced computed tomography: a retrospective study. Front. 
+Med. 10, 1154314. https://doi.org/10.3389/fmed.2023.1154314.
+Zackoff, M.W., Davis, D., Rios, M., Sahay, R.D., Zhang, B., Anderson, I., et al., 2024. 
+Tolerability and acceptability of autonomous immersive virtual reality incorporating 
+digital twin technology for mass training in healthcare. Simul. Health 19 (5), 
+e99–e116. https://doi.org/10.1097/SIH.0000000000000755.
+Zhang, J., Cunningham, J., Brown, J.S., Gatenby, R.A., 2022. Evolution-based 
+mathematical models significantly prolong response to abiraterone in metastatic 
+castrate-resistant prostate cancer and identify strategies to further improve 
+outcomes. eLife 11, e76284. https://doi.org/10.7554/elife.76284.
+David B. Olawade (MPH, FRSPH, SFHEA): Senior Research and Innovation Project 
+Facilitator in the UK (NHS), and a visiting university lecturer in the UK. His research 
+expertise lies at the intersection of artificial intelligence, healthcare delivery, and health 
+equity, with particular focus on AI implementation in clinical settings.
+Emmanuel O. Oisakede, MBBS, M.Sc. (Human Physiology), MPH, PGDipMedEd, 
+FHEA: Oncology resident doctor in the UK with research experience in Immunotherapy/ 
+radiotherapy modelling, AI in oncology, new advances in oncology, infectious disease 
+preparedness and medical education.
+Oluwakemi Jumoke Bello: PhD researcher with a background in healthcare and inter­
+national business, bringing an interdisciplinary, systems-driven approach to health 
+research. Experienced in healthcare environments and global organisational contexts, with 
+developing specialist expertise in AI in healthcare, sustainable health systems, public 
+health, and environmental epidemiology. Focused on bridging real-world healthcare 
+practice with innovation, policy, and future-ready health solutions.
+Claret Chinenyenwa Analikwu: PhD researcher with a degree in biomedical sciences and 
+a background in medical microbiology. Experienced in cell culture, microbiological 
+techniques, histology and haematology. Research interests focus on biogenesis, micro­
+biome Engineering, global health challenges in health environment and ecological ap­
+proaches in understanding pathogenic diseases.
+Eghosasere Egbon: PhD researcher with degree in Tissue Engineering and Regenerative 
+Medicine and a background in medical biochemistry. Experienced in cell biology, mem­
+brane and lipid biology, and advanced in vitro model systems. Research interests focus on 
+lysosomal biogenesis, membrane dynamics, and translational mechanisms underlying 
+human disease.
+Adeyinka Ojo: Manager within the Analytics and AI practice at Capgemini Invent, with 
+extensive experience designing and delivering Data and AI transformation programmes 
+from early mobilisation through to go-live across both public and private sector organi­
+sations. I have led multidisciplinary teams delivering secure data platforms, AI, GenAI, and 
+Agentic AI solutions, as well as AI ethics and Responsible AI initiatives. My focus is on 
+driving practical, measurable impact GenAI, and Agentic AI solutions with health industry.
+D.B. Olawade et al.                                                                                                                                                                                                                             
+Critical Reviews in Oncology / Hematology 220 (2026) 105171 
+12 
+

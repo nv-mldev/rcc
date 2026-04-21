@@ -1,0 +1,2436 @@
+
+\documentclass[11pt, a4paper, oneside]{report}
+
+\usepackage[a4paper, top=27mm, bottom=27mm, left=25mm, right=22mm,
+            includeheadfoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\tcbuselibrary{breakable, skins}
+
+% ── Colour palette ────────────────────────────────────────────────────────────
+\definecolor{navydark}{HTML}{0A1628}
+\definecolor{navymid}{HTML}{1E3A5F}
+\definecolor{teal}{HTML}{00B4D8}
+\definecolor{amber}{HTML}{F4A261}
+\definecolor{amberlight}{HTML}{FFF8F0}
+\definecolor{rulecolor}{HTML}{CBD5E1}
+\definecolor{tablealt}{HTML}{F0FAFE}
+\definecolor{bodytext}{HTML}{1C2B3A}
+
+\hypersetup{
+  colorlinks=true, linkcolor=navymid, urlcolor=teal,
+  pdftitle={AI in Oncology --- RCC Strategic Vision},
+  pdfauthor={RCC AI Strategy Working Group}
+}
+
+% ── Chapter and section styling ───────────────────────────────────────────────
+\titleformat{\chapter}[display]
+  {\fontsize{22}{28}\bfseries\color{navydark}}
+  {\color{teal}\fontsize{13}{16}\bfseries\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {8pt}{}
+  [\vspace{4pt}{\color{teal}\titlerule[2.5pt]}\vspace{6pt}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\titleformat{\section}
+  {\fontsize{14}{19}\bfseries\color{navymid}}{\thesection}{0.7em}{}
+  [\vspace{2pt}{\color{rulecolor}\titlerule[0.8pt]}\vspace{4pt}]
+\titleformat{\subsection}
+  {\fontsize{12}{16}\bfseries\color{navymid}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\fontsize{11}{15}\bfseries\color{teal}}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{11pt}{4pt}
+
+% ── Headers and footers ───────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navymid}\textbf{Regional Cancer Centre}%
+  \ \textperiodcentered{}\ \textit{AI Strategy Vision}}
+\fancyhead[R]{\small\color{navymid}April 2026}
+\fancyfoot[L]{\small\color{rulecolor}\textit{Confidential --- Internal Strategic Review Only}}
+\fancyfoot[R]{\small\color{navymid}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\small\color{navymid}\thepage}%
+}
+
+% ── Tables ────────────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{8pt}
+
+% ── Lists ─────────────────────────────────────────────────────────────────────
+\setlist[itemize,1]{label={\color{teal}\textbullet},
+  leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+\setlist[itemize,2]{label={\color{amber}\textendash},
+  leftmargin=1.5em, itemsep=2pt}
+\setlist[enumerate,1]{leftmargin=1.5em, itemsep=3pt, topsep=4pt}
+
+% ── Captions ─────────────────────────────────────────────────────────────────
+\captionsetup{font={small,it,color=navymid}, labelfont={bf,color=navymid},
+  labelsep=period, skip=5pt}
+\graphicspath{{./images/}}
+\setstretch{1.18}
+\color{bodytext}
+
+\begin{document}
+\begin{titlepage}
+\pagecolor{navydark}
+\color{white}
+\vspace*{8mm}
+\begin{center}
+\includegraphics[width=0.78\linewidth]{/home/nithin/projects/rcc/images/I1-A.png}
+\end{center}
+\vspace{8mm}
+{\color{teal}\rule{\linewidth}{1.5pt}}
+\vspace{6mm}
+{\LARGE\bfseries\color{white} Artificial Intelligence in Oncology}
+
+{\large\color{teal} A Strategic Vision for the Regional Cancer Centre}
+
+\vspace{4mm}
+{\color{teal}\rule{\linewidth}{0.5pt}}
+\vspace{8mm}
+{\small\color{white}
+\textcolor{teal}{\textbf{Prepared For:}} The Director, RCC, Trivandrum.
+
+\textcolor{teal}{\textbf{Prepared By:}} RCC AI Strategy Working Group
+
+\textcolor{teal}{\textbf{Date:}} April 2026
+
+\textcolor{amber}{\textbf{Classification:}} CONFIDENTIAL --- For Internal Strategic Review Only
+}
+\vfill
+{\color{teal}\rule{\linewidth}{0.5pt}}
+{\small\color{rulecolor}\textit{Regional Cancer Centre --- April 2026 --- All Rights Reserved}}
+\end{titlepage}
+\nopagecolor
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+\cleardoublepage
+
+\cleardoublepage
+\chapter{Executive Summary}\label{executive-summary}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I20.png}
+  \captionof{figure}{Foundation Mission --- Three Pillars and the Programme Pipeline}
+\end{figure}
+
+
+
+India registers over 1.4 million new cancer cases each year. Most patients across regional settings arrive at advanced stage --- when the window for cure is already narrow. RCC already has the digital infrastructure to change this: an active PACS, a live Laboratory Information System, a billing system, and a digital pathology scanner. The AI programme proposed here starts on those systems today.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{What Patients Get}\label{what-patients-get}
+
+\begin{itemize}
+  \item \textbf{Earlier detection} --- AI screening of radiology and pathology finds cancers that are easily missed at early stage, before symptoms appear.
+  \item \textbf{More accurate diagnosis} --- multimodal AI cross-checks imaging, histology, labs, and molecular markers simultaneously, reducing diagnostic error and missed co-pathologies.
+  \item \textbf{Treatment simulated before it is given} --- the Patient Digital Twin models how a tumour responds to proposed therapies on the computer, before any decision is made at the bedside, so clinicians choose the option most likely to work for \textit{this} patient.
+  \item \textbf{Adaptive therapy} --- as treatment proceeds and new data arrives, the twin updates continuously; the plan adjusts, not months later but within days.
+  \item \textbf{Continuous molecular surveillance} --- liquid biopsy monitoring feeds the twin, giving the earliest possible signal of recurrence or treatment resistance --- without waiting for a follow-up scan.
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{What the Hospital Gets}\label{what-the-hospital-gets}
+
+\begin{itemize}
+  \item \textbf{Shorter queues and higher throughput} --- AI triage prioritises urgent cases automatically, reducing bottlenecks in radiology, pathology, and OPD. Comparable implementations have cut median OPD wait times by 80\% and moved appointments up by 14--15 days.
+  \item \textbf{Higher bed utilisation} --- predictive discharge modelling and length-of-stay forecasting reduce avoidable admissions and free beds faster; Cleveland Clinic's AI command centre lifted clinical capacity 30\% in key departments.
+  \item \textbf{Lower drug wastage} --- chemotherapy compounding and inventory AI match preparation volumes to actual patient schedules, reducing expensive wastage and improving pharmacy safety.
+  \item \textbf{Faster revenue cycle} --- automated clinical coding and insurance pre-authorisation cut billing delays and reduce claim rejections. Cleveland Clinic's AI coding system improved documentation accuracy by 40\%, processing hundreds of encounters per minute.
+  \item \textbf{Smarter operations} --- equipment downtime prediction, ward staffing optimisation, and OT scheduling AI reduce idle time and overtime; AI-driven OR scheduling has demonstrated 11× return on investment.
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{What Clinicians and Administrators Get}\label{what-clinicians-and-administrators-get}
+
+\begin{itemize}
+  \item \textbf{Hours returned} --- documentation AI drafts clinical notes, discharge summaries, and referral letters from structured data; clinicians review and sign rather than compose. Studies show 40--66 minutes saved per physician per day, with burnout falling from 51.9\% to 38.8\%.
+  \item \textbf{One patient, one timeline} --- the Digital Twin surfaces every data point --- imaging, pathology, labs, treatment history, genomics --- in a single longitudinal view. No more opening five systems to understand one patient.
+  \item \textbf{Research as a by-product} --- every consented patient interaction becomes a structured, de-identified research record; the same data that runs the clinic also builds the evidence base.
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{The Foundation  Mission and Governance}\label{the-foundation--mission-and-governance}
+
+This programme is delivered through the \textbf{RCC Centre for AI in Oncology}, a Section 8 non-profit Foundation whose mission extends well beyond deploying one system. The Foundation's mandate rests on three long-term pillars:
+
+
+\begin{enumerate}
+  \item \textbf{Research} --- sustained oncology AI research on prediction, early detection, and diagnostic augmentation, delivered through peer-reviewed publication, open benchmarks, and collaborations with premier engineering and medical institutes.
+  \item \textbf{Translation to Care} --- moving validated research into everyday clinical practice at RCC, so the patients funding the work are the first to benefit.
+  \item \textbf{Public Good} --- open access to data, models, and clinical tools wherever legally and ethically possible, so that regional cancer centres across India can replicate what RCC builds.
+\end{enumerate}
+
+
+
+The \textbf{Patient Digital Twin} is the Foundation's first flagship research programme. Subsequent programmes --- population screening AI, rare-cancer research, clinical trial simulation, federated learning with other cancer centres --- will follow as the Foundation matures.
+
+
+
+{\small\itshape Figure 1.1 --- Foundation mission: three pillars (Research / Translation to Care / Public Good) with the Patient Digital Twin as the first flagship programme and a pipeline of future programmes.}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Organisation}\label{organisation}
+
+The Foundation operates with a lean governance structure designed for a research-led institution embedded in a clinical centre:
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Role}} & \textbf{\textcolor{white}{Responsibility}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Role}} & \textbf{\textcolor{white}{Responsibility}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Board of Trustees} & Strategic oversight, fiduciary, Foundation mission \\
+\rowcolor{white}
+\textbf{Director, RCC} (ex officio) & Clinical authority, institutional linkage \\
+\rowcolor{tablealt}
+\textbf{Chief AI Officer} & Technical direction, research programme leadership \\
+\rowcolor{white}
+\textbf{Clinical Leads} (Radiology, Oncology, Pathology) & Domain validation, clinical deployment sign-off \\
+\rowcolor{tablealt}
+\textbf{Programme Manager} & Track execution, vendor oversight, reporting \\
+\rowcolor{white}
+\textbf{Data \& Ethics Officer} & Consent, de-identification, IRB liaison \\
+\rowcolor{tablealt}
+\textbf{Industry / Academic Partners} & Contracted delivery, joint research \\
+\end{longtable}
+
+
+
+{\small\itshape Figure 1.2 --- Organisation chart (detailed structure in §7 --- Organisation and Governance)}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Delivery  Three Parallel Tracks}\label{delivery--three-parallel-tracks}
+
+The work runs as three parallel tracks, not phases, because clinical value, infrastructure, and research must advance together:
+
+
+\begin{itemize}
+  \item \textbf{Track A --- Immediate AI}: Deploy AI on existing PACS, LIS, billing, and pathology systems now --- no new infrastructure required. Early clinical results within 6--12 months.
+  \item \textbf{Track B --- Data Infrastructure}: Build the EHR, central data lake, and digitisation pipeline to feed increasingly powerful AI.
+  \item \textbf{Track C --- Research}: Open the Premier Institute collaboration sandbox once clean, de-identified data is available.
+\end{itemize}
+
+
+
+\textbf{Track A produces measurable results before infrastructure is complete --- giving leadership concrete evidence for funders and the board before committing to the larger investment.}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{AI in RCC  Why Now and Why Here}\label{ai-in-rcc--why-now-and-why-here}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I3.png}
+  \captionof{figure}{AI as Force Multiplier --- The Clinician and AI Working Together}
+\end{figure}
+
+
+
+\section{The Cancer Burden in India}\label{the-cancer-burden-in-india}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Metric}} & \textbf{\textcolor{white}{Figure}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Metric}} & \textbf{\textcolor{white}{Figure}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+New cancer cases per year (India) & \textasciitilde{}1.46 million \\
+\rowcolor{white}
+Cancer deaths per year (India) & \textasciitilde{}900,000 \\
+\rowcolor{tablealt}
+Cases diagnosed at Stage III or IV & \textasciitilde{}60--70\% \\
+\rowcolor{white}
+Oncologists per 100,000 population & \textasciitilde{}0.5 (vs. 8--10 in developed nations) \\
+\rowcolor{tablealt}
+5-year survival rate (all cancers, India) & \textasciitilde{}40\% (vs. 65\%+ in the US) \\
+\end{longtable}
+
+
+
+The challenge is structural. AI is not a replacement for clinical judgment --- it is a force multiplier that lets every clinician do more, catch more, and decide better.
+
+
+\section{RCC's Unique Advantage  Digital Systems Already Running}\label{rcc-s-unique-advantage--digital-systems-already-ru}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I2.png}
+  \captionof{figure}{RCC's Existing Digital Systems --- The Data Goldmine}
+\end{figure}
+
+
+
+Unlike many regional hospitals, RCC has a running digital infrastructure. This changes what is possible in the near term:
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{System}} & \textbf{\textcolor{white}{What It Contains}} & \textbf{\textcolor{white}{AI Opportunity}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{System}} & \textbf{\textcolor{white}{What It Contains}} & \textbf{\textcolor{white}{AI Opportunity}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{PACS} & CT, MRI, PET scans in DICOM format & Lung nodule detection, lesion flagging, radiotherapy planning AI --- deployable within 6 months \\
+\rowcolor{white}
+\textbf{LIS} & Structured lab results, tumor markers, blood panels & Predictive risk models, treatment response indicators, toxicity early warning \\
+\rowcolor{tablealt}
+\textbf{Billing System} & Patient encounter and procedure data & Operational AI --- scheduling, bed management, no-show prediction \\
+\rowcolor{white}
+\textbf{Digital Pathology} & Scanner available; slides need to be taken & Histopathology grading AI for breast, cervical, oral cancers --- deployable once slides are scanned \\
+\rowcolor{tablealt}
+\textbf{Clinical Notes} & Handwritten/dictated; mixed English-Malayalam & Requires dedicated digitization effort --- this is Track B, not Track A \\
+\end{longtable}
+
+
+
+This is not a greenfield problem. AI work can begin on these systems today, in parallel with building the broader data infrastructure.
+
+
+\section{The Window of Opportunity}\label{the-window-of-opportunity}
+
+Leading cancer centres globally are racing to integrate AI. Mayo Clinic now runs over 250 active AI research and deployment projects; Cleveland Clinic operates a real-time AI command centre managing beds, surgery scheduling, and staffing across its entire system. In India, the conversation is just beginning --- and RCC has the clinical volume, existing digital infrastructure, and institutional credibility to lead it in the regional cancer care landscape.
+
+
+The cost of waiting is not zero. Every year without AI is another year of late-stage diagnoses that earlier detection could have caught, and another year of administrative burden that clinicians carry instead of patients.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{The Patient Digital Twin}\label{the-patient-digital-twin}
+
+\section{A Problem Every Clinician Knows}\label{a-problem-every-clinician-knows}
+
+Consider a patient --- let us call her Meena --- who has been coming to RCC for three years. Over that time, she has had six CT scans, dozens of blood tests, three biopsy reports, two radiotherapy planning sessions, and scores of clinical consultations. Her oncologist knows her well. But when the doctor sits down to review her case today, the CT scans are in one system, the lab reports in another, the pathology slides in a third cabinet, and the clinical notes are handwritten across multiple files.
+
+
+The doctor must mentally assemble this picture --- under time pressure, between patients, without missing the connection between a rising tumour marker last month and a shadow on last year's scan. This is not a failure of clinical skill. It is a failure of information architecture.
+
+
+But scattered data is only half the problem. Even with everything on one screen, the oncologist would still be left asking questions the data alone cannot answer: \textit{How will Meena's disease progress over the next six months? How will she respond to regimen A versus regimen B? What happens if we reduce her dose to manage toxicity? Is today's lab value consistent with her expected trajectory, or is it an early signal?} Today, these questions are answered by mental simulation under time pressure --- guideline lookup, recall of similar patients, extrapolation from memory. Under a full clinic load, they often do not get asked at all.
+
+
+\textbf{This is not just a failure of information architecture. It is a failure of clinical computation --- the absence of a model that unifies *and* predicts.}
+
+
+\textbf{This is the problem we are solving.}
+
+
+\section{The Big Idea  A Living Model of Every Patient}\label{the-big-idea--a-living-model-of-every-patient}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I9.png}
+  \captionof{figure}{Patient Digital Twin --- One Screen, One Patient, Everything Known and Predicted}
+\end{figure}
+
+
+
+What if every patient at RCC had a living digital replica? Not a static file, not a dashboard --- a continuously updated, AI-powered model of the patient. It assembles every piece of clinical data across every modality, but it does not stop there. The twin \textbf{predicts} --- modelling disease progression, simulating how the patient will respond to different treatments, and surfacing risks before they become crises. Clinicians access it through a single scrollable timeline; underneath, it is running the patient's data through predictive models and updating itself every time new information arrives.
+
+
+The National Academies of Sciences, Engineering, and Medicine defines a digital twin as \textit{"a set of virtual information constructs that mimics the structure, context, and behavior of a natural, engineered, or social system, is dynamically updated with data from its physical twin, has a predictive capability, and informs decisions that realize value."} In oncology, this means the twin is not just a record --- it is a living model that evolves with the patient, recalibrates as new data arrives, and informs clinical decisions in real time.
+
+
+When the doctor opens Meena's twin, they see her complete three-year journey --- \textbf{and its predicted future}.
+
+
+\textit{What the twin shows (the past, unified on one timeline):}
+
+
+\begin{itemize}
+  \item Her CT scans from six visits --- side by side, with AI highlighting changes between them
+  \item Her tumour marker trend over 36 months --- a trajectory, not just today's value
+  \item Her pathology grade from the biopsy --- with AI confirming or flagging the human reading
+  \item Her treatment history --- chemotherapy cycles, radiotherapy doses, response markers
+  \item Her clinical notes --- searchable, summarised, translated from handwritten Malayalam and English
+\end{itemize}
+
+
+
+\textit{What the twin predicts (the future, simulated):}
+
+
+\begin{itemize}
+  \item Her recurrence risk over the next six months, with confidence intervals --- a trajectory, not a single number
+  \item Her projected response to each candidate next-line regimen, simulated on the twin before any decision is made at the bedside
+  \item Her predicted toxicity profile at standard and reduced doses --- so the oncologist can weigh benefit against harm with evidence, not intuition
+  \item Alerts when her trajectory deviates from what the twin expected --- early warning before a crisis emerges
+\end{itemize}
+
+
+
+\textbf{One screen. One patient. Everything known --- and everything the twin can predict.}
+
+
+This is the Patient Digital Twin. It is not a product you buy off a shelf, and it is not a dashboard. It is a living model of the patient --- built piece by piece from the data RCC already has and the data that will be structured over the coming years, and continuously trained to predict what comes next.
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape A digital twin moves beyond a single biomarker or diagnostic test. By modelling and simulating treatment predictions for multiple drugs simultaneously, it informs the decisions of clinicians and patients --- while continuously deepening its own understanding of that patient's biology. \textit{(Asghar \& Chung, Nature Reviews Cancer, 2025)}
+\end{tcolorbox}
+
+
+\section{How the Twin is Built  From Data to Understanding}\label{how-the-twin-is-built--from-data-to-understanding}
+
+The Digital Twin is the destination. Everything else in this plan is the road to get there.
+
+
+The twin is built in three stages that run in parallel --- not sequentially:
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Stage}} & \textbf{\textcolor{white}{What it builds into the twin}} & \textbf{\textcolor{white}{Precondition to begin}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Stage}} & \textbf{\textcolor{white}{What it builds into the twin}} & \textbf{\textcolor{white}{Precondition to begin}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Track A --- Immediate} & Imaging (CT/MRI/PET), pathology slides, lab results, billing data & PACS accessible  .  ethics approval  .  seed funding \\
+\rowcolor{white}
+\textbf{Track B --- Infrastructure} & Electronic Health Records, clinical notes, full data lake & Track A delivering results  .  integrator contracted \\
+\rowcolor{tablealt}
+\textbf{Track C --- Research} & Genomics, advanced multimodal AI models, predictive analytics & Data lake live  .  clean de-identified data available \\
+\end{longtable}
+
+
+
+From day one --- even before the full infrastructure is built --- the twin begins. It starts with what exists: the scans, the lab reports, the pathology. It grows richer as more data is connected. By Year 3, it is a complete, continuously updated portrait of every patient at RCC.
+
+
+\textbf{The bidirectional loop --- what makes the twin alive:}
+
+
+The twin is not a one-way data repository. It operates as a continuous bidirectional loop between the real patient and their virtual representation:
+
+
+\begin{itemize}
+  \item \textbf{Real patient  -->  Twin:} Every new scan, lab result, biopsy, and clinical note updates the twin's model --- recalibrating its predictions to reflect the current state of the patient's biology
+  \item \textbf{Twin  -->  Clinician:} The twin generates treatment simulations, risk scores, and alerts --- presented to the oncologist at the point of care
+  \item \textbf{Clinician  -->  Twin:} The clinician's decision --- confirm, override, or modify --- is recorded back into the twin, closing the feedback loop and improving future predictions
+  \item \textbf{Twin  -->  Patient:} The treatment plan informed by the twin is administered to the real patient
+  \item \textbf{Patient outcomes  -->  Twin:} Response data, new scans, and lab results from that treatment flow back into the twin --- deepening its accuracy for this patient and, in aggregate, for all future patients
+\end{itemize}
+
+
+
+\textit{"The bidirectional interaction between the virtual and the physical is central to the digital twin."} --- National Academies of Sciences, Engineering, and Medicine \textit{(via Asghar \& Chung, Nature Reviews Cancer, 2025)}
+
+
+This loop is what distinguishes a digital twin from a simple dashboard. The twin learns. It improves. And it does so continuously, at every patient encounter.
+
+
+\section{What the Twin Does for a Clinician}\label{what-the-twin-does-for-a-clinician}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I10.png}
+  \captionof{figure}{Multimodal AI Engine --- Every Data Stream Feeding the Patient Digital Twin}
+\end{figure}
+
+
+
+The twin is not a tool that sits in a research lab. It is designed to live in the clinical workflow --- visible to the treating doctor at the point of care. Published evidence from \textit{Nature Reviews Cancer} (2025) identifies four core clinical applications of digital twin technology in oncology --- all of which are within scope for RCC:
+
+
+\textbf{1. Personalized, individualized treatment predictions.} Rather than relying on population-level response statistics, the twin generates predictions specific to this patient's biology, history, and data profile. Treatment decisions move from "what works for most patients like her" to "what is predicted to work for her."
+
+
+\textbf{2. Tumour evolution tracking.} At the time of relapse, a new biopsy or liquid biopsy updates the twin's molecular model. Lab results and imaging obtained between biopsies are placed in context of the updated biology. The twin recalibrates --- generating new treatment predictions that reflect how the tumour has changed.
+
+
+\textbf{3. Treatment simulation before administration.} The twin can be used to simulate how a patient will respond to multiple drug combinations before treatment begins. For difficult-to-treat cancers --- triple-negative breast cancer, pancreatic cancer --- where adverse effects can be severe and irreversible, this simulation layer can identify the optimal regimen before a single dose is given. \textit{Simulate before you treat.}
+
+
+\textbf{4. Clinical trial simulation.} Digital twins of individual patients can be assembled into virtual trial cohorts --- enabling RCC to participate in and design studies without requiring large physical patient populations. Companies can simulate how novel drugs perform as single agents or in combinations, accelerating drug development. The average cost of bringing a new cancer drug to market exceeds \textbf{\$2 billion} --- in silico trial simulation using digital twins is increasingly recognised by the FDA and EMA as a pathway to reduce that burden, particularly for rare cancers where large-scale physical trials are infeasible. \textit{(Olawade et al., 2026)}
+
+
+\textbf{5. The twin as clinical copilot.} As the technology matures, validated therapy-rehearsal twins act as clinical copilots --- continuously recalibrating as new data arrives, running up to \textbf{1,000 therapy simulations in under one second}, and presenting the treating oncologist with ranked treatment options alongside projected survival benefits and toxicity profiles. \textit{(Karaman \& Sebin, 2025)}
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textbf{Published evidence snapshot:} - Triple-negative breast cancer: MRI-based digital twin predicting treatment response --- \textbf{AUC 0.82} \textit{(Wu et al., 2025)} - Prostate cancer adaptive therapy: cyclical abiraterone protocol guided by PSA kinetics --- delayed drug resistance and extended disease control \textit{(Camacho-Gomez et al., 2025)} - Glioblastoma radiotherapy: adaptive dosing delayed median progression by \textbf{\textasciitilde{}6 days} with lower total radiation dose \textit{(UT Austin, via Karaman \& Sebin, 2025)} - AML chemotherapy scheduling: personalised model \textbf{avoided leukopenia in 10 of 13 cases} \textit{(Academic consortium, via Karaman \& Sebin, 2025)}
+\end{tcolorbox}
+
+
+\textbf{What a clinician sees on the Patient Digital Twin:}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Data Stream}} & \textbf{\textcolor{white}{What it shows}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Data Stream}} & \textbf{\textcolor{white}{What it shows}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Medical Imaging & CT, MRI, PET scans across time --- AI flags changes between visits \\
+\rowcolor{white}
+Pathology & Biopsy slide grades --- AI confirms grading and flags disagreements \\
+\rowcolor{tablealt}
+Lab Results & Tumour markers, blood counts, organ function --- plotted as trends, not single values \\
+\rowcolor{white}
+EEG / ECG Signals & Cardiac and neurological monitoring where clinically relevant \\
+\rowcolor{tablealt}
+Clinical Notes & Every consultation note --- searchable, summarised, language-agnostic \\
+\rowcolor{white}
+Genomics & Mutation profile and drug sensitivity markers --- available in Track C \\
+\rowcolor{tablealt}
+AI Alerts & Risk scores, early warning flags, treatment response predictions \\
+\end{longtable}
+
+
+
+The clinician does not interact with five systems. They interact with the twin. Every AI model in the system --- radiology AI, pathology AI, lab AI, language AI --- feeds its output into the twin. The twin is the single point of truth for every patient.
+
+
+\section{Why This Changes Everything}\label{why-this-changes-everything}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I1-B.png}
+  \captionof{figure}{The Patient Digital Twin Matures --- From Diagnosis Through Treatment to Follow-Up}
+\end{figure}
+
+
+
+Today at RCC --- as at most hospitals in India --- a doctor's ability to detect a pattern across a patient's history is limited by time and fragmented systems. A rising creatinine three months ago and a new shadow on today's CT are both in the record --- but no one has connected them because they live in different systems reviewed at different times.
+
+
+The Digital Twin connects them. Automatically. Continuously. And surfaces the connection to the clinician before it becomes a crisis.
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textit{"Cancer is constantly evolving, and static snapshots are no longer enough. With Digital Twin technology, we can create advanced AI models that accelerate research, sharpen clinical decisions, and turn today's insights into tomorrow's breakthroughs."} --- Jurgi Camblong, CEO, SOPHiA GENETICS (October 2025)
+\end{tcolorbox}
+
+
+A useful analogy: smart city digital twins --- already deployed in Singapore, Shanghai, and Helsinki --- serve as central command centres for urban ecosystems, continuously integrating data from hundreds of sensors to simulate, predict, and optimise in real time. Shanghai's urban management twin has achieved \textbf{up to 30\% gains in municipal efficiency} by combining IoT, AI, and real-time monitoring across districts. An oncology twin works on precisely the same principle --- but instead of managing roads and power grids, it manages the dynamic, evolving biology of a cancer patient. \textit{(Karaman \& Sebin, Frontiers in Artificial Intelligence, 2025)}
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textit{"Like cities, tumors are dynamic, multiscale systems shaped by therapy, immunological responses, and genetic alterations. There must be less trial-and-error in cancer care if we can use dynamic, learning-based twins to practice therapy instead of static ones that rely on pre-treatment snapshots."} --- Karaman \& Sebin, Frontiers in Artificial Intelligence, 2025
+\end{tcolorbox}
+
+
+\textbf{The result for RCC patients and clinicians:}
+
+\begin{itemize}
+  \item \textbf{Earlier detection of recurrence} --- because the trend is visible, not just the latest value
+  \item \textbf{Safer treatment decisions} --- because the full history is present, not reconstructed from memory
+  \item \textbf{Faster diagnosis} --- because AI has pre-read the scans and flagged what needs attention
+  \item \textbf{Toxicity avoidance} --- simulating drug combinations before administration reduces exposure to ineffective or harmful therapies
+  \item \textbf{Better research} --- because a de-identified twin of every patient is a research dataset of extraordinary depth
+\end{itemize}
+
+
+
+\textit{This is not a technology project. It is a transformation in how RCC understands and cares for each patient.}
+
+
+\section{Reading the Digital Twin  A Clinical Walk-Through}\label{reading-the-digital-twin--a-clinical-walk-through}
+
+\textit{This section is written for clinicians. It explains what the Patient Digital Twin does at each stage of a patient's journey --- and why the science behind it is credible.}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\textbf{Left: What the twin receives from the patient}
+
+
+Seven data streams feed the twin continuously across the patient's care journey. Each stream is clinically distinct:
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Stream}} & \textbf{\textcolor{white}{Clinical meaning}} & \textbf{\textcolor{white}{Frequency}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Stream}} & \textbf{\textcolor{white}{Clinical meaning}} & \textbf{\textcolor{white}{Frequency}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Imaging} & CT, MRI, PET scans --- spatial tumour map at each visit & Every 3--6 months \\
+\rowcolor{white}
+\textbf{Pathology} & Biopsy slide grades, Ki-67, receptor status --- molecular identity of the tumour & At diagnosis, relapse, or progression \\
+\rowcolor{tablealt}
+\textbf{Lab Results} & CA-125, CEA, PSA, CBC, organ function markers --- systemic response indicators & Every visit \\
+\rowcolor{white}
+\textbf{Genomics  .  ctDNA} & Circulating tumour DNA fragments in blood --- tracks emerging mutations between biopsies without requiring tissue & Periodically, or at relapse \\
+\rowcolor{tablealt}
+\textbf{Vitals} & ECG, blood pressure, cardiac function --- particularly relevant for cardiotoxic regimens & Ongoing \\
+\rowcolor{white}
+\textbf{Clinical Notes} & Consultation records, symptom reports, performance status --- the narrative of the patient's experience & Every encounter \\
+\rowcolor{tablealt}
+\textbf{Lifestyle \& Nutrition} & Activity levels, dietary intake, weight trajectory --- modifiable factors that influence treatment tolerance and immune response & Continuously via wearable or patient-reported \\
+\end{longtable}
+
+
+
+The \textbf{ctDNA stream} deserves specific attention. Unlike a tissue biopsy --- which is invasive, costly, and samples only one lesion --- a liquid biopsy detects tumour-derived DNA fragments circulating in peripheral blood. These fragments carry the mutational signature of the tumour and change as the cancer evolves. ctDNA kinetics have been shown to predict relapse weeks to months before it becomes visible on imaging. \textit{(Karaman \& Sebin, Frontiers in Artificial Intelligence, 2025)}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\textbf{Centre: The Multimodal AI Engine --- where synthesis happens}
+
+
+Raw data from seven streams is clinically meaningless in isolation. A rising CA-125 means something different in the context of a stable CT scan versus a rising CEA and a new hepatic shadow. The Multimodal AI Engine fuses all seven streams simultaneously --- not sequentially --- to produce a unified, recalibrated model of the patient at each time point.
+
+
+This is architecturally distinct from single-modality AI tools (radiology AI, pathology AI in isolation). Fusion across modalities is what enables the twin to detect patterns that no single data stream can reveal alone.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\textbf{Right: What the digital twin produces --- five clinical capabilities}
+
+
+\textbf{1. Treatment Simulation}
+
+Before a single dose is administered, the twin simulates how the patient's specific tumour biology --- informed by genomics, prior response, and current markers --- is predicted to respond to each candidate regimen. The oncologist sees ranked treatment options alongside projected response rates. \textit{Simulate before you treat.}
+
+
+For difficult-to-treat cancers (TNBC, pancreatic, glioblastoma), where a failed first-line regimen means significant toxicity and lost time, this simulation layer is of immediate clinical value. Published evidence: MRI-based digital twin for TNBC predicted treatment response with \textbf{AUC 0.82} \textit{(Wu et al., 2025)}; adaptive therapy for prostate cancer using PSA kinetics delayed drug resistance and extended disease control \textit{(Camacho-Gomez et al., 2025)}.
+
+
+\textbf{2. Recurrence Forecast with Uncertainty Bounds}
+
+The twin does not produce a single probability number. It produces a \textbf{distribution} --- a predicted trajectory with confidence intervals that widen as the horizon extends. This uncertainty quantification is clinically important: a narrow confidence interval justifies a watch-and-wait approach; a wide interval with an upper bound above a risk threshold justifies earlier intervention. The shaded region on the forecast curve is not a design artefact --- it is the twin communicating what it does not know.
+
+
+\textbf{3. What-If Scenarios}
+
+The twin can simulate counterfactual futures. \textit{"If we had started Regimen B at Month 4 instead of Month 6 --- what does the model predict?"} This capability supports retrospective audit, clinical research, and training. More immediately, it allows the treating team to rehearse the clinical decision before making it.
+
+
+\textbf{4. Drug Resistance Early Warning}
+
+This is arguably the twin's most clinically urgent capability. Tumours under therapeutic pressure undergo clonal selection --- sensitive cells die, resistant subclones expand. This emergence of resistance is detectable in ctDNA before it manifests in imaging or clinical deterioration. The twin's molecular pathway model monitors for branching mutation signatures associated with known resistance mechanisms --- EGFR T790M in lung cancer, ESR1 mutations in ER-positive breast cancer, AR splice variants in prostate cancer --- and raises an alert when the pattern is detected.
+
+
+The clinical implication: \textbf{switch therapy before the patient progresses, not after.} \textit{(Karaman \& Sebin, 2025)}
+
+
+\textbf{5. Toxicity Guard}
+
+The twin models dose-response relationships for normal tissue alongside tumour tissue. For a patient with compromised renal function, it flags that standard-dose carboplatin will exceed safe nephrotoxicity limits and recommends dose reduction. For a patient on a cardiotoxic regimen, it monitors LVEF trajectory and alerts before subclinical cardiotoxicity becomes symptomatic. Published evidence: adaptive radiotherapy twin for head-and-neck cancer reduced acute toxicity while maintaining tumour control \textit{(Wentzel et al., 2024, via Olawade et al., 2026)}; AML chemotherapy scheduling model avoided leukopenia in \textbf{10 of 13 cases} \textit{(via Karaman \& Sebin, 2025)}.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\textbf{The feedback arrow --- why this is a twin and not a tool}
+
+
+A software tool produces an output. A digital twin does something more: the clinical decision it informs generates a real-world outcome --- which is measured, fed back into the twin, and used to recalibrate the model. This is the \textbf{VVUQ loop} --- Verification, Validation, and Uncertainty Quantification.
+
+
+In practical clinical terms:
+
+\begin{itemize}
+  \item The twin predicts that Regimen B will produce a 68\% response rate in this patient
+  \item The oncologist reviews the prediction, confirms it, and records the decision back into the twin
+  \item The twin's recommended plan is administered to the patient
+  \item At 12 weeks, imaging and ctDNA are assessed --- outcomes flow back into the twin
+  \item If response is 72\% --- the model's confidence interval is narrowed; the prediction was valid
+  \item If response is 40\% --- the model recalibrates; the gap between prediction and reality updates the twin's parameters for this patient and, in aggregate, improves predictions for all future similar patients
+\end{itemize}
+
+
+
+This continuous recalibration loop is what makes the twin a \textbf{living model} rather than a static prediction engine. It is also what gives it scientific legitimacy: a model that is tested against its own predictions and corrected when wrong is, by definition, a model that improves over time.
+
+
+\textit{"The bidirectional interaction between the virtual and the physical is central to the digital twin."} --- National Academies of Sciences, Engineering, and Medicine \textit{(via Asghar \& Chung, Nature Reviews Cancer, 2025)}
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textbf{A note on maturity and honest expectations.} Digital twin technology in oncology is clinically promising but still maturing. As SOPHiA GENETICS notes, current implementations are designated for research use as clinical validation accumulates. Key technical challenges include model validation on sparse or heterogeneous data, managing uncertainty in predictions, and establishing regulatory pathways. RCC's three-track plan is designed precisely for this: \textbf{Track A deploys proven, validated AI tools on existing systems today} --- not experimental twin technology. The full Patient Digital Twin vision matures progressively as data quality improves, clinical evidence builds, and each track delivers. The twin begins partial and grows complete. \textit{(Olawade et al., Critical Reviews in Oncology/Hematology, 2026; Asghar \& Chung, Nature Reviews Cancer, 2025)}
+\end{tcolorbox}
+
+
+\section{The Modalities the Twin Integrates}\label{the-modalities-the-twin-integrates}
+
+The Patient Digital Twin is multimodal by design. It pulls from whatever data is informative about the patient at any given moment --- not a fixed set of "supported inputs" but a growing set as new streams come online.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Modality}} & \textbf{\textcolor{white}{What it contributes to the patient's model}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Modality}} & \textbf{\textcolor{white}{What it contributes to the patient's model}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Medical Imaging} (CT, MRI, PET-CT) & Lesion history, tumour volume, radiotherapy planning, progression over time \\
+\rowcolor{white}
+\textbf{Digital Pathology} (WSI slides) & Histopathology grades, morphological trajectories, tumour evolution \\
+\rowcolor{tablealt}
+\textbf{Laboratory (LIS)} & Biomarker time-series (CA-125, CEA, PSA, CBC, organ markers), toxicity signals \\
+\rowcolor{white}
+\textbf{Clinical Notes} & Physician observations, treatment rationale, longitudinal narrative --- Malayalam and English, handwritten and typed \\
+\rowcolor{tablealt}
+\textbf{Genomics \& Molecular} (tissue) & Tissue mutation profiles, drug-sensitivity markers, germline risk --- anchors the twin's biology at diagnosis \\
+\rowcolor{white}
+\textbf{Liquid Biopsy} (ctDNA, cfDNA, CTCs) & Longitudinal molecular surveillance --- detects residual disease, emerging resistance, and recurrence months before imaging; minimally invasive sampling at any clinic visit \\
+\rowcolor{tablealt}
+\textbf{Physiological Signals} & ECG/EEG where relevant, continuous vitals \\
+\rowcolor{white}
+\textbf{Wearables \& Lifestyle} & Heart rate, activity, sleep, SpO\$\_2\$, glucose; patient-reported outcomes \\
+\rowcolor{tablealt}
+\textbf{Microbiome} & Gut composition and treatment-response correlates (research-grade) \\
+\rowcolor{white}
+\textbf{Imaging-derived features} & Radiomics, segmentation masks, virtual biopsies \\
+\end{longtable}
+
+
+
+No single modality tells the whole story. The twin's value is in the fusion --- patterns that emerge only when imaging, pathology, labs, and signals are seen together on the same patient's timeline.
+
+
+\section{What Digital Twins Can Do  The Possibilities}\label{what-digital-twins-can-do--the-possibilities}
+
+The capabilities below have been demonstrated in peer-reviewed literature and in active clinical and research programmes globally. They illustrate the breadth of what becomes possible once the twin is in place.
+
+
+\textbf{Earlier detection --- catching signals before symptoms.}
+
+Digital twins operate on low-burden data streams to flag risk well before clinical presentation. Breath-gas volatile-organic-compound twins detect pre-clinical tumour shifts non-invasively, no biopsy required \textit{(Karaman \& Sebin, 2025)}. Risk stratification from routine lab trends and wearable anomalies can identify high-risk individuals for targeted follow-up --- before a patient knows to seek care.
+
+
+\textbf{More accurate diagnosis --- multimodal fusion.}
+
+Fusing imaging, pathology, and genomics catches what any single modality misses. The Stanford / NCI-DOE lung-cancer 3-D twin reconstructs the tumour from CT, digital pathology, and genomics --- inferring EGFR mutation status and suggesting therapy switches before resistance emerges clinically \textit{(Karaman \& Sebin, 2025)}. At the level of routine reads, AI reduces missed diagnoses by 20--30\% in radiology and cuts pathology reporting time by up to 40\% --- and every AI reading also feeds the twin, so a lesion flagged today is tracked, compared, and factored into tomorrow's prediction.
+
+
+\textbf{Molecular surveillance --- liquid biopsy feeding the twin continuously.}
+
+Liquid biopsy --- circulating tumour DNA (ctDNA), cell-free DNA, and circulating tumour cells --- gives the twin a longitudinal molecular signal that tissue biopsy cannot provide: non-invasive sampling at every clinic visit, detecting minimal residual disease months before imaging shows recurrence, and tracking resistance mutations as they emerge under treatment. The Stanford / NCI-DOE lung-cancer 3-D twin updates its state from serial ctDNA, enabling therapy switches before clinical resistance appears \textit{(Karaman \& Sebin, 2025)}. For patients on adjuvant or maintenance treatment, this turns surveillance from scheduled imaging into continuous molecular monitoring --- exactly the kind of early signal the twin is built to act on.
+
+
+\textbf{Trajectory prediction --- progression with confidence.}
+
+The twin forecasts how disease will progress, not as a single risk score but as a distribution with confidence intervals. Bayesian tumour-growth models (glioblastoma, Oden Institute / UT Austin) predict progression during radiotherapy from serial MRI \textit{(Karaman \& Sebin, 2025)}. Recurrence trajectories drawn from imaging trends and biomarker kinetics replace static risk scores with time-resolved forecasts.
+
+
+\textbf{Treatment simulation --- tested before the bedside.}
+
+Before administration, the twin simulates how the patient is likely to respond to each candidate regimen. The FarrSight virtual-trial twins (Concr, VISION trial) achieved higher response rates when actual therapy matched the twin's recommendation \textit{(Karaman \& Sebin, 2025)}. MRI-based twins for triple-negative breast cancer predict pathological complete response to neoadjuvant chemotherapy with AUC 0.82 \textit{(Wu et al., 2025 via Olawade et al., 2026)}. For colorectal cancer, deep-learning models predict survival benefit from adjuvant chemotherapy, validated across multiple institutions \textit{(Olawade et al., 2026)}.
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textit{"Digital twin technology enables integrative visualization of multimodal oncologic data, revealing latent correlations across modalities. By simulating disease trajectories and therapeutic responses within a virtual environment, Digital Twins offer a framework for in silico experimentation, supporting anticipatory and individualized clinical decision-making."} --- Dr. Pierre Heudel, Medical Oncologist, Centre Léon Bérard \textit{(SOPHiA GENETICS, 2025)}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textit{"Having a digital model that can simulate potential outcomes before treatment has the potential to be transformative in how we deliver future care."} --- Dr. Clara Montagut, Head of Gastrointestinal Cancer, Hospital del Mar \textit{(SOPHiA GENETICS, 2025)}
+\end{tcolorbox}
+
+
+\textbf{Adaptive therapy --- dose and schedule tuned to the patient's actual response.}
+
+Rather than fixed protocols, treatment adapts as the twin recalibrates. Glioblastoma adaptive radiotherapy delays median progression with a lower total dose \textit{(Karaman \& Sebin, 2025)}. Metastatic-prostate adaptive therapy cycles abiraterone based on PSA kinetics --- delaying drug resistance and extending disease control compared to continuous dosing \textit{(Olawade et al., 2026)}. The AML personalised chemotherapy scheduler avoided severe leukopenia in 10 of 13 cases by feeding longitudinal cell counts into a mechanistic kinetic model \textit{(Karaman \& Sebin, 2025)}.
+
+
+\textbf{Continuous monitoring --- surveillance between visits.}
+
+Wearable streams, LIS trends, and patient-reported outcomes feed the twin in real time. Deviations from the twin's expected trajectory generate early alerts --- turning follow-up from scheduled appointments into continuous safety-net surveillance. This is particularly valuable for patients on active treatment who cannot travel frequently to RCC \textit{(Karaman \& Sebin, 2025; Olawade et al., 2026)}.
+
+
+\textbf{Virtual clinical trials --- simulated cohorts, faster and more representative.}
+
+Twins of individual patients can be assembled into virtual trial cohorts --- accelerating drug development, enabling studies of rare cancers where physical enrolment is infeasible, and correcting the under-representation of Indian and South Asian populations (currently under 10\% of participants in global oncology trials) \textit{(Asghar \& Chung, Nature Reviews Cancer, 2025)}. The FDA and EMA increasingly recognise in-silico trial simulation as a pathway to reduce the >\$2B average cost of bringing a new cancer drug to market, particularly for rare cancers \textit{(Olawade et al., 2026)}.
+
+
+\textbf{Immunotherapy sequencing --- predicting immune escape.}
+
+Multiscale agent-based immune-tumour models (melanoma immunotherapy twin, Indiana University) predict immune escape and optimise checkpoint inhibitor sequencing before it is tested in the patient \textit{(Olawade et al., 2026)}.
+
+
+\textbf{Personalised pharmacology --- PK/PD modelling.}
+
+Population pharmacokinetic-pharmacodynamic twins optimise dosing and reduce adverse events --- demonstrated for supportive care (fentanyl in pain management) \textit{(Karaman \& Sebin, 2025)}. The same approach applies to chemotherapy, immunotherapy, and targeted agents.
+
+
+\textbf{Research acceleration --- federated, continuously learning.}
+
+The NCI-DOE Cancer Patient Digital Twins for Predictive Oncology programme has established shared validation standards and interoperable infrastructure for international federated learning \textit{(Karaman \& Sebin, 2025)}. RCC's twin programme can align with these standards from day one --- contributing to global model training without any patient data leaving its servers.
+
+
+\section{Evidence Base}\label{evidence-base}
+
+The table below --- drawn from published peer-reviewed literature --- demonstrates the breadth of dynamic digital twin applications already proven across oncology. This is the evidence base RCC's programme builds upon.
+
+
+\textbf{Table: Representative Dynamic Twin Applications in Oncology --- Published Evidence}
+
+\textit{(Source: Karaman \& Sebin, Frontiers in Artificial Intelligence, 2025 --- CC BY)}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.190\linewidth} >{\raggedright\arraybackslash}p{0.190\linewidth} >{\raggedright\arraybackslash}p{0.190\linewidth} >{\raggedright\arraybackslash}p{0.190\linewidth} >{\raggedright\arraybackslash}p{0.190\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Application}} & \textbf{\textcolor{white}{Domain}} & \textbf{\textcolor{white}{Lead Institution}} & \textbf{\textcolor{white}{Core Data \& Model}} & \textbf{\textcolor{white}{Reported Outcome}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Application}} & \textbf{\textcolor{white}{Domain}} & \textbf{\textcolor{white}{Lead Institution}} & \textbf{\textcolor{white}{Core Data \& Model}} & \textbf{\textcolor{white}{Reported Outcome}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Glioblastoma radiotherapy twin & Neuro-oncology & Oden Institute, UT Austin & Bayesian tumour-growth model updated with serial MRI during radiotherapy & Adaptive dosing delayed median progression by \textasciitilde{}6 days with lower total dose \\
+\rowcolor{white}
+Lung-cancer 3-D twin & Thoracic oncology & Stanford + NCI-DOE & Deep CNNs on CT, digital pathology, genomics; ctDNA updates & Reconstructs 3-D tumour, infers EGFR status, forecasts resistance, suggests therapy switches \\
+\rowcolor{tablealt}
+FarrSight virtual-trial twins & Multicentre trial optimisation & Concr (VISION trial) & Patient-specific simulation of alternative regimens & Higher response when real therapy matched twin recommendation \\
+\rowcolor{white}
+Melanoma immunotherapy twin & Immuno-oncology & Indiana University & Multiscale agent-based immune-tumour model & Predicts immune escape; tests checkpoint sequencing \\
+\rowcolor{tablealt}
+Pain-management twin & Supportive care / PK-PD & Multi-centre & Population PK/PD model of fentanyl & Optimises dosing, reduces adverse events \\
+\rowcolor{white}
+Personalised AML chemo scheduler & Haematology & Academic consortium & Longitudinal counts + mechanistic kinetics & Avoided leukopenia in 10/13 AML cases \\
+\rowcolor{tablealt}
+Breath-gas early-detection twin & Non-invasive screening & Industry-academic group & Volatile metabolite ML signatures & Detects pre-clinical tumour shifts via breath \\
+\rowcolor{white}
+Clinical-trial design twin & Trial optimisation & Multi-centre & Virtual cohorts predicting toxicity vs efficacy & Reduced adverse events in trial simulations \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{AI in Hospital Operations  The Smart Hospital}\label{ai-in-hospital-operations--the-smart-hospital}
+% [Image not found: I21.png]
+
+
+Patient care AI and hospital operations AI are two distinct programmes that share the same data infrastructure. This chapter covers the second: using AI to make RCC itself run smarter, faster, and with less administrative waste. These are the capabilities that reduce costs, return hours to clinicians, and directly improve the patient's experience of care --- even before the Digital Twin is fully deployed.
+
+
+Leading cancer centres globally have already moved in this direction. Mayo Clinic ranked \#1 in the Hospital AI Readiness Index, running over 250 active AI projects including operations automation, scheduling, and documentation. Cleveland Clinic's AI Virtual Command Centre (built on Palantir) provides real-time visibility across beds, surgeries, and staffing --- lifting clinical capacity by 30\% in key departments and cutting patient service call volumes by 40\%. The evidence for operational AI is no longer theoretical; it is measurable.
+
+
+The priorities for RCC are outlined below.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Patient Flow and Appointment Management}\label{patient-flow-and-appointment-management}
+
+The OPD at any large cancer centre in India is under constant pressure --- long queues, unpredictable no-shows, sub-optimal triage of urgent versus routine cases. AI triage and scheduling systems address this directly:
+
+
+\begin{itemize}
+  \item \textbf{Intelligent queue management} prioritises urgent cases automatically based on clinical flags from the LIS and billing system, reducing the risk that a deteriorating patient waits behind a routine follow-up.
+  \item \textbf{Predictive no-show modelling} identifies appointments at high risk of cancellation or non-attendance and proactively fills the slot from a waiting list. Mayo Clinic's AI-driven FastPass system moved appointments up by 14--15 days on average and generated approximately \$3 million annually from appointments that would otherwise have gone unfilled.
+  \item \textbf{Self-service patient portals} reduce front-desk administrative load for booking, rescheduling, and result queries.
+\end{itemize}
+
+
+
+Comparable implementations in oncology outpatient settings have reduced median OPD wait times by up to 80\% --- from nearly two hours to under 25 minutes.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Bed Management and Length-of-Stay Forecasting}\label{bed-management-and-length-of-stay-forecasting}
+
+Inpatient bed availability is one of the most persistent constraints in a busy cancer centre. AI models trained on historical admission, treatment, and discharge data can:
+
+
+\begin{itemize}
+  \item \textbf{Predict discharge readiness} 24--48 hours in advance, enabling proactive planning for transport, home care, medication, and room preparation.
+  \item \textbf{Forecast bed demand} for upcoming admissions based on OPD schedules, surgical lists, and treatment plans --- eliminating last-minute bed crises.
+  \item \textbf{Identify delayed discharge triggers} (pending reports, delayed pharmacy, transport not arranged) and surface them to the ward team before they become bottlenecks.
+\end{itemize}
+
+
+
+Machine learning discharge prediction models have achieved AUC scores above 0.86 in published studies. Cleveland Clinic's Virtual Command Centre, which integrates real-time bed availability and capacity forecasting, lifted clinical capacity by 30\% in key departments.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Chemotherapy Scheduling and Pharmacy Management}\label{chemotherapy-scheduling-and-pharmacy-management}
+
+Oncology pharmacy is uniquely complex: chemotherapy doses are body-surface-area-adjusted, compounded fresh, highly toxic to staff, expensive, and time-sensitive. AI addresses this at multiple levels:
+
+
+\begin{itemize}
+  \item \textbf{Chemotherapy scheduling optimisation} matches infusion chair availability, nursing capacity, pharmacy preparation time, and patient travel time --- reducing patient waiting and pharmacy idle time simultaneously. McGill University Health Centre's (MUHC) Cedars Cancer Centre AI scheduling system reduced patient waiting times by 42\% and nurse overtime by 27\% compared to conventional scheduling.
+  \item \textbf{Dose compounding preparation} is timed precisely to patient arrival, reducing drug wastage from preparations that are not used when patients cancel or are late. Robotic compounding systems have reduced preparation turnaround time by 17\% while reducing staff exposure to hazardous agents.
+  \item \textbf{Inventory demand forecasting} predicts medication needs based on the scheduled patient list, seasonal variation, and treatment protocol distributions --- hospitals using AI inventory management have reported 70\% improvement in inventory turnover rates and over €2.3 million in annual savings from optimised ordering.
+  \item \textbf{Expired drug prevention}: AI-managed inventory has reduced expired inventory by 20\% across hospitals that have implemented it.
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Revenue Cycle and Medical Coding}\label{revenue-cycle-and-medical-coding}
+
+Revenue cycle inefficiency is a silent drain at most Indian public and semi-public hospitals: delayed coding, rejected insurance claims, missed charges, and slow pre-authorisation all reduce cash flow without any clinical benefit.
+
+
+\begin{itemize}
+  \item \textbf{Automated clinical coding} uses NLP to read discharge summaries and clinical notes and map them to ICD-10 codes, CGHS rates, and insurance procedure codes. Cleveland Clinic's AKASA AI system improved Present-on-Admission capture accuracy by 40\% and processes over 100 clinical documents per 1.5 minutes. The system is now deployed across all US Cleveland Clinic locations.
+  \item \textbf{Insurance pre-authorisation automation} reduces approval time from the typical 7--9 days to under 24 hours by electronically processing \textasciitilde{}90\% of standard claims without manual intervention. 90\% of physicians surveyed identify prior authorisation as burdensome --- automation directly addresses this.
+  \item \textbf{Charge capture and missed-charge detection} audits billed procedures against documented services --- identifying revenue that would otherwise be lost to incomplete documentation.
+\end{itemize}
+
+
+
+Across US hospitals, 46\% now use AI in revenue cycle management, with documented 10--20\% cost savings on staffing and process overhead.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Clinical Documentation and Physician Time}\label{clinical-documentation-and-physician-time}
+
+Documentation burden is one of the leading drivers of physician burnout globally --- and it is no different in India. Studies consistently show that clinicians spend 30--50\% of their working hours on documentation rather than patient care.
+
+
+AI documentation tools change this:
+
+
+\begin{itemize}
+  \item \textbf{Ambient AI scribes} listen to the consultation (with patient consent) and generate structured clinical notes automatically --- the physician reviews and signs rather than typing. Eight in ten physicians using AI scribes report 40\% reductions in charting time. AtlantiCare's implementation saved providers 66 minutes per day --- over 40,000 hours annually for 100 providers.
+  \item \textbf{Discharge summary generation} drafts summaries from structured EHR data and clinical notes, validated across multiple specialties. This alone addresses one of the most time-consuming documentation tasks in oncology, where discharge summaries must capture complex multi-week treatment histories.
+  \item \textbf{Referral letter drafting} from the patient's structured record --- replacing free-text composition with review-and-approve.
+\end{itemize}
+
+
+
+Physician burnout has fallen from 51.9\% to 38.8\% in studies where AI documentation tools were deployed --- not a minor finding for a speciality facing a severe workforce shortage.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Operating Theatre and Surgical Scheduling}\label{operating-theatre-and-surgical-scheduling}
+
+While RCC's primary volume is medical oncology and radiotherapy, surgical oncology --- resections, biopsies, port insertions --- places heavy demands on OT time. AI OT optimisation:
+
+
+\begin{itemize}
+  \item \textbf{Predicts case duration} with 30\% greater accuracy than average surgeon estimates, reducing the wasted OR time from over-runs and under-booking.
+  \item \textbf{Identifies unused block time} up to 21 days in advance, enabling it to be offered to other surgeons before it is lost. LeanTaaS iQueue achieves 99\% accuracy in predicting unused blocks.
+  \item \textbf{Optimises anesthesia and nursing staffing} based on the actual case mix forecast --- not fixed rosters.
+\end{itemize}
+
+
+
+AI-driven OR scheduling systems have demonstrated average 11× return on investment (Qventus, published case studies across US health systems). An empty OR costs approximately \$1,000 per hour --- AI-driven scheduling directly recovers this.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Equipment Predictive Maintenance}\label{equipment-predictive-maintenance}
+
+RCC's clinical operations depend on expensive, high-utilisation equipment: CT scanners, MRI machines, linear accelerators for radiotherapy, PET scanners, and digital pathology scanners. Unplanned downtime on any of these is not just a maintenance cost --- it is a care continuity crisis.
+
+
+AI predictive maintenance monitors equipment sensor data continuously, identifies anomalous patterns before human detection is possible, and generates risk scores and time-to-failure estimates:
+
+
+\begin{itemize}
+  \item \textbf{40--50\% reduction in unplanned downtime} in documented deployments
+  \item \textbf{25--40\% reduction in maintenance costs} from planned interventions replacing emergency repairs
+  \item \textbf{Up to 35\% extension of equipment operational life}
+  \item \textbf{300--600\% return on investment within 18--24 months}
+\end{itemize}
+
+
+
+For a linear accelerator or CT scanner that costs Rs.5--15 Crore to replace and services hundreds of patients per month, predictive maintenance AI pays for itself in the first prevented breakdown.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Nursing and Staffing Optimisation}\label{nursing-and-staffing-optimisation}
+
+Nursing staff are the operational backbone of any inpatient oncology unit --- and their allocation directly determines care quality. AI-powered nurse rostering:
+
+
+\begin{itemize}
+  \item Integrates patient acuity, staff preferences, skills certifications, legal shift requirements, and predicted admission volumes into an optimised schedule.
+  \item Dynamically adapts as admissions change, absences occur, or patient acuity rises.
+  \item Has been shown to reduce nurse overtime by 27\% and patient waiting times by 42\% in oncology-specific deployments \textit{(McGill MUHC, 2025)}.
+  \item Massachusetts General Hospital reported \$2 million in annual savings from AI-driven staffing optimisation in 2024.
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Smart Hospital  Summary of Operational Impact}\label{smart-hospital--summary-of-operational-impact}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Domain}} & \textbf{\textcolor{white}{AI Capability}} & \textbf{\textcolor{white}{Benchmarked Outcome}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Domain}} & \textbf{\textcolor{white}{AI Capability}} & \textbf{\textcolor{white}{Benchmarked Outcome}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+OPD Scheduling & Intelligent triage, FastPass waitlist & 80\% reduction in median wait time; +\$3M revenue from recaptured slots (Mayo) \\
+\rowcolor{white}
+Bed Management & Discharge forecasting, capacity planning & 30\% clinical capacity increase (Cleveland Clinic) \\
+\rowcolor{tablealt}
+Chemotherapy Scheduling & Infusion chair + pharmacy + nursing optimisation & 42\% wait time reduction, 27\% overtime reduction (MUHC Cedars) \\
+\rowcolor{white}
+Pharmacy Inventory & Demand forecasting, automated reorder & 70\% inventory turnover improvement; €2.3M annual savings \\
+\rowcolor{tablealt}
+Revenue Cycle & Automated coding, prior auth, charge capture & 40\% coding accuracy improvement (Cleveland Clinic AKASA) \\
+\rowcolor{white}
+Clinical Documentation & Ambient AI scribe, discharge drafting & 40--66 min/day returned per physician; burnout 51.9\%  -->  38.8\% \\
+\rowcolor{tablealt}
+Operating Theatre & Case duration prediction, block optimisation & 11× ROI; 30\% case duration accuracy improvement \\
+\rowcolor{white}
+Equipment Maintenance & Predictive sensor monitoring & 40--50\% downtime reduction; 300--600\% ROI \\
+\rowcolor{tablealt}
+Staffing & AI rostering, dynamic reallocation & 27\% overtime reduction; \$2M annual savings (MGH) \\
+\end{longtable}
+
+
+
+\textit{These figures are from comparable institutions globally. Actual baselines and targets for RCC will be established in Phase 0 and confirmed with department heads before deployment.}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Technical Requirements  Building Towards the Twin}\label{technical-requirements--building-towards-the-twin}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I7.png}
+  \captionof{figure}{On-Premise Data Flow --- Patient Data Never Leaves RCC}
+\end{figure}
+
+
+
+The Patient Digital Twin and the Smart Hospital do not arrive ready-made. They are built --- incrementally, from existing systems outward. This chapter describes the technical journey: the building blocks that must be assembled, in the order they need to be assembled.
+
+
+The organising principle throughout is \textbf{data-available-first}: deploy AI on what exists today, while building the infrastructure that enables more powerful AI tomorrow. No step is contingent on completing the previous one --- all three tracks run in parallel.
+
+
+\textbf{All patient data remains on RCC's own servers. AI processing happens inside RCC's own infrastructure. This is non-negotiable.}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Data Ingestion and Digitisation}\label{data-ingestion-and-digitisation}
+
+Before any AI can run, data must be accessible. RCC's existing digital systems are the starting point.
+
+
+\textbf{What exists today (Track A ready):}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Source}} & \textbf{\textcolor{white}{Format}} & \textbf{\textcolor{white}{How to connect}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Source}} & \textbf{\textcolor{white}{Format}} & \textbf{\textcolor{white}{How to connect}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+PACS (CT, MRI, PET) & DICOM & C-STORE listener intercepts imaging in real time \\
+\rowcolor{white}
+LIS (lab results) & HL7/FHIR or structured export & Automated ingestion via wrapper \\
+\rowcolor{tablealt}
+Billing system & Structured records & Database export or API \\
+\rowcolor{white}
+Digital pathology scanner & Whole Slide Images (WSI) & Direct file ingestion once slides are scanned \\
+\end{longtable}
+
+
+
+\textbf{What must be digitised (Track B):}
+
+
+\begin{itemize}
+  \item \textbf{Clinical notes} at RCC are assumed to be handwritten, mixed English-Malayalam, with some dictated voice notes. This is not a "digitization pipeline" --- it is a research and engineering problem that requires: custom OCR trained on Malayalam medical handwriting (no production-ready solution currently exists), NLP models fine-tuned on Indian oncology code-switched text, and on-premise voice transcription for dictated notes. This work is scoped to Track B and should be treated as an R\&D programme, not a deployment task.
+  \item \textbf{Physical paper records} --- legacy patient files that pre-date PACS must be scanned, indexed, and run through Document AI for structured extraction.
+\end{itemize}
+
+
+
+\textbf{Digitisation targets by track:}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Track}} & \textbf{\textcolor{white}{What gets digitised}} & \textbf{\textcolor{white}{Output}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Track}} & \textbf{\textcolor{white}{What gets digitised}} & \textbf{\textcolor{white}{Output}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Track A & PACS pulls, LIS exports, billing data & Structured records ingested to AI layer \\
+\rowcolor{white}
+Track B & EHR deployment, clinical notes OCR/NLP, legacy record scanning & Full longitudinal patient record \\
+\rowcolor{tablealt}
+Track C & Genomic data files (100--200 GB/patient for WGS) & Tiered storage with compute-near-storage \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Centralised Infrastructure  The Data Lake}\label{centralised-infrastructure--the-data-lake}
+
+The data lake is RCC's core scientific asset --- a structured, de-identified repository of every patient's clinical data across all modalities. It is built in three zones:
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Zone}} & \textbf{\textcolor{white}{Contents}} & \textbf{\textcolor{white}{Access}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Zone}} & \textbf{\textcolor{white}{Contents}} & \textbf{\textcolor{white}{Access}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Raw Zone} & Original data exactly as received --- DICOM files, LIS exports, scanned images & Append-only; never modified \\
+\rowcolor{white}
+\textbf{Processed / Trusted Zone} & Standardised, de-identified, quality-checked records mapped to SNOMED-CT, LOINC, HL7/FHIR & Clinical AI training and inference \\
+\rowcolor{tablealt}
+\textbf{Curated / Research Zone} & Annotated, analysis-ready datasets & Premier Institute sandbox (air-gapped) \\
+\end{longtable}
+
+
+
+\textbf{Storage architecture:}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Store}} & \textbf{\textcolor{white}{Technology}} & \textbf{\textcolor{white}{Purpose}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Store}} & \textbf{\textcolor{white}{Technology}} & \textbf{\textcolor{white}{Purpose}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Object Store & MinIO & DICOM files, Whole Slide Images, large binary data \\
+\rowcolor{white}
+Structured Store & PostgreSQL & Clinical metadata, lab results, patient history \\
+\rowcolor{tablealt}
+Vector Database & Qdrant / Milvus & Similarity-based case retrieval for clinical decision support \\
+\end{longtable}
+
+
+
+\textbf{The difference in v2:} Track A AI systems feed into the data lake incrementally as Track B infrastructure is built, rather than the lake being a prerequisite. The lake grows richer over time --- it does not have to be complete before AI begins.
+
+
+\textbf{The ETL and orchestration layer} standardises disparate local data formats into global standards (SNOMED-CT for clinical terms, LOINC for lab codes, DICOM for imaging), runs the de-identification pipeline (automated PII scrubbing from DICOM headers and NLP-based masking for all text documents), and orchestrates data flows using Apache Airflow.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{AI Models by Modality}\label{ai-models-by-modality}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I11.png}
+  \captionof{figure}{Radiology AI --- Lesion Detection and Longitudinal Change Tracking}
+\end{figure}
+
+
+
+Once data is ingested, AI models are applied modality by modality. Track A focuses on the modalities that already have accessible data; Track B and C extend as new data streams come online.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Modality}} & \textbf{\textcolor{white}{AI Capability}} & \textbf{\textcolor{white}{Track}} & \textbf{\textcolor{white}{Published Evidence}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Modality}} & \textbf{\textcolor{white}{AI Capability}} & \textbf{\textcolor{white}{Track}} & \textbf{\textcolor{white}{Published Evidence}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Medical Imaging} (CT/MRI/PET) & Lung nodule detection, lesion flagging, lesion change-over-time, radiotherapy planning AI & A & Missed diagnosis reduction 20--30\% \\
+\rowcolor{white}
+\textbf{Digital Pathology} (WSI) & Histopathology grading (breast, cervical, oral), Ki-67 quantification, tumour morphology & A & Pathology reporting time reduction up to 40\% \\
+\rowcolor{tablealt}
+\textbf{Lab / LIS} & Biomarker trend analysis, toxicity early warning, treatment response indicators & A & --- \\
+\rowcolor{white}
+\textbf{Clinical Notes} & Named entity recognition, treatment extraction, Malayalam NLP, voice transcription & B & --- \\
+\rowcolor{tablealt}
+\textbf{Genomics} (tissue) & Mutation profiling, drug sensitivity, germline risk & C & --- \\
+\rowcolor{white}
+\textbf{Liquid Biopsy} (ctDNA) & Minimal residual disease, resistance mutation tracking & B/C & ctDNA predicts relapse weeks--months before imaging \\
+\rowcolor{tablealt}
+\textbf{Physiological Signals} & Cardiotoxicity monitoring, vital sign trending & B & --- \\
+\rowcolor{white}
+\textbf{Radiology AI --- detail} & CAD (lesion detection) + CADx (benign/malignant classification with confidence + XAI) & A & --- \\
+\end{longtable}
+
+
+
+All AI model outputs --- regardless of modality --- converge into the patient's Digital Twin. A pathology AI reading is not a standalone result; it is a data point that recalibrates the twin's model of that patient.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Multimodal Fusion  The AI Engine}\label{multimodal-fusion--the-ai-engine}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I12.png}
+  \captionof{figure}{Pathology AI --- Histopathology Grading Within the Patient Digital Twin}
+\end{figure}
+
+
+
+Raw data from individual modalities is clinically meaningful in isolation --- but diagnostically powerful only when fused. The Multimodal AI Engine is the layer that integrates signals across all data streams into a unified, continuously updated model of each patient.
+
+
+\textbf{What the fusion engine does:}
+
+\begin{itemize}
+  \item Aligns spatial imaging features with genomic and laboratory markers into a unified patient representation
+  \item Performs \textbf{radiomics and pathomics} --- quantitative feature extraction from imaging and histology invisible to the human eye
+  \item Tracks \textbf{longitudinal biomarker evolution} across treatment cycles --- not static readings but trajectories
+  \item Identifies \textbf{cross-modal correlations} that no single data stream can reveal: a rising CA-125 in the context of a stable CT and a rising ctDNA resistance signature means something different from a rising CA-125 alone
+\end{itemize}
+
+
+
+\textbf{Model architectures that power fusion:}
+
+\begin{itemize}
+  \item \textbf{Transformer models} (adapted from NLP) process sequential clinical data --- longitudinal imaging series and treatment histories --- to detect subtle progression patterns \textit{(Olawade et al., 2026)}
+  \item \textbf{Graph Neural Networks} model molecular interactions and biological pathways for multi-omics integration --- essential for Track C genomics fusion \textit{(Olawade et al., 2026)}
+  \item \textbf{Surrogate / Reduced-Order Models} deliver predictions in under one second at the point of care --- essential for real-time clinical deployment \textit{(Karaman \& Sebin, 2025)}
+\end{itemize}
+
+
+
+This fusion layer is architecturally distinct from single-modality AI tools. It is the computational substrate of the Patient Digital Twin.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{The Patient Digital Twin  The Computational Core}\label{the-patient-digital-twin--the-computational-core}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I1-C.png}
+  \captionof{figure}{Patient Digital Twin in Action --- Simulate Before You Treat}
+\end{figure}
+
+
+
+The Patient Digital Twin is not a feature added at the end of the technology stack. It is the \textbf{north star of the entire RCC AI programme} --- the convergence point where every modality, every AI model output, and every clinical data stream comes together into a living, longitudinal, predictive model of each patient.
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape Every patient at RCC is a Digital Twin. The twin is a unified, longitudinal, \textit{predictive} model of that patient across all modalities --- imaging, pathology, signals, lab results, clinical notes, genomics --- assembled by multimodal AI. It models disease state over time, simulates treatment responses and disease trajectories on the computer --- before any decision is made at the bedside, and is presented to clinicians as a single, scrollable patient timeline from first visit to today to predictive future.
+\end{tcolorbox}
+
+
+\textbf{The philosophy:} Clinicians do not interact with five separate systems. They interact with the patient's twin. The scrollable timeline is the \textit{access surface}; the model underneath is a simulation engine that supports what-if queries, trajectory simulation, and counterfactual reasoning.
+
+
+\textbf{What the Digital Twin integrates and models:}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Modality}} & \textbf{\textcolor{white}{What it contributes to the twin's model}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Modality}} & \textbf{\textcolor{white}{What it contributes to the twin's model}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Medical Imaging (CT/MRI/PET) & Lesion history, radiotherapy planning, progression modeling over time \\
+\rowcolor{white}
+Pathology (WSI slides) & Histopathology grades, tumour evolution, morphological trajectories \\
+\rowcolor{tablealt}
+Lab / LIS & Biomarker trends, toxicity signals, treatment response indicators \\
+\rowcolor{white}
+EEG/ECG Signals & Cardiac and neurological monitoring where relevant \\
+\rowcolor{tablealt}
+Clinical Notes & Physician observations, treatment decisions, longitudinal narrative \\
+\rowcolor{white}
+Genomics & Mutation profile, drug sensitivity markers (Track C) \\
+\rowcolor{tablealt}
+AI Model Outputs & Risk scores, alerts, predictions, simulated trajectories --- surfaced on the twin's timeline \\
+\end{longtable}
+
+
+
+\textbf{How the twin matures across tracks:}
+
+\begin{itemize}
+  \item \textbf{Track A:} The twin begins with available modalities --- imaging, lab, pathology --- as a partial but immediately useful view.
+  \item \textbf{Track B:} The twin grows richer as EHR, clinical notes, and the full data lake come online.
+  \item \textbf{Track C:} The twin reaches full depth with genomic and multimodal research-grade data.
+\end{itemize}
+
+
+
+The Digital Twin is not a Track C deliverable. It begins in Track A with partial data and matures across all three tracks.
+
+
+\section{Data-Available-First Architecture}\label{data-available-first-architecture}
+
+Rather than waiting for a complete data lake before deploying AI, RCC operates three parallel tracks --- all converging toward the Patient Digital Twin:
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I5.png}
+  \captionof{figure}{Data-Available-First Architecture --- Three Tracks Converging to the Patient Digital Twin}
+\end{figure}
+
+
+
+\textbf{Track A} delivers a partial but immediately useful Digital Twin within 6 months --- imaging, lab, and pathology modalities unified on one patient timeline.
+
+\textbf{Track B} enriches the twin as EHR, clinical notes, and the full data lake come online.
+
+\textbf{Track C} brings the twin to full depth with genomic and multimodal research-grade data.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Execution  The Three-Track Plan}\label{execution--the-three-track-plan}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I4.png}
+  \captionof{figure}{The Three Parallel Tracks --- Clinical Value, Infrastructure, and Research Advancing Together}
+\end{figure}
+
+
+
+\section{Core Principle: Phases Unlock, Not Clocks Tick}\label{core-principle--phases-unlock--not-clocks-tick}
+
+No fixed month targets are committed at this stage. The actual timeline will be determined after the data audit, funding confirmation, and governance setup are complete. Each phase begins only when its preconditions are met --- not on a calendar date. This is deliberately structured to prevent the common failure mode in hospital AI projects: deploying technology before the organisation is ready to use it.
+
+
+The three tracks run in parallel. They are not sequential.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Phase 0  Foundation and Data Readiness}\label{phase-0--foundation-and-data-readiness}
+
+\textbf{This phase begins when:} Governing board constituted  .  seed funding secured  .  ethics committee application submitted
+
+
+\textbf{What happens in this phase:}
+
+\begin{itemize}
+  \item Full audit of all existing digital systems: PACS, LIS, billing, digital pathology --- confirm data accessibility, volume, and quality against the assumptions checklist (Section 0)
+  \item PACS connectivity test: connect AI server, pull a sample of scans, confirm DICOM compatibility
+  \item LIS export test: extract a sample of lab records, assess data format and linkability to patient IDs
+  \item Commercial systems integrator shortlisted for Track B EHR work
+  \item Premier Institute MOUs initiated --- annotation bootcamps scoped with AIIMS/medical school partners
+  \item Ethics committee approval obtained for retrospective data use
+\end{itemize}
+
+
+
+\textbf{Gate: Data Readiness Report to Foundation Board}
+
+
+The Board reviews findings and makes one of three decisions before Track A proceeds at scale:
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Finding}} & \textbf{\textcolor{white}{Decision}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Finding}} & \textbf{\textcolor{white}{Decision}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+PACS accessible  .  >5,000 scans  .  patient IDs linkable to LIS & \textbf{Proceed --- full Track A scope} \\
+\rowcolor{white}
+PACS accessible but limited volume or broken ID linkage & \textbf{Proceed --- radiology-only pilot; defer LIS integration} \\
+\rowcolor{tablealt}
+PACS inaccessible or data quality critically low & \textbf{Pause --- fix infrastructure first; re-audit before AI deployment} \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Track A  Immediate AI on Existing Systems}\label{track-a--immediate-ai-on-existing-systems}
+
+\textbf{Precondition to begin:} Phase 0 gate passed  .  ethics approval obtained  .  AI server provisioned
+
+
+\textbf{No EHR required. No data lake required.}
+
+
+Track A deploys AI directly on the digital systems RCC already operates. The goal is to produce measurable clinical results --- sensitivity data, turnaround time reduction, scheduling improvement --- before the infrastructure build is complete. These results are the evidence base for the CSR fundraising round and board approval for Track B investment.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Milestone}} & \textbf{\textcolor{white}{Data Source}} & \textbf{\textcolor{white}{Precondition}} & \textbf{\textcolor{white}{Clinical Champion}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Milestone}} & \textbf{\textcolor{white}{Data Source}} & \textbf{\textcolor{white}{Precondition}} & \textbf{\textcolor{white}{Clinical Champion}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+PACS connected to AI server & PACS & Phase 0 gate passed & Radiology \\
+\rowcolor{white}
+Chest CT lung nodule detection --- pilot (500 cases) & PACS & PACS connected & Radiology \\
+\rowcolor{tablealt}
+Pathology slide scanning protocol established & Digital pathology & Scanner confirmed accessible & Pathology \\
+\rowcolor{white}
+First pathology AI model --- cervical or breast pilot & Digital pathology & Scanning protocol live & Pathology \\
+\rowcolor{tablealt}
+LIS-based toxicity early warning --- pilot & LIS & LIS export confirmed & Medical Oncology \\
+\rowcolor{white}
+Billing-based scheduling optimisation & Billing system & Billing data mapped & Administration \\
+\rowcolor{tablealt}
+\textbf{Track A Results Board Presentation} & All Track A systems & All pilots complete & All Champions \\
+\end{longtable}
+
+
+
+\textbf{Board Deliverable at Track A completion:} Sensitivity data from CT pilot + pathology turnaround reduction + scheduling efficiency improvement --- all from existing data, before the data lake is built. This is the proof of concept that justifies Track B investment.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Track B  Infrastructure Build}\label{track-b--infrastructure-build}
+
+\textbf{Precondition to begin:} Track A delivering measurable results  .  commercial systems integrator contracted  .  infrastructure budget confirmed
+
+
+Track B runs in parallel with Track A --- it does not wait for Track A to complete. However, major investment decisions (GPU cluster procurement, EHR deployment contract) are gated on Track A producing credible results.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Milestone}} & \textbf{\textcolor{white}{Precondition}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Milestone}} & \textbf{\textcolor{white}{Precondition}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Systems integrator contracted & Track A pilot results available  .  procurement process complete \\
+\rowcolor{white}
+GPU compute cluster procured and installed & Infrastructure budget approved by board \\
+\rowcolor{tablealt}
+Open-source EHR (Bahmni/OpenMRS) --- pilot department & Integrator contracted  .  department champion identified \\
+\rowcolor{white}
+Clinical notes digitization R\&D begins (Malayalam NLP + OCR) & Premier Institute NLP team engaged \\
+\rowcolor{tablealt}
+Data lake operational --- PACS and LIS ingestion begins & GPU cluster live  .  data engineering team in place \\
+\rowcolor{white}
+EHR live across all departments & Pilot department successful  .  change management programme complete \\
+\rowcolor{tablealt}
+Clinical notes digitization pipeline --- first department & NLP R\&D complete  .  pipeline validated \\
+\rowcolor{white}
+Full data lake operational (all data types) & All above milestones complete \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Track C  Premier Institute Research Sandbox}\label{track-c--premier-institute-research-sandbox}
+
+\textbf{Precondition to begin:} Data lake operational  .  clean de-identified data available  .  MOUs signed
+
+
+Track C is not a future phase --- Premier Institute partners are engaged from Phase 0 for annotation, data architecture input, and NLP scoping. The research sandbox opens only once Track B has produced clean, structured, de-identified data.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Milestone}} & \textbf{\textcolor{white}{Precondition}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Milestone}} & \textbf{\textcolor{white}{Precondition}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+MOUs signed (IITs, NITs, IISc, AIIMS) & Governance board constituted \\
+\rowcolor{white}
+AIIMS/medical school annotation teams active & Track A labeling protocols established \\
+\rowcolor{tablealt}
+Institute contribution to data architecture and de-ID design & Track B data lake scoping begun \\
+\rowcolor{white}
+Research sandbox operational & Data lake live  .  first clean dataset available \\
+\rowcolor{tablealt}
+First joint research paper submitted & Sandbox operational  .  first model trained \\
+\rowcolor{white}
+PhD fellowship programme launched & Research sandbox producing results \\
+\rowcolor{tablealt}
+First multi-modal research programme active & Full data lake operational \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\section{Key Performance Indicators}\label{key-performance-indicators}
+
+Targets below are indicative --- actual baselines will be measured in Phase 0 and targets confirmed with clinical champions before Track A deployment. No target is committed before the baseline is known.
+
+
+\subsection{Track A  Clinical Pilot KPIs}\label{track-a--clinical-pilot-kpis}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{KPI}} & \textbf{\textcolor{white}{Baseline}} & \textbf{\textcolor{white}{Target after Track A pilot}} & \textbf{\textcolor{white}{Measurement}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{KPI}} & \textbf{\textcolor{white}{Baseline}} & \textbf{\textcolor{white}{Target after Track A pilot}} & \textbf{\textcolor{white}{Measurement}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+CT scans reviewed with AI assistance & 0 (measured in Phase 0) & Pilot volume agreed with Radiology & PACS logs \\
+\rowcolor{white}
+Pathology turnaround time & Current average (Phase 0 audit) & Reduction vs. baseline & LIS timestamps \\
+\rowcolor{tablealt}
+Radiologist AI agreement rate & Baseline established in pilot & Tracked and reported & Structured audit \\
+\rowcolor{white}
+Clinician feedback events processed & 0 & Volume agreed with champions & Feedback system logs \\
+\end{longtable}
+
+
+
+\subsection{Track B  Infrastructure KPIs}\label{track-b--infrastructure-kpis}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{KPI}} & \textbf{\textcolor{white}{After Track B}} & \textbf{\textcolor{white}{Measurement}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{KPI}} & \textbf{\textcolor{white}{After Track B}} & \textbf{\textcolor{white}{Measurement}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Patient records in data lake & Scales with EHR rollout & Data lake metrics \\
+\rowcolor{white}
+EHR adoption (\% departments live) & 100\% at Track B completion & IT deployment records \\
+\rowcolor{tablealt}
+Data types ingested into lake & All: PACS, LIS, EHR, pathology, notes & Data lake schema audit \\
+\end{longtable}
+
+
+
+\subsection{Clinical Outcome KPIs  Measured from Track A onwards}\label{clinical-outcome-kpis--measured-from-track-a-onwar}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Clinical Outcome}} & \textbf{\textcolor{white}{Baseline}} & \textbf{\textcolor{white}{Target}} & \textbf{\textcolor{white}{Measurement Method}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Clinical Outcome}} & \textbf{\textcolor{white}{Baseline}} & \textbf{\textcolor{white}{Target}} & \textbf{\textcolor{white}{Measurement Method}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Early-stage detection rate} (Stage I/II at diagnosis) & Phase 0 cancer registry audit & Improvement vs. baseline & Cancer registry, tumour board \\
+\rowcolor{white}
+\textbf{Biopsy to diagnosis time} & Phase 0 LIS audit & Reduction vs. baseline & LIS timestamps \\
+\rowcolor{tablealt}
+\textbf{Treatment protocol adherence} & Phase 0 clinical audit & Improvement vs. baseline & Clinical audit, EHR \\
+\rowcolor{white}
+\textbf{Radiotherapy plan preparation time} & Phase 0 workflow audit & Reduction vs. baseline & Radiation oncology logs \\
+\rowcolor{tablealt}
+\textbf{Missed finding rate} (retrospective radiologist audit) & Established in Track A pilot & Reduction vs. baseline & Structured radiologist audit \\
+\rowcolor{white}
+\textbf{5-year survival rate} (pilot cancer type) & Current RCC figure & Improvement vs. baseline & Long-term cancer registry \\
+\end{longtable}
+
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textbf{Note:} Survival rate improvement is a long-horizon metric --- meaningful data will emerge in Year 4--5. The earlier KPIs (turnaround time, detection stage, protocol adherence) provide interim evidence of impact that can be presented to funders and the board annually.
+\end{tcolorbox}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Organisation and Governance}\label{organisation-and-governance}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I14.png}
+  \captionof{figure}{RCC AI Foundation --- Governing Board and Operational Structure}
+\end{figure}
+
+
+
+\section{The Foundation  Structure and Purpose}\label{the-foundation--structure-and-purpose}
+
+\textit{For the Foundation's mandate, three pillars, flagship programme, and pipeline of subsequent programmes, see §1 (Executive Summary) and Figure 1.1.}
+
+
+The Foundation is registered as a \textbf{Section 8 (not-for-profit) company} --- the appropriate legal structure for a public-good research institution embedded in a clinical centre. This gives it:
+
+\begin{itemize}
+  \item Independent legal identity, separate from RCC's administrative structure
+  \item Ability to receive CSR donations, government grants, and international research funding
+  \item IP ownership of all AI models trained on RCC data
+  \item Governance accountability to a Board of Trustees, not to a hospital administrator
+\end{itemize}
+
+
+
+\textbf{Key addition in v2:} The Foundation must contract a \textbf{commercial systems integrator} (a Bahmni/OpenMRS implementation partner with proven Indian hospital deployments) for the EHR build and data pipeline work in Track B. Premier Institute teams are scoped to research contribution only --- they do not own production deployment or maintenance.
+
+
+\section{Academic Collaboration  Premier Engineering \& Science Institutes}\label{academic-collaboration--premier-engineering---scie}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I16.png}
+  \captionof{figure}{Premier Engineering and Science Institutes --- Collaboration Across All Three Tracks}
+\end{figure}
+
+
+
+Premier Engineering and Science Institutes (IITs, NITs, IISc, AIIMS, and medical schools) are not a Track C resource. They are a cross-cutting partner engaged across all three tracks from the start.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Role}} & \textbf{\textcolor{white}{Who Does It}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Role}} & \textbf{\textcolor{white}{Who Does It}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+EHR deployment and customization & Commercial systems integrator (e.g., Bahmni implementation partner) \\
+\rowcolor{white}
+Data pipeline engineering, DICOM infrastructure & Commercial systems integrator + Foundation data engineering team \\
+\rowcolor{tablealt}
+AI model development and research & Premier Institute teams (Track C --- once data lake live) \\
+\rowcolor{white}
+Production model maintenance and iteration & Foundation AI team \\
+\rowcolor{tablealt}
+Joint publications and grant applications & Premier Institutes + Foundation jointly \\
+\end{longtable}
+
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Track}} & \textbf{\textcolor{white}{Institute Role}} & \textbf{\textcolor{white}{Who}} & \textbf{\textcolor{white}{Starts}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Track}} & \textbf{\textcolor{white}{Institute Role}} & \textbf{\textcolor{white}{Who}} & \textbf{\textcolor{white}{Starts}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Track A & Clinical annotation bootcamps, labeling protocols for CT/pathology/lab data & AIIMS/medical schools + Premier Institute ML teams & From Phase 0 \\
+\rowcolor{white}
+Track B & De-identification protocol design, data standards, Malayalam NLP research & IITs/IISc & Once Track A pilots begun \\
+\rowcolor{tablealt}
+Track C & Model development, benchmarking, publications, joint IP, PhD fellowships & All institutes & Once data lake live \\
+\end{longtable}
+
+
+
+\textbf{Why annotation support at Month 1 matters:} AI model quality is fundamentally determined by label quality. Bringing clinical domain experts in at Track A --- not as consultants but as active annotation partners --- is what separates a clinically validated model from a technically functional one.
+
+
+\textbf{Target Partner Institutions:}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Institution}} & \textbf{\textcolor{white}{Strength}} & \textbf{\textcolor{white}{Engagement}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Institution}} & \textbf{\textcolor{white}{Strength}} & \textbf{\textcolor{white}{Engagement}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+IIT Madras & EHR deployment, data engineering, clinical NLP & Track A --- data architecture and EHR systems \\
+\rowcolor{white}
+IIT Bombay & Medical imaging AI, radiology deep learning & Track A --- PACS AI model development \\
+\rowcolor{tablealt}
+IIT Delhi & Genomics AI, bioinformatics & Track C --- multimodal research (once data lake live) \\
+\rowcolor{white}
+IISc Bangalore & Cancer systems biology, ML research & Track C --- research programs (once data lake live) \\
+\rowcolor{tablealt}
+AIIMS (Delhi/Regional) & Clinical annotation, medical validation & Track A --- labeling and clinical validation from Phase 0 \\
+\rowcolor{white}
+NIT Calicut / Kerala Technical Universities & Regional partnerships, talent pipeline & Track B onwards \\
+\end{longtable}
+
+
+
+\textbf{MOU Framework:} Each Premier Institute MOU covers: data access scope (de-identified only, sandbox-confined), IP ownership (RCC retains all rights to models trained on RCC data), publication rights (joint, with RCC as named institution), student placement provisions, and annual review clauses.
+
+
+Once the data lake is operational, institute teams gain sandbox access for model development. Joint publications, PhD fellowships, and co-owned patents follow.
+
+
+\section{Clinical Integration and Change Management}\label{clinical-integration-and-change-management}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I13.png}
+  \captionof{figure}{Clinician Feedback Loop --- Advisory AI Anchored to Clinical Sovereignty}
+\end{figure}
+
+
+
+\subsection{Clinical Champions}\label{clinical-champions}
+
+In the first month of operation, the Foundation will nominate \textbf{Clinical Champions} from each major department: Radiology, Pathology, Radiation Oncology, Medical Oncology, and Surgical Oncology. These are respected, tech-comfortable senior clinicians who:
+
+
+\begin{itemize}
+  \item Participate in the design of AI tools for their specialty --- not just as end-users, but as co-designers
+  \item Provide the clinical logic that shapes what the AI measures, flags, and presents
+  \item Serve as internal advocates --- peer adoption follows peer endorsement far more reliably than top-down mandates
+  \item Act as the primary escalation point when clinicians in their department have concerns about AI recommendations
+\end{itemize}
+
+
+
+\textbf{Formal time allocation required:} Clinical Champions must receive formal, documented time allocation from their department heads --- not voluntary participation. Suggested minimum: 4 hours per week for co-design during Track A deployment, reducing to 2 hours per week for ongoing feedback review.
+
+
+\subsection{Workflow-Native Design  Zero Extra Clicks}\label{workflow-native-design--zero-extra-clicks}
+
+A core design principle of every AI tool deployed at RCC is that it must integrate into the clinician's existing workflow without adding steps, new logins, or new software to learn:
+
+\begin{itemize}
+  \item AI findings appear as overlays within the existing DICOM image viewer
+  \item Risk scores and AI alerts appear on the same screen where a doctor reviews a patient's record
+  \item Pathology AI results are embedded in the existing reporting template
+  \item No AI system requires a clinician to interact with it directly --- it presents; the clinician decides
+\end{itemize}
+
+
+
+\subsection{The Clinician Feedback Loop}\label{the-clinician-feedback-loop}
+
+\begin{itemize}
+  \item A single click allows a clinician to mark an AI finding as \textbf{Confirmed}, \textbf{Incorrect}, or \textbf{Uncertain}
+  \item Incorrect and uncertain flags are automatically routed to the AI team with the relevant case context
+  \item A monthly review meeting between the AI team and Clinical Champions examines flagged cases and decides on model corrections
+  \item Feedback-driven model updates are documented and communicated back to clinical staff
+\end{itemize}
+
+
+
+\subsection{Training and Onboarding}\label{training-and-onboarding}
+
+\begin{itemize}
+  \item Every department receives a 2-hour orientation before an AI tool goes live in their workflow
+  \item Training focuses on \textit{how to interpret} AI outputs and \textit{when to override} --- not on operating the software
+  \item A clinical AI literacy module is developed for RCC's medical education programme
+\end{itemize}
+
+
+
+\subsection{Clinical Harm Event Protocol}\label{clinical-harm-event-protocol}
+
+In the event that an AI recommendation is associated with a patient harm event:
+
+
+\textbf{Immediate (within 24 hours):} The treating clinician notifies the AI Division Head and the Ethics \& Compliance Officer. The AI system involved is flagged for review; the specific case is locked in the audit log.
+
+
+\textbf{Short-term (within 7 days):} The AI Ethics Board convenes an emergency review. If the AI output is found to be materially contributing to harm, the model is suspended from clinical use.
+
+
+\textbf{Resolution:} A root cause report is produced and shared with the Foundation Board. If the model contributed to harm, a corrective action plan is required before redeployment. The incident is reported to ICMR and relevant regulatory bodies as required by DPDPA 2023 and ICMR guidelines.
+
+
+\textbf{Communication principle:} Clinician sovereignty means the clinician made the final decision. The AI was advisory. This distinction must be documented in the patient record at the time of AI-assisted decisions --- not reconstructed after the fact.
+
+
+\section{Data Security and Governance}\label{data-security-and-governance}
+
+\subsection{The On-Premise Guarantee}\label{the-on-premise-guarantee}
+
+Every piece of patient data --- every scan, every report, every laboratory result --- \textbf{remains on RCC's own servers, inside RCC's own building}. There is no cloud storage. No third-party servers. No data transmission to AI vendors or research partners. This is a design choice, not a feature.
+
+
+\subsection{De-identification Before Research}\label{de-identification-before-research}
+
+Before any patient data is used for AI model training or shared with Premier Institute research teams, it passes through an automated \textbf{de-identification pipeline} that:
+
+\begin{itemize}
+  \item Removes all patient identifiers from imaging metadata (DICOM headers)
+  \item Masks names, dates, locations, and any identifying information from clinical text using NLP
+  \item Assigns anonymous research IDs that cannot be reverse-mapped to individuals
+\end{itemize}
+
+
+
+\subsection{Regulatory Compliance}\label{regulatory-compliance}
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textbf{[!] v1 cited DISHA (Digital Information Security in Healthcare Act) as the primary compliance framework. DISHA was a 2018 draft bill that was never enacted into law. This section has been corrected. Legal review required before external distribution.}
+\end{tcolorbox}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Regulation}} & \textbf{\textcolor{white}{How We Comply}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Regulation}} & \textbf{\textcolor{white}{How We Comply}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Digital Personal Data Protection Act (DPDPA), 2023} & On-premise storage; consent notice to patients (in Malayalam and English); appointment of Data Fiduciary responsibilities within the Foundation; breach notification within prescribed timelines; data minimization and purpose limitation principles applied to all AI training datasets \\
+\rowcolor{white}
+\textbf{IT Act 2000 (Sensitive Personal Data)} & Encrypted storage, access logging, data minimization \\
+\rowcolor{tablealt}
+\textbf{ICMR Guidelines for Biomedical Research} & Ethics committee approval for all AI research studies \\
+\rowcolor{white}
+\textbf{ISO 27001} & Target certification for the Foundation's data security management system \\
+\end{longtable}
+
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textbf{Note on DPDPA 2023:} The Act is new and its subordinate rules and enforcement mechanisms are still being finalized by the Data Protection Board of India. The Foundation must retain dedicated legal counsel with healthcare data expertise to track regulatory updates and ensure ongoing compliance as rules are published.
+\end{tcolorbox}
+
+
+\subsection{Regulatory Pathway for Continuously Learning AI Systems}\label{regulatory-pathway-for-continuously-learning-ai-sy}
+
+AI models that update continuously with new data require a different regulatory approach than static software tools. Global regulatory bodies (FDA, EMA, IMDRF) are moving toward \textbf{total-product-lifecycle oversight}: requiring version control, change management plans, and ongoing post-market performance monitoring for every model update.
+
+
+\textbf{Practical implications for RCC:}
+
+\begin{itemize}
+  \item Every AI model deployed clinically must have a documented version history and change log
+  \item Model updates triggered by feedback or new training data require internal re-validation before clinical redeployment
+  \item Clinician override rates and flagged errors are the primary post-market surveillance mechanism
+\end{itemize}
+
+
+
+\subsection{Liability and Accountability}\label{liability-and-accountability}
+
+\textbf{Every AI recommendation at RCC is advisory. The treating clinician makes the final decision and bears clinical responsibility.} The Foundation must establish clear contractual liability distribution among: clinicians (clinical authority), the Foundation (system governance), AI model developers (model accuracy), and Premier Institute partners (research models).
+
+
+\subsection{The Premier Institute Collaboration Sandbox}\label{the-premier-institute-collaboration-sandbox}
+
+Premier Institute researchers do not access RCC's production systems. They work in a dedicated, \textbf{air-gapped research environment} --- physically isolated from clinical networks --- where only de-identified datasets are present, all access is logged and audited, no data can be exported without Foundation Board approval, and sessions are time-limited and purpose-specific.
+
+
+\subsection{Ethics and Governance}\label{ethics-and-governance}
+
+\begin{itemize}
+  \item \textbf{AI Ethics Board:} A committee including clinicians, ethicists, patient representatives, and legal experts reviews and approves every AI application before clinical deployment
+  \item \textbf{Model Audit:} All deployed AI models are periodically audited for bias, accuracy drift, and clinical safety
+  \item \textbf{Patient Consent:} A transparent consent framework in Malayalam and English; opt-out provisions for AI assistance in care
+  \item \textbf{Clinician Override:} Every AI recommendation is advisory --- the treating clinician retains full authority
+\end{itemize}
+
+
+
+\section{AI Policy Principles}\label{ai-policy-principles}
+
+\textbf{Principle 1 --- Clinician Sovereignty:} Every AI system at RCC is advisory. No AI recommendation is acted upon without clinician review and authorisation.
+
+
+\textbf{Principle 2 --- Data Stays Here:} No patient data leaves RCC's on-premise infrastructure without explicit approval from the Foundation Board and the Ethics Committee.
+
+
+\textbf{Principle 3 --- Validate Before You Deploy:} No AI tool enters the clinical environment without a validation study on RCC's own patient population. A pilot is not optional --- it is the minimum.
+
+
+\textbf{Principle 4 --- Understand What You Buy:} RCC will not deploy AI systems whose decision logic cannot be explained to a clinician in plain language.
+
+
+\textbf{Principle 5 --- Own Your IP:} Any AI model trained on RCC's data is the intellectual property of RCC. No commercial partner receives model ownership or exclusive rights.
+
+
+\textbf{Principle 6 --- Pilot First, Scale Second:} Every new AI application begins as a time-limited, scope-limited pilot in one department with one Clinical Champion.
+
+
+\textbf{Principle 7 --- Name the Gap, Then Find the Solution:} Every AI initiative must begin with a named, documented clinical or operational gap.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Funding Strategy}\label{funding-strategy}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I15.png}
+  \captionof{figure}{Funding Flow --- From Government and CSR Sources to Foundation Impact}
+\end{figure}
+
+
+
+\section{The CSR Opportunity}\label{the-csr-opportunity}
+
+India's Companies Act 2013 mandates that companies above a threshold spend 2\% of net profits on CSR activities. Healthcare and medical research are explicitly eligible. This creates a large, structured pool of funding that is actively seeking credible, impactful recipients.
+
+
+\textbf{Key CSR donors to target:}
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Category}} & \textbf{\textcolor{white}{Target Organizations}} & \textbf{\textcolor{white}{Rationale}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Category}} & \textbf{\textcolor{white}{Target Organizations}} & \textbf{\textcolor{white}{Rationale}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Pharma} & Sun Pharma, Cipla, Dr. Reddy's, AstraZeneca India, Roche India & Direct alignment with oncology mission; tax-deductible for them \\
+\rowcolor{white}
+\textbf{Technology} & TCS, Infosys, Wipro, HCL, Google India & Healthcare AI as CSR focus area; brand visibility \\
+\rowcolor{tablealt}
+\textbf{Medical Devices} & Siemens Healthineers, GE Healthcare, Philips & Equipment + funding in exchange for data collaboration agreements \\
+\rowcolor{white}
+\textbf{FMCG / Conglomerates} & Tata Trusts, Reliance Foundation, Mahindra Foundation & Large CSR budgets, strong healthcare mandates \\
+\rowcolor{tablealt}
+\textbf{Insurance} & Star Health, HDFC ERGO & Long-term interest in cancer early detection data \\
+\end{longtable}
+
+
+
+\section{Government Grants  Revised Priority}\label{government-grants--revised-priority}
+
+Government grants should be secured as the \textbf{foundational baseline}, not treated as secondary. CSR funding is volatile; government grants provide multi-year stability.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Scheme}} & \textbf{\textcolor{white}{Body}} & \textbf{\textcolor{white}{Priority}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Scheme}} & \textbf{\textcolor{white}{Body}} & \textbf{\textcolor{white}{Priority}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+PM-ABHIM & Ministry of Health & High --- digital health infrastructure \\
+\rowcolor{white}
+National Biopharma Mission & DBT & High --- biotech and medical AI \\
+\rowcolor{tablealt}
+IMPRINT-2 & DST/MHRD & Medium --- Premier Institute-linked \\
+\rowcolor{white}
+ICMR Extramural Research & ICMR & Medium --- clinical AI validation \\
+\rowcolor{tablealt}
+CSIR Intelligent Systems & CSIR & Medium --- AI infrastructure \\
+\end{longtable}
+
+
+
+\section{Revised Phased Budget Estimate}\label{revised-phased-budget-estimate}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth} >{\raggedright\arraybackslash}p{0.237\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Phase}} & \textbf{\textcolor{white}{Duration}} & \textbf{\textcolor{white}{Budget Estimate}} & \textbf{\textcolor{white}{Primary Use}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Phase}} & \textbf{\textcolor{white}{Duration}} & \textbf{\textcolor{white}{Budget Estimate}} & \textbf{\textcolor{white}{Primary Use}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Phase 0: Foundation + Data Readiness} & Begins when seed funding secured & Rs.50--80 Lakhs & Data audit, PACS/LIS connectivity tests, ethics approval, Track A pilot scoped \\
+\rowcolor{white}
+\textbf{Phase 1: Track A Scale + Infrastructure Start} & Begins when Phase 0 gate passed & Rs.12--18 Crore & GPU cluster, Track A AI models live across PACS/LIS/pathology, systems integrator contracted for EHR, core team hired \\
+\rowcolor{tablealt}
+\textbf{Phase 2: Track B Complete + Track C Open} & Begins when Track A producing results + infrastructure budget confirmed & Rs.8--12 Crore & EHR live, data lake operational, clinical notes digitization, Premier Institute sandbox open \\
+\rowcolor{white}
+\textbf{Phase 3: Research + Scale} & Year 3+ & Rs.5--8 Crore/year & Premier Institute research programs, model expansion, publications, federated learning pilot \\
+\end{longtable}
+
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textbf{Revised Seed Requirement: Rs.3--5 Crore.} Sized to complete Phase 0, deploy Track A PACS AI, and produce a demonstrable clinical result before the CSR fundraising round. CSR donors fund execution evidence, not registered entities.
+\end{tcolorbox}
+
+
+\section{Return on Investment}\label{return-on-investment}
+
+The Foundation is not purely a cost centre. It generates returns through:
+
+
+\begin{itemize}
+  \item \textbf{Operational savings:} AI-driven scheduling and bed management --- estimated Rs.50--80 lakhs/year from Year 2
+  \item \textbf{Diagnostic efficiency:} Reduced repeat testing, faster reporting, reduced clinician overtime --- Rs.30--50 lakhs/year
+  \item \textbf{Chemotherapy cost avoidance:} Digital twin-guided therapy selection reduces exposure to ineffective chemotherapy regimens --- eliminating associated toxicity management costs, extended hospitalisations, and repeat treatment cycles.
+  \item \textbf{Research grant inflows:} Premier Institute joint grants, ICMR projects, international collaborations --- Rs.1--3 Crore/year by Year 3
+  \item \textbf{Reputational capital:} National designation as AI Centre of Excellence, attracting top clinicians, trainees, and competitive grants
+  \item \textbf{CSR leverage:} Every Rs.1 of seed funding demonstrated as productive unlocks Rs.5--10 in CSR commitments
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Impact  Local, National, and Global}\label{impact--local--national--and-global}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I17.png}
+  \captionof{figure}{Stage at Diagnosis: Before and After AI Early Detection}
+\end{figure}
+
+
+
+\section{Impact on RCC and Its Patients}\label{impact-on-rcc-and-its-patients}
+
+\begin{itemize}
+  \item \textbf{Earlier Detection:} AI-assisted screening catches cancers at Stage I--II, when curative treatment is possible
+  \item \textbf{Faster Diagnosis:} Automated pathology and radiology reporting reduces turnaround time from 3--5 days to same-day
+  \item \textbf{Reduced Clinical Burden:} AI handles the repetitive, high-volume tasks --- freeing doctors to focus on complex clinical decisions and patient care
+  \item \textbf{Better Outcomes:} Precision treatment planning improves survival rates and reduces treatment toxicity
+  \item \textbf{Research Recognition:} RCC becomes a nationally recognised AI and research centre, attracting top talent and competitive grants
+\end{itemize}
+
+
+
+\section{Impact on India}\label{impact-on-india}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I19.png}
+  \captionof{figure}{India Cancer AI Gap Map --- RCC's Position in the National Landscape}
+\end{figure}
+
+
+
+India's cancer AI landscape is shaped disproportionately by data from Western patient populations. RCC's initiative addresses a critical gap:
+
+
+\begin{itemize}
+  \item \textbf{Indian Demographics:} AI models trained on RCC's patient population reflect the genetic, dietary, and environmental factors specific to the Indian context --- producing more accurate predictions for Indian patients
+  \item \textbf{Replicable Model:} The RCC AI Foundation becomes a blueprint that other regional cancer centres across India can replicate, multiplying impact nationally
+  \item \textbf{Talent Pipeline:} Premier Institute partnerships create a generation of AI researchers with deep clinical context --- a capability India currently lacks
+  \item \textbf{LMIC Equity:} RCC's programme directly addresses the disproportionate cancer burden in low- and middle-income countries --- building AI models on Indian patient data, deploying on on-premise infrastructure, and demonstrating a replicable model for resource-constrained settings. \textit{(Olawade et al., 2026)}
+  \item \textbf{Mobile-First Reach:} Lightweight digital twin platforms accessible through mobile devices have the potential to extend precision oncology to underserved areas across Kerala and beyond. \textit{(Karaman \& Sebin, 2025)}
+\end{itemize}
+
+
+
+\begin{tcolorbox}[colback=amberlight, colframe=amber, leftrule=4pt, toprule=0pt, bottomrule=0pt, rightrule=0pt, arc=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\small\itshape \textit{"Ensuring equitable access to digital twin technology is a moral imperative and practical necessity. International partnerships and open-source platforms can democratise access, ensuring that precision oncology benefits are not confined to affluent populations."} --- Olawade et al., Critical Reviews in Oncology/Hematology, 2026
+\end{tcolorbox}
+
+
+\section{Impact on the World}\label{impact-on-the-world}
+
+\begin{itemize}
+  \item \textbf{Open Research Contributions:} De-identified datasets and validated AI models shared with the global research community
+  \item \textbf{Underrepresented Populations:} Models trained on Indian patients fill a significant gap --- current global clinical trials enrol fewer than \textbf{10\% participants from minority or Asian populations}. Digital twin virtual cohorts can correct this representational gap. \textit{(Asghar \& Chung, Nature Reviews Cancer, 2025)}
+  \item \textbf{Federated Learning Node:} As the data lake matures, RCC can participate in international federated learning consortia --- contributing to global model training without any patient data leaving its servers. The \textbf{NCI-DOE Cancer Patient Digital Twins for Predictive Oncology programme} and the \textbf{Cancer AI Alliance} (Dana-Farber, Fred Hutch, Memorial Sloan Kettering, Johns Hopkins --- \$40M funded) have established shared validation standards that RCC's Track C research can align with directly.
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{The Ask  What We Need to Begin}\label{the-ask--what-we-need-to-begin}
+
+\section{Decision 1: Endorse the Vision}\label{decision-1--endorse-the-vision}
+A formal resolution by RCC leadership endorsing the establishment of the RCC Centre for AI in Oncology and directing the administration to initiate the Foundation registration process.
+
+
+\section{Decision 2: Revised Seed Funding Commitment}\label{decision-2--revised-seed-funding-commitment}
+An initial commitment of \textbf{Rs.3--5 Crore} --- revised upward from v1's Rs.2--3 Crore --- to fund:
+
+\begin{itemize}
+  \item Foundation entity registration and legal setup
+  \item Phase 0 data readiness audit and PACS connectivity work
+  \item Track A AI infrastructure (GPU server, PACS integration)
+  \item Systems integrator scoping and contract for Track B
+  \item AI Division Head recruitment
+\end{itemize}
+
+
+
+This seed funding is sized to produce a \textbf{working clinical AI prototype} (PACS-based lung nodule detection with radiologist validation) before the CSR fundraising round. This demonstration is what converts warm CSR donors into committed funders.
+
+
+\section{Decision 3: Letters of Intent to Premier Institute Partners}\label{decision-3--letters-of-intent-to-premier-institute}
+A letter from the Director's office to 2--3 target Premier Engineering and Science Institutes expressing RCC's interest in formal collaboration. This opens the MOU negotiation process and enables institute teams to begin scoping the EHR, digitisation work, and Track A data architecture from Month 1.
+
+
+\section{Decision 4: Nominate the AI Division Head}\label{decision-4--nominate-the-ai-division-head}
+Identify or recruit the individual who will lead the Foundation's technical operations --- a person with both clinical informatics knowledge and AI/ML expertise. This is the single most critical hire. The right person makes the difference between a transformational initiative and an expensive pilot.
+
+
+\section{Decision 5: Authorize Ethics Committee Application}\label{decision-5--authorize-ethics-committee-application}
+Direct the relevant authority to submit an application to the Institutional Ethics Committee for retrospective use of PACS, LIS, and billing data for AI model development. This is a Month 1 action --- delays here delay Track A.
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\textit{"The question is no longer whether AI will transform cancer care. The question is whether RCC will lead that transformation --- or follow it."}
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Navigating the AI Landscape  A Decision Framework for RCC Leadership}\label{navigating-the-ai-landscape--a-decision-framework-}
+
+Every week, RCC will receive pitches, brochures, and demonstrations from AI companies claiming to solve cancer. Some will be genuine. Many will not be. This section is a practical compass --- not to make RCC sceptical of AI, but to make it a demanding, informed buyer and partner.
+
+
+The goal is simple: \textbf{before any AI solution enters RCC's clinical environment, leadership should be able to answer these questions with confidence.}
+
+
+\section{Start Here  What Problem Are We Actually Solving?}\label{start-here--what-problem-are-we-actually-solving-}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Gap}} & \textbf{\textcolor{white}{Current State}} & \textbf{\textcolor{white}{What Needs to Change}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Gap}} & \textbf{\textcolor{white}{Current State}} & \textbf{\textcolor{white}{What Needs to Change}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Data locked in paper} & Decades of clinical records exist only as physical files & Digitization --- OCR, scanning, structured extraction \\
+\rowcolor{white}
+\textbf{Clinical notes unstructured} & Doctors dictate or handwrite --- no machine-readable format & Voice-to-text + NLP, or structured input at point of care \\
+\rowcolor{tablealt}
+\textbf{Imaging data siloed} & Scans stored in PACS, disconnected from clinical context & Integration into a unified patient record \\
+\rowcolor{white}
+\textbf{No longitudinal view} & Patient history spans departments, not connected & A data lake linking imaging, labs, and clinical records \\
+\rowcolor{tablealt}
+\textbf{Diagnosis bottlenecks} & Pathology and radiology reporting is slow, high-volume & AI-assisted triage and reporting tools \\
+\rowcolor{white}
+\textbf{No early warning system} & High-risk patients not flagged proactively & Predictive risk models on structured patient data \\
+\rowcolor{tablealt}
+\textbf{Research data unusable} & Rich clinical data exists but is not research-ready & De-identification, standardization, and a research sandbox \\
+\end{longtable}
+
+
+
+\textbf{Rule 1: Any AI solution that does not address one of these named gaps is not a priority, regardless of how impressive the demonstration looks.}
+
+
+\section{Understanding RCC's Specific Digitization Challenges}\label{understanding-rcc-s-specific-digitization-challeng}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Claim}} & \textbf{\textcolor{white}{What to Actually Ask}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Claim}} & \textbf{\textcolor{white}{What to Actually Ask}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textit{"Our AI transcribes clinical notes"} & Does it handle Indian-accented English? Does it handle code-switching between English and Malayalam mid-sentence? What is the Word Error Rate on your specific note style? \\
+\rowcolor{white}
+\textit{"Our OCR reads handwritten records"} & What accuracy was achieved on handwritten Indian medical documents --- not printed English text? Can we run a 200-record pilot before committing? \\
+\rowcolor{tablealt}
+\textit{"Our NLP extracts clinical entities"} & Was the model trained on Indian patient data, or Western EHR data? Can it recognise RCC-specific abbreviations and drug names? \\
+\rowcolor{white}
+\textit{"Our system integrates with your EHR"} & We do not have a deployed EHR yet. What is your integration pathway for a greenfield deployment? \\
+\end{longtable}
+
+
+
+\textbf{RCC's requirement for any voice digitization partner:} On-premise or on-device transcription only. Pilot on 500 real dictation samples before any commitment. Accuracy benchmark: >90\% Word Error Rate on RCC-specific oncology vocabulary.
+
+
+\section{The AI Vendor Evaluation Checklist}\label{the-ai-vendor-evaluation-checklist}
+
+\subsection{Clinical Validity}\label{clinical-validity}
+\begin{itemize}
+  \item [ ] Has this solution been validated in a peer-reviewed clinical study? In India? In oncology?
+  \item [ ] What is the sensitivity and specificity on a dataset comparable to RCC's patient population?
+  \item [ ] Has it been compared against the current standard of care, or only against a baseline?
+  \item [ ] Who is the regulatory body that has cleared this for clinical use (CDSCO, FDA, CE Mark)?
+\end{itemize}
+
+
+
+\subsection{Data and Security}\label{data-and-security}
+\begin{itemize}
+  \item [ ] Where does patient data go when this system processes it? On-premise, cloud, or hybrid?
+  \item [ ] Who owns the data after processing? Who owns the model trained on our data?
+  \item [ ] Is the system DPDPA 2023-compliant and consistent with RCC's on-premise data policy?
+  \item [ ] Can you provide a full data flow diagram showing every system that touches patient data?
+\end{itemize}
+
+
+
+\subsection{Integration and Operations}\label{integration-and-operations}
+\begin{itemize}
+  \item [ ] Does this integrate with our existing systems (PACS, LIS, EHR)?
+  \item [ ] What does the clinician's workflow look like with this tool in place? How many extra steps?
+  \item [ ] Who maintains and updates the model after deployment? At what ongoing cost?
+  \item [ ] What happens when the model is wrong? What is the escalation and correction process?
+\end{itemize}
+
+
+
+\subsection{Commercial Terms}\label{commercial-terms}
+\begin{itemize}
+  \item [ ] What is the licensing model --- per-use, subscription, perpetual?
+  \item [ ] Is source code available, or are we locked into a black-box vendor?
+  \item [ ] What happens to our data and models if the company shuts down or is acquired?
+  \item [ ] Are you willing to begin with a time-limited, scope-limited pilot before full commitment?
+\end{itemize}
+
+
+
+\textbf{If a vendor cannot answer any of these questions clearly, that is the answer.}
+
+
+\section{Recognising AI Marketing Gimmicks  A Field Guide}\label{recognising-ai-marketing-gimmicks--a-field-guide}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{What You Hear}} & \textbf{\textcolor{white}{What It Often Means}} & \textbf{\textcolor{white}{What to Ask}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{What You Hear}} & \textbf{\textcolor{white}{What It Often Means}} & \textbf{\textcolor{white}{What to Ask}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textit{"FDA-cleared AI"} & FDA clearance for a narrow indication is being implied as broad clinical endorsement & "What specific indication is the FDA clearance for?" \\
+\rowcolor{white}
+\textit{"99\% accuracy"} & Accuracy on a curated benchmark, not real-world clinical data & "What was the dataset? What is the false negative rate?" \\
+\rowcolor{tablealt}
+\textit{"Powered by GPT / deep learning"} & Naming a technology, not describing a validated clinical tool & "What clinical outcomes does this produce? What study validated it?" \\
+\rowcolor{white}
+\textit{"Plug and play --- works with any EHR"} & Usually means a web interface requiring manual data entry & "Show us the integration with Bahmni/OpenMRS. How long does integration take?" \\
+\rowcolor{tablealt}
+\textit{"Used by leading hospitals"} & Reference customers are often pilots, not production deployments & "Can we speak directly with the clinical lead at one of those hospitals?" \\
+\rowcolor{white}
+\textit{"Our AI thinks like a doctor"} & No AI thinks like a doctor & Take it as a yellow flag for the entire pitch \\
+\rowcolor{tablealt}
+\textit{"No data leaves your system"} & Sometimes technically accurate but practically misleading & "Provide a full data flow diagram. What exactly leaves our network boundary?" \\
+\end{longtable}
+
+
+
+\section{How to Use This Framework}\label{how-to-use-this-framework}
+
+\begin{enumerate}
+  \item \textbf{Any AI proposal received by RCC} is evaluated against the checklist in §11.3 before a formal meeting is scheduled
+  \item \textbf{Any AI tool under serious consideration} runs through a structured pilot scoped against a named gap from §11.1
+  \item \textbf{The Foundation Board reviews} all AI deployments against the policy principles in §7.5 before sign-off
+  \item \textbf{An annual AI landscape review} --- conducted by the AI Division Head with input from Clinical Champions --- identifies new gaps and evaluates emerging technologies
+\end{enumerate}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Appendix A  Emerging Horizons: Where the Field Is Heading}\label{appendix-a--emerging-horizons--where-the-field-is-}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I6.png}
+  \captionof{figure}{Three-Zone Data Lake --- Raw, Trusted, and Curated Research Tiers}
+\end{figure}
+
+
+
+\textit{This section is intentionally forward-looking. These are not immediate deliverables --- they are directions that RCC's multi-modal data lake and AI infrastructure will make possible over a 3--5 year horizon.}
+
+
+\section{A1. AR/VR for Surgical Planning and Medical Education}\label{a1--ar-vr-for-surgical-planning-and-medical-educat}
+
+As RCC builds a data lake of high-resolution CT and MRI scans, a natural evolution is generating \textbf{patient-specific 3D anatomical models} from that imaging data:
+
+
+\textbf{Surgical Rehearsal and Intraoperative Guidance:} Before a complex tumour resection, a surgeon reviews 2D cross-sections and mentally constructs a 3D picture. With a VR environment built on the patient's actual imaging data, the surgical team can "walk through" the patient's anatomy before the operating theatre. In the future, AR headsets can overlay the 3D tumour model onto the patient during surgery, providing real-time spatial guidance for margin assessment.
+
+
+\textbf{Patient and Family Communication:} A 3D visual model of the patient's own tumour --- navigable, shown on a tablet --- transforms an abstract explanation into a concrete, shared understanding.
+
+
+\textbf{Medical Education:} A library of anonymised 3D tumour models becomes a powerful teaching resource for RCC's training programme.
+
+
+\section{A2. Advanced Patient Digital Twin Applications}\label{a2--advanced-patient-digital-twin-applications}
+
+\begin{itemize}
+  \item \textbf{Wearable and Remote Monitoring Integration:} Patients on active treatment generate continuous physiological data --- heart rate, activity levels, SpO2. Integrated into the twin, this flags early signs of treatment toxicity before they become clinical emergencies and enables remote surveillance of patients who live far from RCC.
+  \item \textbf{Federated Learning Across Cancer Centres:} Once RCC's data lake is mature, models can be trained across multiple institutions without patient data crossing boundaries. Only learned model weights are shared --- not patient records. RCC can participate in a national oncology AI consortium, benefiting from patterns across tens of thousands of patients at partner centres.
+\end{itemize}
+
+
+
+\section{A3. The Data Challenges RCC Must Plan For}\label{a3--the-data-challenges-rcc-must-plan-for}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Challenge}} & \textbf{\textcolor{white}{Why It Matters at RCC}} & \textbf{\textcolor{white}{How the Architecture Addresses It}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Challenge}} & \textbf{\textcolor{white}{Why It Matters at RCC}} & \textbf{\textcolor{white}{How the Architecture Addresses It}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{Data format heterogeneity} & Decades of records in paper, different PACS systems, non-standard lab exports & Standardisation engine (SNOMED-CT, LOINC, HL7/FHIR) in the ETL layer \\
+\rowcolor{white}
+\textbf{Data quality and completeness} & Missing fields, illegible handwriting, inconsistent terminology & Phase 0 Data Readiness Assessment; ongoing quality scoring in metadata catalogue \\
+\rowcolor{tablealt}
+\textbf{Linking records to a single patient} & Same patient may have records under different IDs across systems & Master Patient Index (MPI) --- a core component of the data lake \\
+\rowcolor{white}
+\textbf{Genomic data volume} & A single whole-genome sequencing file can be 100--200GB & Tiered storage with genomic data in the object store; compute-near-storage architecture \\
+\rowcolor{tablealt}
+\textbf{Longitudinal data gaps} & Patients lost to follow-up create incomplete outcome records & Survival analysis methods that handle censored data; active follow-up flagging system \\
+\rowcolor{white}
+\textbf{Evolving data standards} & Medical data standards change; older records may not map cleanly & Versioned data pipelines; raw zone preserves original data permanently \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Appendix B  Technical Architecture (Deep Dive)}\label{appendix-b--technical-architecture--deep-dive-}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{/home/nithin/projects/rcc/images/I8.png}
+  \captionof{figure}{Technical Stack --- Multimodal Data Layers Feeding the Patient Digital Twin}
+\end{figure}
+
+
+
+\section{B.1 Data Ingestion Layer}\label{b-1-data-ingestion-layer}
+
+\begin{itemize}
+  \item \textbf{DICOM Listener:} A C-STORE service to intercept imaging data directly from CT, MRI, and PET modalities in real time
+  \item \textbf{Legacy Digitisation:} High-throughput scanning of physical patient files with AI-assisted indexing
+  \item \textbf{Document AI:} OCR combined with layout-aware models to extract structured data from pathology reports, clinical notes, and referral letters
+  \item \textbf{LIS Integration:} Automated ingestion of laboratory markers via HL7/FHIR wrappers for the existing Laboratory Information System
+\end{itemize}
+
+
+
+\section{B.2 ETL and Orchestration Layer}\label{b-2-etl-and-orchestration-layer}
+
+\begin{itemize}
+  \item \textbf{Standardisation Engine:} Mapping disparate local data formats into global standards (SNOMED-CT for clinical terms, LOINC for lab codes, DICOM for imaging)
+  \item \textbf{De-identification Pipeline:} Automated PII scrubbing from DICOM headers and NLP-based masking for all text documents
+  \item \textbf{Orchestration:} Apache Airflow manages dependencies between data arrival, processing jobs, and model inference runs
+\end{itemize}
+
+
+
+\section{B.3 On-Premise Data Lake}\label{b-3-on-premise-data-lake}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Store}} & \textbf{\textcolor{white}{Technology}} & \textbf{\textcolor{white}{Purpose}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Store}} & \textbf{\textcolor{white}{Technology}} & \textbf{\textcolor{white}{Purpose}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+Object Store & MinIO & DICOM files, Whole Slide Images, large binary data \\
+\rowcolor{white}
+Structured Store & PostgreSQL & Clinical metadata, lab results, patient history \\
+\rowcolor{tablealt}
+Vector Database & Qdrant / Milvus & Similarity-based case retrieval for clinical decision support \\
+\end{longtable}
+
+
+
+\section{B.4 Multimodality Fusion  The Patient Digital Twin}\label{b-4-multimodality-fusion--the-patient-digital-twin}
+
+\begin{itemize}
+  \item \textbf{Radiomics and Pathomics:} Feature extraction from imaging and histology
+  \item \textbf{Temporal Tracking:} Longitudinal tracking of biomarker evolution across treatment cycles
+  \item \textbf{Cross-Modal Fusion:} Aligning spatial imaging features with genomic and laboratory markers into a unified patient representation
+\end{itemize}
+
+
+
+\section{B.5 Application Layer}\label{b-5-application-layer}
+
+\begin{itemize}
+  \item \textbf{CAD (Detection):} Automated lesion detection for breast (mammography), oral (camera vision), and lung (CT)
+  \item \textbf{CADx (Diagnosis):} Diagnostic scoring --- benign vs. malignant classification with confidence scores and XAI justifications
+  \item \textbf{Predictive Analytics:} Survival analysis models, recurrence risk scoring, treatment response prediction
+  \item \textbf{Admin AI:} Intelligent scheduling, bed occupancy forecasting, drug demand prediction
+  \item \textbf{Transformer Models:} Adapted from NLP, transformer architectures process sequential clinical data --- longitudinal imaging series and treatment histories --- to detect subtle disease progression patterns invisible to static models \textit{(Olawade et al., 2026)}
+  \item \textbf{Graph Neural Networks:} Model molecular interactions and biological pathways for multi-omics data integration --- essential for Track C genomics fusion into the Patient Digital Twin \textit{(Olawade et al., 2026)}
+  \item \textbf{Surrogate / Reduced-Order Models:} Simplified approximations of complex mechanistic models that deliver predictions in under one second at the point of care --- essential for real-time clinical deployment without sacrificing accuracy \textit{(Karaman \& Sebin, 2025)}
+\end{itemize}
+
+
+
+\section{B.6 Clinical Interface}\label{b-6-clinical-interface}
+
+\begin{itemize}
+  \item \textbf{Zero-Footprint Viewer:} Browser-based interface --- oncologists see AI overlays (segmentation masks, heatmaps) within the existing DICOM viewer without installing any software
+  \item \textbf{Patient Digital Twin --- Access Layer:} The clinician-facing surface of the twin's underlying predictive model. Surfaces multimodal patient history, AI risk scores, simulated disease trajectories, treatment-response predictions, and Explainable AI justifications for every recommendation. The timeline is how clinicians \textit{access} the twin; the computational model beneath is described in §5.5
+  \item \textbf{Wearable Integration (Track B+):} Continuous physiological streams from wearable devices --- heart rate, activity, sleep, SpO2, glucose --- feed into the twin as real-time toxicity monitoring for patients on active treatment \textit{(Karaman \& Sebin, 2025; Olawade et al., 2026)}
+\end{itemize}
+
+
+
+\section{B.7 Feedback and Continuous Learning}\label{b-7-feedback-and-continuous-learning}
+
+\begin{itemize}
+  \item \textbf{Active Learning Loop:} Clinicians confirm or correct AI findings. Corrections are automatically fed back into the training pipeline --- the models improve with use
+  \item \textbf{Version Control:} Every model update is versioned, documented, and re-validated internally before clinical redeployment --- consistent with emerging FDA/EMA total-product-lifecycle regulatory expectations
+  \item \textbf{Premier Institute Collaboration Sandbox:} A secure, air-gapped environment where academic researchers train models on RCC data without data leaving the premises
+\end{itemize}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Appendix C  Glossary}\label{appendix-c--glossary}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.475\linewidth} >{\raggedright\arraybackslash}p{0.475\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{Term}} & \textbf{\textcolor{white}{Plain Language Explanation}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{Term}} & \textbf{\textcolor{white}{Plain Language Explanation}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+\textbf{DPDPA 2023} & Digital Personal Data Protection Act, 2023 --- India's current data privacy law governing how personal data (including health data) is collected, processed, and protected \\
+\rowcolor{white}
+\textbf{Data Fiduciary} & Under the DPDPA, the organization that determines the purpose and means of processing personal data --- RCC/the Foundation in this context \\
+\rowcolor{tablealt}
+\textbf{Track A / B / C} & The three parallel implementation tracks in v2: Track A (immediate AI on existing systems), Track B (infrastructure build), Track C (Premier Institute research) \\
+\rowcolor{white}
+\textbf{Systems Integrator} & A commercial technology partner with proven experience deploying open-source EHR platforms (Bahmni/OpenMRS) in Indian hospital environments \\
+\rowcolor{tablealt}
+\textbf{Go/No-Go Criteria} & Defined data quality thresholds from Phase 0 that determine whether the plan proceeds as written or requires adjustment \\
+\rowcolor{white}
+\textbf{AI (Artificial Intelligence)} & Computer systems that learn from data to perform tasks that normally require human intelligence \\
+\rowcolor{tablealt}
+\textbf{CAD / CADx} & Computer-Aided Detection / Diagnosis --- AI tools that assist radiologists and pathologists \\
+\rowcolor{white}
+\textbf{DICOM} & The international standard format for storing and transmitting medical images \\
+\rowcolor{tablealt}
+\textbf{Data Lake} & A centralized repository where large volumes of raw data are stored until needed for analysis \\
+\rowcolor{white}
+\textbf{De-identification} & Removing patient names, dates, and other identifying information from medical records before research use \\
+\rowcolor{tablealt}
+\textbf{EHR} & Electronic Health Record --- a digital version of a patient's complete medical history \\
+\rowcolor{white}
+\textbf{Federated Learning} & Training AI models across multiple hospitals without sharing patient data \\
+\rowcolor{tablealt}
+\textbf{FHIR / HL7} & International standards for exchanging healthcare information electronically \\
+\rowcolor{white}
+\textbf{On-Premise} & Computing infrastructure physically located at RCC \\
+\rowcolor{tablealt}
+\textbf{Radiomics} & Extraction of quantitative features from medical images invisible to the human eye \\
+\rowcolor{white}
+\textbf{Patient Digital Twin} & The computational core of the RCC AI system --- a living, longitudinal, predictive model of every patient across all modalities (imaging, pathology, lab, signals, clinical notes, genomics, AI outputs) assembled by multimodal AI. Models disease state over time, simulates treatment responses and disease trajectories on the computer --- before any decision is made at the bedside, and continuously updates as new data arrives. Clinicians access the twin through a single scrollable patient timeline, but the timeline is the access surface --- the twin itself is a modeling and simulation engine, not a dashboard. Not a Track C feature --- begins with partial data in Track A and matures across all three tracks. The north star of the entire program. \\
+\rowcolor{tablealt}
+\textbf{XAI} & Explainable AI --- AI that provides human-readable justifications for its recommendations \\
+\rowcolor{white}
+\textbf{CSR} & Corporate Social Responsibility --- the legal obligation of qualifying Indian companies to spend 2\% of profits on social causes \\
+\rowcolor{tablealt}
+\textbf{Section 8 Company} & A not-for-profit company under the Indian Companies Act \\
+\rowcolor{white}
+\textbf{MOU} & Memorandum of Understanding \\
+\rowcolor{tablealt}
+\textbf{SNOMED-CT / LOINC} & International medical terminology standards \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\cleardoublepage
+\chapter{Appendix D  Key References}\label{appendix-d--key-references}
+
+The following peer-reviewed publications and industry sources informed the digital twin framework, clinical evidence base, and strategic positioning of this document.
+
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth} >{\raggedright\arraybackslash}p{0.317\linewidth}}
+\rowcolor{navydark} \textbf{\textcolor{white}{\#}} & \textbf{\textcolor{white}{Citation}} & \textbf{\textcolor{white}{Key Contribution}} \\ \hline
+\endfirsthead
+\rowcolor{navydark} \textbf{\textcolor{white}{\#}} & \textbf{\textcolor{white}{Citation}} & \textbf{\textcolor{white}{Key Contribution}} \\ \hline
+\endhead
+\rowcolor{tablealt}
+1 & Asghar, U.S. \& Chung, C. (2025). \textit{Application of digital twins for personalized oncology.} Nature Reviews Cancer. https://doi.org/10.1038/s41568-025-00850-7 & Authoritative definition of digital twin (National Academies); four clinical applications; honest limitations and maturity assessment \\
+\rowcolor{white}
+2 & Olawade, D.B. et al. (2026). \textit{Digital twins in oncology: From predictive modelling to personalised treatment strategies.} Critical Reviews in Oncology/Hematology, 220, 105171. https://doi.org/10.1016/j.critrevonc.2026.105171 & Comprehensive narrative review across cancer care continuum; cancer-specific maturity levels; equity and LMIC access discussion \\
+\rowcolor{tablealt}
+3 & Karaman, I. \& Sebin, B. (2025). \textit{From data-driven cities to data-driven tumors: dynamic digital twins for adaptive oncology.} Frontiers in Artificial Intelligence, 8:1624877. https://doi.org/10.3389/frai.2025.1624877 & Smart city analogy; dynamic vs static twins; real clinical case studies (glioblastoma, lung cancer, AML, FarrSight trials); resource-limited settings applicability \\
+\rowcolor{white}
+4 & McCoy, M. (2025). \textit{Digital twins in oncology: where we are and where we hope to go.} BMJ Oncology, 4:e000893. https://doi.org/10.1136/bmjonc-2025-000893 & VVUQ iterative cycle framework; nested loop architecture; honest technical and ethical challenges \\
+\rowcolor{tablealt}
+5 & SOPHiA GENETICS (2025, October 16). \textit{SOPHiA GENETICS Launches AI-Powered Digital Twins to Enhance Intelligent Decision-Making in Oncology.} Press Release. https://ir.sophiagenetics.com & Industry validation of digital twin launch for lung cancer; clinician endorsements; multimodal longitudinal dataset approach \\
+\rowcolor{white}
+6 & Cleveland Clinic \& AKASA (2025). \textit{Strategic Collaboration to Launch AI Tools for the Revenue Cycle.} Cleveland Clinic Newsroom. & 40\% POA coding accuracy improvement; enterprise-wide AI coding deployment \\
+\rowcolor{tablealt}
+7 & McGill University Health Centre / Cedars Cancer Centre (2025). \textit{Smarter Chemotherapy Scheduling.} MUHC Research. & 42\% wait time reduction, 27\% nurse overtime reduction from AI-optimised chemo scheduling \\
+\rowcolor{white}
+8 & Cancer AI Alliance (2024). \textit{Dana-Farber, Fred Hutch, Memorial Sloan Kettering, Johns Hopkins --- Cancer AI Alliance formation.} Fred Hutch News. & \$40M federated AI platform for oncology; shared validation standards for cancer centre AI collaboration \\
+\end{longtable}
+
+
+
+\vspace{4pt}\noindent\textcolor{rulecolor}{\rule{\linewidth}{0.4pt}}\vspace{4pt}
+
+\textit{Document Version 2 --- April 2026. Prepared for internal strategic review. Budget estimates indicative, subject to formal feasibility assessment. Legal review of Section 8 (DPDPA compliance) required before external distribution.}
+
+
+\end{document}
